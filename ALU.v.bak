@@ -1,0 +1,67 @@
+module div_mod_4bit (
+    input  wire [3:0] A,
+    input  wire [3:0] B,
+    output wire [7:0] R,
+    output wire [3:0] Rem,
+    output wire       DZF,
+    output wire       SF,
+    output wire       ZF
+);
+
+    // 1. Division by zero detection (4-input NOR gate)
+    assign DZF = ~(|B);
+
+    // 2. Extract sign bits and compute 4-bit unsigned magnitudes
+    // Note: For A = -8 (4'b1000), ~A + 1 = 4'b1000 (unsigned 8)
+    wire sign_A = A[3];
+    wire sign_B = B[3];
+
+    wire [3:0] mag_A = sign_A ? (~A + 4'd1) : A;
+    wire [3:0] mag_B = sign_B ? (~B + 4'd1) : B;
+
+    // 3. Unrolled 4-Stage Restoring Division Datapath (Unsigned)
+    wire [3:0] P0, P1, P2, P3, P4;
+    wire [3:0] Q0, Q1, Q2, Q3, Q4;
+    wire [4:0] sub1, sub2, sub3, sub4;
+
+    assign P0 = 4'd0;
+    assign Q0 = mag_A;
+
+    // Stage 1 (MSB)
+    assign sub1 = {P0, Q0[3]} - {1'b0, mag_B};
+    assign P1   = sub1[4] ? {P0[2:0], Q0[3]} : sub1[3:0];
+    assign Q1   = {Q0[2:0], ~sub1[4]};
+
+    // Stage 2
+    assign sub2 = {P1, Q1[3]} - {1'b0, mag_B};
+    assign P2   = sub2[4] ? {P1[2:0], Q1[3]} : sub2[3:0];
+    assign Q2   = {Q1[2:0], ~sub2[4]};
+
+    // Stage 3
+    assign sub3 = {P2, Q2[3]} - {1'b0, mag_B};
+    assign P3   = sub3[4] ? {P2[2:0], Q2[3]} : sub3[3:0];
+    assign Q3   = {Q2[2:0], ~sub3[4]};
+
+    // Stage 4 (LSB)
+    assign sub4 = {P3, Q3[3]} - {1'b0, mag_B};
+    assign P4   = sub4[4] ? {P3[2:0], Q3[3]} : sub4[3:0];
+    assign Q4   = {Q3[2:0], ~sub4[4]};
+
+    // 4. Convert unsigned magnitudes back to 2's complement
+    // Expand Q4 to 8 bits first so (-8)/(-1) = +8 (8'b00001000) stays positive!
+    wire [7:0] ext_Q = {4'b0000, Q4};
+    wire       q_neg = sign_A ^ sign_B;
+    wire       r_neg = sign_A;
+
+    wire [7:0] signed_Q = q_neg ? (~ext_Q + 8'd1) : ext_Q;
+    wire [3:0] signed_R = r_neg ? (~P4 + 4'd1)    : P4;
+
+    // 5. Final Outputs (forced to 0 when DZF == 1)
+    assign R   = DZF ? 8'd0 : signed_Q;
+    assign Rem = DZF ? 4'd0 : signed_R;
+
+    // 6. Status Flags (based on primary result R)
+    assign SF = R[7];      // 1 if R < 0 (already 0 when DZF = 1)
+    assign ZF = ~(|R);     // 1 if R == 0 (8-input NOR gate)
+
+endmodule
