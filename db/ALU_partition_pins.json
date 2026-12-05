@@ -4,87 +4,67 @@
 			"name" : "Top",
 			"pins" : [
 				{
-					"name" : "r[0]",
+					"name" : "out[0]",
 					"strict" : false
 				},
 				{
-					"name" : "r[1]",
+					"name" : "out[1]",
 					"strict" : false
 				},
 				{
-					"name" : "r[2]",
+					"name" : "out[2]",
 					"strict" : false
 				},
 				{
-					"name" : "r[3]",
+					"name" : "out[3]",
 					"strict" : false
 				},
 				{
-					"name" : "r[4]",
+					"name" : "out[4]",
 					"strict" : false
 				},
 				{
-					"name" : "r[5]",
+					"name" : "out[5]",
 					"strict" : false
 				},
 				{
-					"name" : "r[6]",
+					"name" : "out[6]",
 					"strict" : false
 				},
 				{
-					"name" : "r[7]",
+					"name" : "out[7]",
 					"strict" : false
 				},
 				{
-					"name" : "rem[0]",
+					"name" : "in[0]",
 					"strict" : false
 				},
 				{
-					"name" : "rem[1]",
+					"name" : "in[1]",
 					"strict" : false
 				},
 				{
-					"name" : "rem[2]",
+					"name" : "in[2]",
 					"strict" : false
 				},
 				{
-					"name" : "rem[3]",
+					"name" : "in[3]",
 					"strict" : false
 				},
 				{
-					"name" : "dbz",
+					"name" : "in[4]",
 					"strict" : false
 				},
 				{
-					"name" : "b[2]",
+					"name" : "in[5]",
 					"strict" : false
 				},
 				{
-					"name" : "b[1]",
+					"name" : "in[7]",
 					"strict" : false
 				},
 				{
-					"name" : "b[0]",
-					"strict" : false
-				},
-				{
-					"name" : "b[3]",
-					"strict" : false
-				},
-				{
-					"name" : "a[2]",
-					"strict" : false
-				},
-				{
-					"name" : "a[3]",
-					"strict" : false
-				},
-				{
-					"name" : "a[1]",
-					"strict" : false
-				},
-				{
-					"name" : "a[0]",
+					"name" : "in[6]",
 					"strict" : false
 				}
 			]

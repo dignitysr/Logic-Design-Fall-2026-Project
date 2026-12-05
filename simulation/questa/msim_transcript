@@ -21,56 +21,104 @@
 # vmap work rtl_work
 # Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
 # vmap work rtl_work 
-# ** Note: (vmap-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
-# Copying c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini to modelsim.ini
+# ** Note: (vmap-220) 'd:/quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# Copying d:/quartus/questa_fse/win64/../modelsim.ini to modelsim.ini
 # Modifying modelsim.ini
 # 
-# vlog  -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project {C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v}
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 10:07:10 on Dec 05,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project" C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v 
+# Start time: 15:37:42 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module mux2to1_4bit
+# -- Compiling module full_adder
 # 
 # Top level modules:
-# 	mux2to1_4bit
-# End time: 10:07:10 on Dec 05,2026, Elapsed time: 0:00:00
+# 	full_adder
+# End time: 15:37:42 on Dec 05,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project {C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v}
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 10:07:11 on Dec 05,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project" C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v 
+# Start time: 15:37:42 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module mux4to1_8bit
+# -- Compiling module fourbit_adder
 # 
 # Top level modules:
-# 	mux4to1_8bit
-# End time: 10:07:11 on Dec 05,2026, Elapsed time: 0:00:00
+# 	fourbit_adder
+# End time: 15:37:42 on Dec 05,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# 
-# vlog  -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project {C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v}
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 10:07:11 on Dec 05,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project" C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v 
+# Start time: 15:37:42 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module mux4to1_8bit_tb
+# -- Compiling module mux2to1_fourbit
 # 
 # Top level modules:
-# 	mux4to1_8bit_tb
-# End time: 10:07:11 on Dec 05,2026, Elapsed time: 0:00:00
+# 	mux2to1_fourbit
+# End time: 15:37:42 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 15:37:42 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module fourbit_comparator
+# 
+# Top level modules:
+# 	fourbit_comparator
+# End time: 15:37:43 on Dec 05,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 15:37:43 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module binary_to_bcd_step
+# 
+# Top level modules:
+# 	binary_to_bcd_step
+# End time: 15:37:43 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 15:37:43 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module eightbit_binary_to_bcd
+# 
+# Top level modules:
+# 	eightbit_binary_to_bcd
+# End time: 15:37:43 on Dec 05,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # 
-# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs="+acc"  mux4to1_8bit_tb
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 15:37:43 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module eightbit_binary_to_bcd_tb
+# 
+# Top level modules:
+# 	eightbit_binary_to_bcd_tb
+# End time: 15:37:43 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs="+acc"  eightbit_binary_to_bcd_tb
 # ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
-# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs=""+acc"" mux4to1_8bit_tb 
-# Start time: 10:07:11 on Dec 05,2026
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs=""+acc"" eightbit_binary_to_bcd_tb 
+# Start time: 15:37:43 on Dec 05,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
 # ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
 # ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading work.mux4to1_8bit_tb(fast)
-# Loading work.mux4to1_8bit(fast)
-# Loading work.mux2to1_4bit(fast)
+# Loading work.eightbit_binary_to_bcd_tb(fast)
+# Loading work.eightbit_binary_to_bcd(fast)
+# Loading work.binary_to_bcd_step(fast)
+# Loading work.fourbit_comparator(fast)
+# Loading work.fourbit_adder(fast)
+# Loading work.full_adder(fast)
+# Loading work.mux2to1_fourbit(fast)
 # 
 # add wave *
 # view structure
@@ -78,18 +126,14 @@
 # view signals
 # .main_pane.objects.interior.cs.body.tree
 # run -all
-# Time=0 | sel=00 | in0=64, in1=-8, in2=14, in3=-15 => out=64 (01000000)
-# Time=10000 | sel=01 | in0=64, in1=-8, in2=14, in3=-15 => out=-8 (11111000)
-# Time=20000 | sel=10 | in0=64, in1=-8, in2=14, in3=-15 => out=14 (00001110)
-# Time=30000 | sel=11 | in0=64, in1=-8, in2=14, in3=-15 => out=-15 (11110001)
-# Time=40000 | sel=00 | in0=-91, in1=90, in2=-61, in3=60 => out=-91 (10100101)
-# Time=50000 | sel=01 | in0=-91, in1=90, in2=-61, in3=60 => out=90 (01011010)
-# Time=60000 | sel=10 | in0=-91, in1=90, in2=-61, in3=60 => out=-61 (11000011)
-# Time=70000 | sel=11 | in0=-91, in1=90, in2=-61, in3=60 => out=60 (00111100)
-# ** Note: $stop    : C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v(49)
-#    Time: 80 ns  Iteration: 0  Instance: /mux4to1_8bit_tb
-# Break in Module mux4to1_8bit_tb at C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v line 49
-run -all
+# PASS: All values 0..64 converted to BCD properly!
+# ** Note: $finish    : C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v(24)
+#    Time: 650 ns  Iteration: 0  Instance: /eightbit_binary_to_bcd_tb
+# 1
+# Break in Module eightbit_binary_to_bcd_tb at C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v line 24
 # Causality operation skipped due to absence of debug database file
-# End time: 10:11:58 on Dec 05,2026, Elapsed time: 0:04:47
+# image file format "bmp" is unknown
+# image file format "bmp" is unknown
+# image file format "bmp" is unknown
+# End time: 15:43:19 on Dec 05,2026, Elapsed time: 0:05:36
 # Errors: 0, Warnings: 1
