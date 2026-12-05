@@ -10,92 +10,504 @@ Z0 !s99 nomlopt
 !i10e 25
 !i10f 100
 cModel Technology
-Z1 dC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/simulation/questa
+Z1 dC:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa
 T_opt
 !i145 1
 !i144 0
-!s110 1796458033
-V34QFa`TVYhD=]0<V8Kn=R3
-04 15 4 work mux4to1_8bit_tb fast 0
-=1-700894a7bccf-6b13c630-16b-42c8
+!s110 1796482772
+V6nhTQ986ZVfVzmLL5TQd^2
+04 6 4 work ALU_tb fast 0
+=1-1cce51474094-6b1426d4-160-778c
 R0
 !s12f OEM100
 !s12b OEM100
-!s124 OEM10U8 
+!s124 OEM10U235 
 !s135 nogc
 o-quiet -auto_acc_if_foreign -work work -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work +acc
 tCvgOpt 0 defaultOptions 1107585188
 n@_opt
 OL;O;2025.2;82
-vmux2to1_4bit
-2C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v
-!s110 1796458030
+vabs_4bit
+2C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v
+Z2 !s110 1796482771
 !i10b 1
-!s100 iNcmMVkLmR50JF2n``fe@0
-I^Fa4W9^I=c_:;Ag_A]dG01
+!s100 E0Z:b[ojQ7@BbXdXC`T2F2
+II;Z5d>Vz4N0DBd=cVzcmf2
 R1
-w1796417474
-8C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v
-FC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v
-!i122 0
-L0 1 33
-Z2 VDg1SIo80bB@j0V0VzS_@n1
-Z3 OL;L;2025.2;82
+Z3 w1796478288
+8C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v
+!i122 17
+L0 1 22
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+Z5 OL;L;2025.2;82
 r1
 !s85 0
 31
-!s108 1796458030.000000
-!s107 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project|C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v|
+Z6 !s108 1796482771.000000
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v|
 !i113 0
-Z4 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z5 !s92 -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z6 tCvgOpt 0 defaultOptions 1085333592
-vmux4to1_8bit
-2C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v
-Z7 !s110 1796458031
-!i10b 1
-!s100 _h`MEm4I^<gUQejRHE6JZ3
-Il<AgAoVhVcJHcK;_Je1fG0
-R1
-w1796417548
-8C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v
-FC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v
-!i122 1
-L0 1 23
+Z7 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z8 !s92 -work work {+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project} -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z9 tCvgOpt 0 defaultOptions 1085333592
+vabs_8bit
+2C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v
 R2
+!i10b 1
+!s100 98GI7ebENl`RVf4h@GL>Q3
+Iaj`k<aR;;bRNFMX:`]jnJ0
+R1
 R3
-r1
-!s85 0
-31
-Z8 !s108 1796458031.000000
-!s107 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project|C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v|
-!i113 0
+8C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v
+!i122 18
+Z10 L0 1 30
 R4
 R5
+r1
+!s85 0
+31
 R6
-vmux4to1_8bit_tb
-2C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v|
+!i113 0
 R7
-!i10b 1
-!s100 z3>IlCAz2lC>C7^dfdgR?1
-If=5W^mW3_;XZMDD1ZAn;63
-R1
-w1796457406
-8C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v
-FC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v
-!i122 2
-L0 3 50
+R8
+R9
+vadder
+2C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v
 R2
-R3
+!i10b 1
+!s100 _YoBCO>5JDXKbcM=22Z]P0
+IW1h<7^;aJWGVh`K`f6^0I2
+R1
+Z11 w1796474589
+8C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/adder.v
+!i122 16
+L0 1 21
+R4
+R5
 r1
 !s85 0
 31
-R8
-!s107 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project|C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v|
+R6
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v|
 !i113 0
+R7
+R8
+R9
+vALU
+2C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v
+Z12 !s110 1796482768
+!i10b 1
+!s100 1nzhagRgKo?oMn8PUjJZS2
+IHjK6TA?g6PYeU8;F_TgLb2
+R1
+w1796482347
+8C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v
+!i122 5
+L0 1 62
 R4
 R5
+r1
+!s85 0
+31
+Z13 !s108 1796482768.000000
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v|
+!i113 0
+R7
+R8
+R9
+n@a@l@u
+vALU_tb
+2C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v
+R2
+!i10b 1
+!s100 Tkbj8dP4^d<8kYSBZ`Zh?3
+I]T6=UkN8Z>C_[dJ7R:5OI2
+R1
+w1796482631
+8C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v
+!i122 19
+L0 3 116
+R4
+R5
+r1
+!s85 0
+31
 R6
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v|
+!i113 0
+R7
+R8
+R9
+n@a@l@u_tb
+vbinary_to_bcd_step
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v
+R12
+!i10b 1
+!s100 KSRlOXajOANOeiR4f@c>`3
+IiB_D?`8=@LE>bBaYC<3;a3
+R1
+w1796477310
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v
+!i122 1
+L0 1 49
+R4
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v|
+!i113 0
+R7
+Z14 !s92 -work work {+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules} -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R9
+vdiv
+2C:/Users/Abdulrahman Essam/Documents/alu_project/div.v
+Z15 !s110 1796482770
+!i10b 1
+!s100 l`d:]]hRTn[8nTlU`FS_d3
+IP?[mG1S76Ud`k]=ldbj_n2
+R1
+w1796481770
+8C:/Users/Abdulrahman Essam/Documents/alu_project/div.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/div.v
+!i122 13
+L0 1 35
+R4
+R5
+r1
+!s85 0
+31
+Z16 !s108 1796482770.000000
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/div.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/div.v|
+!i113 0
+R7
+R8
+R9
+veightbit_binary_to_bcd
+2C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v
+R12
+!i10b 1
+!s100 43604Dj3`gOoncXAFEDz73
+Idi4K_O@i86=:d?JY5^Vlf3
+R1
+w1796477220
+8C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v
+!i122 3
+L0 1 19
+R4
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v|
+!i113 0
+R7
+R8
+R9
+veightbit_negator
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v
+R15
+!i10b 1
+!s100 QS2`18WYMn1PR23]0<[o<1
+ISYl^XGWNMUI4mP9T33NZ`1
+R1
+w1796403531
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v
+!i122 11
+L0 1 24
+R4
+R5
+r1
+!s85 0
+31
+R16
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v|
+!i113 0
+R7
+R14
+R9
+vfourbit_adder
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v
+Z17 !s110 1796482769
+!i10b 1
+!s100 7FAc<L20zZnO0bT>l[5QO3
+IO6K5nbJJ3^NY9NFdDSQz11
+R1
+w1796397408
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v
+!i122 7
+L0 1 14
+R4
+R5
+r1
+!s85 0
+31
+Z18 !s108 1796482769.000000
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v|
+!i113 0
+R7
+R14
+R9
+vfourbit_comparator
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v
+!s110 1796482767
+!i10b 1
+!s100 D_nRC;638;8J98`Jl@L7P1
+IaV`Xn8kN4GZ0IMCW[J5AS0
+R1
+w1796477223
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v
+!i122 0
+L0 1 11
+R4
+R5
+r1
+!s85 0
+31
+!s108 1796482767.000000
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v|
+!i113 0
+R7
+R14
+R9
+vfourbit_inverter
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v
+R17
+!i10b 1
+!s100 @oTNI>JSND?NbzLD4P2R@0
+I4P_od75?RVP42F25[koH10
+R1
+w1796397423
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v
+!i122 8
+L0 1 6
+R4
+R5
+r1
+!s85 0
+31
+R18
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v|
+!i113 0
+R7
+R14
+R9
+vfourbit_negator
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v
+R17
+!i10b 1
+!s100 [n238loA8e2LOjMNcgEk>0
+I2NeWfe8eLKI<OH``mGXT_3
+R1
+w1796399607
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v
+!i122 10
+L0 1 16
+R4
+R5
+r1
+!s85 0
+31
+R18
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v|
+!i113 0
+R7
+R14
+R9
+vfull_adder
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v
+R17
+!i10b 1
+!s100 VIT>RBHgKX6`Af_hoV>N52
+IEJmJEdEY]5He;T4ge3C0f3
+R1
+w1796396820
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v
+!i122 6
+L0 1 10
+R4
+R5
+r1
+!s85 0
+31
+R18
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v|
+!i113 0
+R7
+R14
+R9
+vMultiplier
+2C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v
+R12
+!i10b 1
+!s100 2W4I;YS;E[E``1Y89o?8d2
+IMO6LPl;^@c;;iQWJd4KaQ3
+R1
+w1796479461
+8C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v
+!i122 2
+L0 1 38
+R4
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v|
+!i113 0
+R7
+R8
+R9
+n@multiplier
+vmux2to1_fourbit
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v
+R17
+!i10b 1
+!s100 IoHnV4H57iK=>C=m@N23n2
+I]P[6>GlN3]l_A<fPT:Abl0
+R1
+w1796398008
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v
+!i122 9
+L0 1 8
+R4
+R5
+r1
+!s85 0
+31
+R18
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v|
+!i113 0
+R7
+R14
+R9
+vmux4to1_8bit
+2C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v
+R2
+!i10b 1
+!s100 l5=4>fBgVYJk_g@DO83gE1
+Im_Tzi<6^_NZjgCWlDdfjB0
+R1
+R11
+8C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v
+!i122 15
+L0 1 55
+R4
+R5
+r1
+!s85 0
+31
+R16
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v|
+!i113 0
+R7
+R8
+R9
+vrestore_stage_div
+2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v
+R15
+!i10b 1
+!s100 =C4D<6aLUVeH_DXn_CX1G2
+I49>]0>IBimHGLaKnJI04<0
+R1
+w1796402172
+8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v
+!i122 12
+R10
+R4
+R5
+r1
+!s85 0
+31
+R16
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v|
+!i113 0
+R7
+R14
+R9
+vSEGMENTDEC
+2C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v
+R12
+!i10b 1
+!s100 Sn9]K9b[8zoO6PzmMZI;21
+Il=7omW`lG0c?4mnT5UHom1
+R1
+R11
+8C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v
+!i122 4
+L0 1 12
+R4
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v|
+!i113 0
+R7
+R8
+R9
+n@s@e@g@m@e@n@t@d@e@c
+vsubtractor
+2C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v
+R15
+!i10b 1
+!s100 ;H3k^8=miFhI_f?_=0MgT1
+IZ2fYBU6]4OL[`:7I9m<g[1
+R1
+R11
+8C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v
+FC:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v
+!i122 14
+L0 1 31
+R4
+R5
+r1
+!s85 0
+31
+R16
+!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v|
+!i113 0
+R7
+R8
+R9

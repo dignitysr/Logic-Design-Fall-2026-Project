@@ -1,4 +1,1219 @@
-|mux4to1_8bit
+|ALU
+a[0] => a[0].IN4
+a[1] => a[1].IN4
+a[2] => a[2].IN4
+a[3] => a[3].IN4
+b[0] => b[0].IN4
+b[1] => b[1].IN4
+b[2] => b[2].IN4
+b[3] => b[3].IN4
+sel[0] => sel[0].IN1
+sel[1] => sel[1].IN1
+r[0] << SEGMENTDEC:seg1.segment
+r[1] << SEGMENTDEC:seg1.segment
+r[2] << SEGMENTDEC:seg1.segment
+r[3] << SEGMENTDEC:seg1.segment
+r[4] << SEGMENTDEC:seg1.segment
+r[5] << SEGMENTDEC:seg1.segment
+r[6] << SEGMENTDEC:seg1.segment
+r[7] << SEGMENTDEC:seg2.segment
+r[8] << SEGMENTDEC:seg2.segment
+r[9] << SEGMENTDEC:seg2.segment
+r[10] << SEGMENTDEC:seg2.segment
+r[11] << SEGMENTDEC:seg2.segment
+r[12] << SEGMENTDEC:seg2.segment
+r[13] << SEGMENTDEC:seg2.segment
+rem[0] << SEGMENTDEC:seg3.segment
+rem[1] << SEGMENTDEC:seg3.segment
+rem[2] << SEGMENTDEC:seg3.segment
+rem[3] << SEGMENTDEC:seg3.segment
+rem[4] << SEGMENTDEC:seg3.segment
+rem[5] << SEGMENTDEC:seg3.segment
+rem[6] << SEGMENTDEC:seg3.segment
+rem[7] << SEGMENTDEC:seg3.segment
+dzf << dzf.DB_MAX_OUTPUT_PORT_TYPE
+zf << WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+sf << r_tcp[7].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|adder:add
+A[0] => A5[0].IN1
+A[1] => A5[1].IN1
+A[2] => A5[2].IN1
+A[3] => A5[3].IN2
+B[0] => B5[0].IN1
+B[1] => B5[1].IN1
+B[2] => B5[2].IN1
+B[3] => B5[3].IN2
+R[0] <= full_adder:fa0.sum
+R[1] <= full_adder:fa1.sum
+R[2] <= full_adder:fa2.sum
+R[3] <= full_adder:fa3.sum
+R[4] <= full_adder:fa4.sum
+R[5] <= full_adder:fa4.sum
+R[6] <= full_adder:fa4.sum
+R[7] <= full_adder:fa4.sum
+
+
+|ALU|adder:add|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|adder:add|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|adder:add|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|adder:add|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|adder:add|full_adder:fa4
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|subtractor:s
+A[0] => A[0].IN1
+A[1] => A[1].IN1
+A[2] => A[2].IN1
+A[3] => A[3].IN2
+B[0] => B_inv[0].IN1
+B[1] => B_inv[1].IN1
+B[2] => B_inv[2].IN1
+B[3] => B_inv[3].IN2
+R[0] <= full_adder:fa0.sum
+R[1] <= full_adder:fa1.sum
+R[2] <= full_adder:fa2.sum
+R[3] <= full_adder:fa3.sum
+R[4] <= full_adder:fa4.sum
+R[5] <= full_adder:fa4.sum
+R[6] <= full_adder:fa4.sum
+R[7] <= full_adder:fa4.sum
+
+
+|ALU|subtractor:s|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|subtractor:s|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|subtractor:s|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|subtractor:s|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|subtractor:s|full_adder:fa4
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m
+A[0] => comb.IN0
+A[0] => comb.IN0
+A[0] => comb.IN0
+A[0] => comb.IN0
+A[1] => comb.IN0
+A[1] => comb.IN0
+A[1] => comb.IN0
+A[1] => comb.IN0
+A[2] => comb.IN0
+A[2] => comb.IN0
+A[2] => comb.IN0
+A[2] => comb.IN0
+A[3] => comb.IN0
+A[3] => comb.IN0
+A[3] => comb.IN0
+A[3] => comb.IN0
+B[0] => comb.IN1
+B[0] => comb.IN1
+B[0] => comb.IN1
+B[0] => comb.IN1
+B[1] => comb.IN1
+B[1] => comb.IN1
+B[1] => comb.IN1
+B[1] => comb.IN1
+B[2] => comb.IN1
+B[2] => comb.IN1
+B[2] => comb.IN1
+B[2] => comb.IN1
+B[3] => comb.IN1
+B[3] => comb.IN1
+B[3] => comb.IN1
+B[3] => comb.IN1
+R[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+R[1] <= fourbit_adder:first.sum
+R[2] <= fourbit_adder:second.sum
+R[3] <= fourbit_adder:third.sum
+R[4] <= fourbit_adder:third.sum
+R[5] <= fourbit_adder:third.sum
+R[6] <= fourbit_adder:third.sum
+R[7] <= fourbit_adder:third.cout
+
+
+|ALU|Multiplier:m|fourbit_adder:first
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|Multiplier:m|fourbit_adder:first|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:first|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:first|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:first|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:second
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|Multiplier:m|fourbit_adder:second|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:second|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:second|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:second|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:third
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|Multiplier:m|fourbit_adder:third|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:third|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:third|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|Multiplier:m|fourbit_adder:third|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => sign_a.IN3
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => sign_b.IN2
+r[0] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[1] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[2] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[3] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[4] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[5] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[6] <= r.DB_MAX_OUTPUT_PORT_TYPE
+r[7] <= r.DB_MAX_OUTPUT_PORT_TYPE
+rem[0] <= rem.DB_MAX_OUTPUT_PORT_TYPE
+rem[1] <= rem.DB_MAX_OUTPUT_PORT_TYPE
+rem[2] <= rem.DB_MAX_OUTPUT_PORT_TYPE
+rem[3] <= rem.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absA
+a[0] => comb.IN0
+a[1] => comb.IN0
+a[2] => comb.IN0
+a[3] => comb.IN0
+sign => sign.IN1
+out[0] <= fourbit_adder:fa.sum
+out[1] <= fourbit_adder:fa.sum
+out[2] <= fourbit_adder:fa.sum
+out[3] <= fourbit_adder:fa.sum
+
+
+|ALU|div:d|fourbit_negator:absA|fourbit_adder:fa
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|fourbit_negator:absA|fourbit_adder:fa|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absA|fourbit_adder:fa|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absA|fourbit_adder:fa|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absA|fourbit_adder:fa|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absB
+a[0] => comb.IN0
+a[1] => comb.IN0
+a[2] => comb.IN0
+a[3] => comb.IN0
+sign => sign.IN1
+out[0] <= fourbit_adder:fa.sum
+out[1] <= fourbit_adder:fa.sum
+out[2] <= fourbit_adder:fa.sum
+out[3] <= fourbit_adder:fa.sum
+
+
+|ALU|div:d|fourbit_negator:absB|fourbit_adder:fa
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|fourbit_negator:absB|fourbit_adder:fa|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absB|fourbit_adder:fa|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absB|fourbit_adder:fa|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:absB|fourbit_adder:fa|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_inverter:fi
+a[0] => b[0].DATAIN
+a[1] => b[1].DATAIN
+a[2] => b[2].DATAIN
+a[3] => b[3].DATAIN
+b[0] <= a[0].DB_MAX_OUTPUT_PORT_TYPE
+b[1] <= a[1].DB_MAX_OUTPUT_PORT_TYPE
+b[2] <= a[2].DB_MAX_OUTPUT_PORT_TYPE
+b[3] <= a[3].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st0
+p_in[0] => shifted[1].IN2
+p_in[1] => shifted[2].IN2
+p_in[2] => shifted[3].IN2
+p_in[3] => comb.IN1
+q_in[0] => q_out[1].DATAIN
+q_in[1] => q_out[2].DATAIN
+q_in[2] => q_out[3].DATAIN
+q_in[3] => shifted[0].IN2
+inv_mag_b[0] => inv_mag_b[0].IN1
+inv_mag_b[1] => inv_mag_b[1].IN1
+inv_mag_b[2] => inv_mag_b[2].IN1
+inv_mag_b[3] => inv_mag_b[3].IN1
+p_out[0] <= mux2to1_fourbit:p_mux.out
+p_out[1] <= mux2to1_fourbit:p_mux.out
+p_out[2] <= mux2to1_fourbit:p_mux.out
+p_out[3] <= mux2to1_fourbit:p_mux.out
+q_out[0] <= fit.DB_MAX_OUTPUT_PORT_TYPE
+q_out[1] <= q_in[0].DB_MAX_OUTPUT_PORT_TYPE
+q_out[2] <= q_in[1].DB_MAX_OUTPUT_PORT_TYPE
+q_out[3] <= q_in[2].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st0|fourbit_adder:sub
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|restore_stage_div:st0|fourbit_adder:sub|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st0|fourbit_adder:sub|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st0|fourbit_adder:sub|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st0|fourbit_adder:sub|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st0|mux2to1_fourbit:p_mux
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st1
+p_in[0] => shifted[1].IN2
+p_in[1] => shifted[2].IN2
+p_in[2] => shifted[3].IN2
+p_in[3] => comb.IN1
+q_in[0] => q_out[1].DATAIN
+q_in[1] => q_out[2].DATAIN
+q_in[2] => q_out[3].DATAIN
+q_in[3] => shifted[0].IN2
+inv_mag_b[0] => inv_mag_b[0].IN1
+inv_mag_b[1] => inv_mag_b[1].IN1
+inv_mag_b[2] => inv_mag_b[2].IN1
+inv_mag_b[3] => inv_mag_b[3].IN1
+p_out[0] <= mux2to1_fourbit:p_mux.out
+p_out[1] <= mux2to1_fourbit:p_mux.out
+p_out[2] <= mux2to1_fourbit:p_mux.out
+p_out[3] <= mux2to1_fourbit:p_mux.out
+q_out[0] <= fit.DB_MAX_OUTPUT_PORT_TYPE
+q_out[1] <= q_in[0].DB_MAX_OUTPUT_PORT_TYPE
+q_out[2] <= q_in[1].DB_MAX_OUTPUT_PORT_TYPE
+q_out[3] <= q_in[2].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st1|fourbit_adder:sub
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|restore_stage_div:st1|fourbit_adder:sub|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st1|fourbit_adder:sub|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st1|fourbit_adder:sub|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st1|fourbit_adder:sub|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st1|mux2to1_fourbit:p_mux
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st2
+p_in[0] => shifted[1].IN2
+p_in[1] => shifted[2].IN2
+p_in[2] => shifted[3].IN2
+p_in[3] => comb.IN1
+q_in[0] => q_out[1].DATAIN
+q_in[1] => q_out[2].DATAIN
+q_in[2] => q_out[3].DATAIN
+q_in[3] => shifted[0].IN2
+inv_mag_b[0] => inv_mag_b[0].IN1
+inv_mag_b[1] => inv_mag_b[1].IN1
+inv_mag_b[2] => inv_mag_b[2].IN1
+inv_mag_b[3] => inv_mag_b[3].IN1
+p_out[0] <= mux2to1_fourbit:p_mux.out
+p_out[1] <= mux2to1_fourbit:p_mux.out
+p_out[2] <= mux2to1_fourbit:p_mux.out
+p_out[3] <= mux2to1_fourbit:p_mux.out
+q_out[0] <= fit.DB_MAX_OUTPUT_PORT_TYPE
+q_out[1] <= q_in[0].DB_MAX_OUTPUT_PORT_TYPE
+q_out[2] <= q_in[1].DB_MAX_OUTPUT_PORT_TYPE
+q_out[3] <= q_in[2].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st2|fourbit_adder:sub
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|restore_stage_div:st2|fourbit_adder:sub|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st2|fourbit_adder:sub|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st2|fourbit_adder:sub|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st2|fourbit_adder:sub|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st2|mux2to1_fourbit:p_mux
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st3
+p_in[0] => shifted[1].IN2
+p_in[1] => shifted[2].IN2
+p_in[2] => shifted[3].IN2
+p_in[3] => comb.IN1
+q_in[0] => q_out[1].DATAIN
+q_in[1] => q_out[2].DATAIN
+q_in[2] => q_out[3].DATAIN
+q_in[3] => shifted[0].IN2
+inv_mag_b[0] => inv_mag_b[0].IN1
+inv_mag_b[1] => inv_mag_b[1].IN1
+inv_mag_b[2] => inv_mag_b[2].IN1
+inv_mag_b[3] => inv_mag_b[3].IN1
+p_out[0] <= mux2to1_fourbit:p_mux.out
+p_out[1] <= mux2to1_fourbit:p_mux.out
+p_out[2] <= mux2to1_fourbit:p_mux.out
+p_out[3] <= mux2to1_fourbit:p_mux.out
+q_out[0] <= fit.DB_MAX_OUTPUT_PORT_TYPE
+q_out[1] <= q_in[0].DB_MAX_OUTPUT_PORT_TYPE
+q_out[2] <= q_in[1].DB_MAX_OUTPUT_PORT_TYPE
+q_out[3] <= q_in[2].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st3|fourbit_adder:sub
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|restore_stage_div:st3|mux2to1_fourbit:p_mux
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en
+a[0] => comb.IN0
+a[1] => comb.IN0
+a[2] => comb.IN0
+a[3] => comb.IN0
+sign => sign.IN1
+out[0] <= fourbit_adder:fa_low.sum
+out[1] <= fourbit_adder:fa_low.sum
+out[2] <= fourbit_adder:fa_low.sum
+out[3] <= fourbit_adder:fa_low.sum
+out[4] <= fourbit_adder:fa_high.sum
+out[5] <= fourbit_adder:fa_high.sum
+out[6] <= fourbit_adder:fa_high.sum
+out[7] <= fourbit_adder:fa_high.sum
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_low
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_low|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_low|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_low|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_low|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_high
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_high|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_high|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_high|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|eightbit_negator:en|fourbit_adder:fa_high|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:fn
+a[0] => comb.IN0
+a[1] => comb.IN0
+a[2] => comb.IN0
+a[3] => comb.IN0
+sign => sign.IN1
+out[0] <= fourbit_adder:fa.sum
+out[1] <= fourbit_adder:fa.sum
+out[2] <= fourbit_adder:fa.sum
+out[3] <= fourbit_adder:fa.sum
+
+
+|ALU|div:d|fourbit_negator:fn|fourbit_adder:fa
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|div:d|fourbit_negator:fn|fourbit_adder:fa|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:fn|fourbit_adder:fa|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:fn|fourbit_adder:fa|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|div:d|fourbit_negator:fn|fourbit_adder:fa|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|mux4to1_8bit:mux1
 in0[0] => in0[0].IN1
 in0[1] => in0[1].IN1
 in0[2] => in0[2].IN1
@@ -43,7 +1258,7 @@ out[6] <= mux2to1_fourbit:m_high_out.out
 out[7] <= mux2to1_fourbit:m_high_out.out
 
 
-|mux4to1_8bit|mux2to1_fourbit:m_low_01
+|ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_low_01
 a[0] => out.DATAB
 a[1] => out.DATAB
 a[2] => out.DATAB
@@ -62,7 +1277,7 @@ out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_fourbit:m_low_23
+|ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_low_23
 a[0] => out.DATAB
 a[1] => out.DATAB
 a[2] => out.DATAB
@@ -81,7 +1296,7 @@ out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_fourbit:m_low_out
+|ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_low_out
 a[0] => out.DATAB
 a[1] => out.DATAB
 a[2] => out.DATAB
@@ -100,7 +1315,7 @@ out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_fourbit:m_high_01
+|ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_high_01
 a[0] => out.DATAB
 a[1] => out.DATAB
 a[2] => out.DATAB
@@ -119,7 +1334,7 @@ out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_fourbit:m_high_23
+|ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_high_23
 a[0] => out.DATAB
 a[1] => out.DATAB
 a[2] => out.DATAB
@@ -138,7 +1353,7 @@ out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_fourbit:m_high_out
+|ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_high_out
 a[0] => out.DATAB
 a[1] => out.DATAB
 a[2] => out.DATAB
@@ -155,5 +1370,2371 @@ out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
 out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_4bit:abs4
+in[0] => g_x0.IN0
+in[1] => g_x1.IN0
+in[2] => g_x2.IN0
+in[3] => sign.IN1
+out[0] <= full_adder:fa0.sum
+out[1] <= full_adder:fa1.sum
+out[2] <= full_adder:fa2.sum
+out[3] <= full_adder:fa3.sum
+
+
+|ALU|abs_4bit:abs4|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_4bit:abs4|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_4bit:abs4|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_4bit:abs4|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8
+in[0] => g_x0.IN0
+in[1] => g_x1.IN0
+in[2] => g_x2.IN0
+in[3] => g_x3.IN0
+in[4] => g_x4.IN0
+in[5] => g_x5.IN0
+in[6] => g_x6.IN0
+in[7] => sign.IN1
+out[0] <= full_adder:fa0.sum
+out[1] <= full_adder:fa1.sum
+out[2] <= full_adder:fa2.sum
+out[3] <= full_adder:fa3.sum
+out[4] <= full_adder:fa4.sum
+out[5] <= full_adder:fa5.sum
+out[6] <= full_adder:fa6.sum
+out[7] <= full_adder:fa7.sum
+
+
+|ALU|abs_8bit:abs8|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa4
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa5
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa6
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|abs_8bit:abs8|full_adder:fa7
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd
+in[0] => shared[0].IN1
+in[1] => shared[1].IN1
+in[2] => shared[2].IN1
+in[3] => shared[3].IN1
+in[4] => shared[4].IN1
+in[5] => shared[5].IN1
+in[6] => shared[6].IN1
+in[7] => shared[7].IN1
+out[0] <= binary_to_bcd_step:bcd8.out
+out[1] <= binary_to_bcd_step:bcd8.out
+out[2] <= binary_to_bcd_step:bcd8.out
+out[3] <= binary_to_bcd_step:bcd8.out
+out[4] <= binary_to_bcd_step:bcd8.out
+out[5] <= binary_to_bcd_step:bcd8.out
+out[6] <= binary_to_bcd_step:bcd8.out
+out[7] <= binary_to_bcd_step:bcd8.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd2|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd3|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd4|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8
+in[0] => out[1].DATAIN
+in[1] => out[2].DATAIN
+in[2] => out[3].DATAIN
+in[3] => out[4].DATAIN
+in[4] => out[5].DATAIN
+in[5] => out[6].DATAIN
+in[6] => out[7].DATAIN
+in[7] => out[8].DATAIN
+in[8] => bcd[0].IN3
+in[9] => bcd[1].IN3
+in[10] => bcd[2].IN3
+in[11] => bcd[3].IN3
+in[12] => bcd[4].IN3
+in[13] => bcd[5].IN3
+in[14] => bcd[6].IN3
+in[15] => bcd[7].IN3
+out[0] <= <GND>
+out[1] <= in[0].DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= in[1].DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= in[2].DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= in[3].DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= in[4].DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= in[5].DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= in[6].DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= in[7].DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= mux2to1_fourbit:mux2.out
+out[10] <= mux2to1_fourbit:mux2.out
+out[11] <= mux2to1_fourbit:mux2.out
+out[12] <= mux2to1_fourbit:mux2.out
+out[13] <= mux2to1_fourbit:mux1.out
+out[14] <= mux2to1_fourbit:mux1.out
+out[15] <= mux2to1_fourbit:mux1.out
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_comparator:fc1
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa1|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa1|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa1|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa1|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|mux2to1_fourbit:mux1
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_comparator:fc2
+a[0] => LessThan0.IN4
+a[0] => Equal0.IN3
+a[0] => LessThan1.IN4
+a[1] => LessThan0.IN3
+a[1] => Equal0.IN2
+a[1] => LessThan1.IN3
+a[2] => LessThan0.IN2
+a[2] => Equal0.IN1
+a[2] => LessThan1.IN2
+a[3] => LessThan0.IN1
+a[3] => Equal0.IN0
+a[3] => LessThan1.IN1
+b[0] => LessThan0.IN8
+b[0] => Equal0.IN7
+b[0] => LessThan1.IN8
+b[1] => LessThan0.IN7
+b[1] => Equal0.IN6
+b[1] => LessThan1.IN7
+b[2] => LessThan0.IN6
+b[2] => Equal0.IN5
+b[2] => LessThan1.IN6
+b[3] => LessThan0.IN5
+b[3] => Equal0.IN4
+b[3] => LessThan1.IN5
+gt <= LessThan0.DB_MAX_OUTPUT_PORT_TYPE
+eq <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+lt <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+cin => cin.IN1
+sum[0] <= full_adder:fa0.sum
+sum[1] <= full_adder:fa1.sum
+sum[2] <= full_adder:fa2.sum
+sum[3] <= full_adder:fa3.sum
+cout <= full_adder:fa3.cout
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2|full_adder:fa0
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2|full_adder:fa1
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2|full_adder:fa2
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2|full_adder:fa3
+a => sum.IN0
+a => cout.IN0
+b => sum.IN1
+b => cout.IN1
+cin => sum.IN1
+cin => cout.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+cout <= cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|mux2to1_fourbit:mux2
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|ALU|SEGMENTDEC:seg1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[1] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+segment[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[3] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[4] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[5] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[6] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[7] <= <GND>
+
+
+|ALU|SEGMENTDEC:seg2
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[1] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+segment[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[3] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[4] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[5] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[6] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[7] <= <GND>
+
+
+|ALU|SEGMENTDEC:seg3
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[0] => comb.IN1
+bcd[0] => comb.IN0
+bcd[0] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[1] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN0
+bcd[1] => comb.IN1
+bcd[1] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[2] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+bcd[3] => comb.IN1
+segment[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[3] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[4] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[5] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[6] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segment[7] <= <GND>
 
 

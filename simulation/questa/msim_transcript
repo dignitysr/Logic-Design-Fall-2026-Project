@@ -21,56 +21,272 @@
 # vmap work rtl_work
 # Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
 # vmap work rtl_work 
-# ** Note: (vmap-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
-# Copying c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini to modelsim.ini
+# ** Note: (vmap-220) 'd:/quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# Copying d:/quartus/questa_fse/win64/../modelsim.ini to modelsim.ini
 # Modifying modelsim.ini
 # 
-# vlog  -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project {C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v}
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 10:07:10 on Dec 05,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project" C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v 
+# Start time: 16:59:27 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module mux2to1_4bit
+# -- Compiling module fourbit_comparator
 # 
 # Top level modules:
-# 	mux2to1_4bit
-# End time: 10:07:10 on Dec 05,2026, Elapsed time: 0:00:00
+# 	fourbit_comparator
+# End time: 16:59:27 on Dec 05,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vlog  -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project {C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v}
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 10:07:11 on Dec 05,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project" C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v 
+# Start time: 16:59:28 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module binary_to_bcd_step
+# 
+# Top level modules:
+# 	binary_to_bcd_step
+# End time: 16:59:28 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:28 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module Multiplier
+# 
+# Top level modules:
+# 	Multiplier
+# End time: 16:59:28 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:28 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module eightbit_binary_to_bcd
+# 
+# Top level modules:
+# 	eightbit_binary_to_bcd
+# End time: 16:59:28 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:28 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module SEGMENTDEC
+# 
+# Top level modules:
+# 	SEGMENTDEC
+# End time: 16:59:28 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:28 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module ALU
+# 
+# Top level modules:
+# 	ALU
+# End time: 16:59:28 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:29 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module full_adder
+# 
+# Top level modules:
+# 	full_adder
+# End time: 16:59:29 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:29 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module fourbit_adder
+# 
+# Top level modules:
+# 	fourbit_adder
+# End time: 16:59:29 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:29 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module fourbit_inverter
+# 
+# Top level modules:
+# 	fourbit_inverter
+# End time: 16:59:29 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:29 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module mux2to1_fourbit
+# 
+# Top level modules:
+# 	mux2to1_fourbit
+# End time: 16:59:29 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:29 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module fourbit_negator
+# 
+# Top level modules:
+# 	fourbit_negator
+# End time: 16:59:29 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:30 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module eightbit_negator
+# 
+# Top level modules:
+# 	eightbit_negator
+# End time: 16:59:30 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project/common_modules {C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:30 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules" C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module restore_stage_div
+# 
+# Top level modules:
+# 	restore_stage_div
+# End time: 16:59:30 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/div.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:30 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/div.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module div
+# 
+# Top level modules:
+# 	div
+# End time: 16:59:30 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:30 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module subtractor
+# 
+# Top level modules:
+# 	subtractor
+# End time: 16:59:30 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:30 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
 # -- Compiling module mux4to1_8bit
 # 
 # Top level modules:
 # 	mux4to1_8bit
-# End time: 10:07:11 on Dec 05,2026, Elapsed time: 0:00:00
+# End time: 16:59:31 on Dec 05,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
-# 
-# vlog  -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project {C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v}
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 10:07:11 on Dec 05,2026
-# vlog -reportprogress 300 -work work "+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project" C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v 
+# Start time: 16:59:31 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
-# -- Compiling module mux4to1_8bit_tb
+# -- Compiling module adder
 # 
 # Top level modules:
-# 	mux4to1_8bit_tb
-# End time: 10:07:11 on Dec 05,2026, Elapsed time: 0:00:00
+# 	adder
+# End time: 16:59:31 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:31 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module abs_4bit
+# 
+# Top level modules:
+# 	abs_4bit
+# End time: 16:59:31 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:31 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module abs_8bit
+# 
+# Top level modules:
+# 	abs_8bit
+# End time: 16:59:31 on Dec 05,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # 
-# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs="+acc"  mux4to1_8bit_tb
+# vlog  -work work +incdir+C:/Users/Abdulrahman\ Essam/Documents/alu_project {C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:59:31 on Dec 05,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project" C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module ALU_tb
+# 
+# Top level modules:
+# 	ALU_tb
+# End time: 16:59:31 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs="+acc"  ALU_tb
 # ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
-# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs=""+acc"" mux4to1_8bit_tb 
-# Start time: 10:07:11 on Dec 05,2026
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs=""+acc"" ALU_tb 
+# Start time: 16:59:31 on Dec 05,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
 # ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
 # ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
-# Loading work.mux4to1_8bit_tb(fast)
+# Loading work.ALU_tb(fast)
+# Loading work.ALU(fast)
+# Loading work.adder(fast)
+# Loading work.full_adder(fast)
+# Loading work.subtractor(fast)
+# Loading work.Multiplier(fast)
+# Loading work.fourbit_adder(fast)
+# Loading work.div(fast)
+# Loading work.fourbit_negator(fast)
+# Loading work.fourbit_inverter(fast)
+# Loading work.restore_stage_div(fast)
+# Loading work.mux2to1_fourbit(fast)
+# Loading work.eightbit_negator(fast)
 # Loading work.mux4to1_8bit(fast)
-# Loading work.mux2to1_4bit(fast)
+# Loading work.abs_4bit(fast)
+# Loading work.abs_8bit(fast)
+# Loading work.eightbit_binary_to_bcd(fast)
+# Loading work.binary_to_bcd_step(fast)
+# Loading work.fourbit_comparator(fast)
+# Loading work.SEGMENTDEC(fast)
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (8) for port 'rem_tcp_out'. The port definition is at: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v(5).
+#    Time: 0 ps  Iteration: 0  Instance: /ALU_tb/uut File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v Line: 31
+# ** Warning: (vsim-3015) [PCDPC] - Port size (8) does not match connection size (14) for port 'r_tcp_out'. The port definition is at: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v(6).
+#    Time: 0 ps  Iteration: 0  Instance: /ALU_tb/uut File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v Line: 31
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (8) for port 'rem_absolute_out'. The port definition is at: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v(7).
+#    Time: 0 ps  Iteration: 0  Instance: /ALU_tb/uut File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v Line: 31
+# ** Warning: (vsim-3015) [PCDPC] - Port size (8) does not match connection size (14) for port 'r_absolute_out'. The port definition is at: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v(8).
+#    Time: 0 ps  Iteration: 0  Instance: /ALU_tb/uut File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v Line: 31
+# ** Warning: (vsim-3015) [PCDPC] - Port size (8) does not match connection size (7) for port 'segment'. The port definition is at: C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v(3).
+#    Time: 0 ps  Iteration: 0  Instance: /ALU_tb/uut/seg1 File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 57
+# ** Warning: (vsim-3015) [PCDPC] - Port size (8) does not match connection size (7) for port 'segment'. The port definition is at: C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v(3).
+#    Time: 0 ps  Iteration: 0  Instance: /ALU_tb/uut/seg2 File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 58
 # 
 # add wave *
 # view structure
@@ -78,18 +294,15 @@
 # view signals
 # .main_pane.objects.interior.cs.body.tree
 # run -all
-# Time=0 | sel=00 | in0=64, in1=-8, in2=14, in3=-15 => out=64 (01000000)
-# Time=10000 | sel=01 | in0=64, in1=-8, in2=14, in3=-15 => out=-8 (11111000)
-# Time=20000 | sel=10 | in0=64, in1=-8, in2=14, in3=-15 => out=14 (00001110)
-# Time=30000 | sel=11 | in0=64, in1=-8, in2=14, in3=-15 => out=-15 (11110001)
-# Time=40000 | sel=00 | in0=-91, in1=90, in2=-61, in3=60 => out=-91 (10100101)
-# Time=50000 | sel=01 | in0=-91, in1=90, in2=-61, in3=60 => out=90 (01011010)
-# Time=60000 | sel=10 | in0=-91, in1=90, in2=-61, in3=60 => out=-61 (11000011)
-# Time=70000 | sel=11 | in0=-91, in1=90, in2=-61, in3=60 => out=60 (00111100)
-# ** Note: $stop    : C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v(49)
-#    Time: 80 ns  Iteration: 0  Instance: /mux4to1_8bit_tb
-# Break in Module mux4to1_8bit_tb at C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v line 49
-run -all
-# Causality operation skipped due to absence of debug database file
-# End time: 10:11:58 on Dec 05,2026, Elapsed time: 0:04:47
-# Errors: 0, Warnings: 1
+# =========================================================
+#   Starting Exhaustive 1024-Case Testbench for 'ALU'
+# =========================================================
+# =========================================================
+#   PASS: All 1024 ALU test cases matched!
+# =========================================================
+# ** Note: $finish    : C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v(115)
+#    Time: 10240 ns  Iteration: 0  Instance: /ALU_tb
+# 1
+# Break in Module ALU_tb at C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v line 115
+# End time: 17:01:19 on Dec 05,2026, Elapsed time: 0:01:48
+# Errors: 0, Warnings: 7

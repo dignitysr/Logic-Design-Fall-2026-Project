@@ -2,11 +2,8 @@ module div (
 	input wire[3:0] a,
 	input wire[3:0] b,
 	output wire[7:0] r,
-	output wire[3:0] rem,
-	output wire dbz
+	output wire[3:0] rem
 );
-	assign dbz = ~(b[3] | b[2] | b[1] | b[0]);
-	
 	wire sign_a = a[3];
 	wire sign_b = b[3];
 	wire[3:0] mag_a, mag_b;
@@ -26,7 +23,14 @@ module div (
 	
 	wire q_sign = sign_a ^ sign_b;
 	
-	eightbit_negator en(.a(q4), .sign(q_sign), .out(r));
-	fourbit_negator fn(.a(p4), .sign(sign_a), .out(rem));
+   wire[7:0] r_signed;
+   wire[3:0] rem_signed;
+
+   eightbit_negator en(.a(q4), .sign(q_sign), .out(r_signed));
+   fourbit_negator fn(.a(p4), .sign(sign_a), .out(rem_signed));
+
+   wire b_not_zero = (|b);
+   assign r = r_signed & {8{b_not_zero}};
+   assign rem = rem_signed & {4{b_not_zero}};
 endmodule
 	

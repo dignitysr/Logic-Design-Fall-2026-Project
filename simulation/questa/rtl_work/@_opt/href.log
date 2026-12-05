@@ -1,0 +1,5 @@
+BEGIN 1:ALU:fast:work
+    out_rem :  1:ALU_tb:fast:work
+    r_tcp :  1:ALU_tb:fast:work
+    r_bcd :  1:ALU_tb:fast:work
+END 

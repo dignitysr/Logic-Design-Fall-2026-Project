@@ -17,7 +17,7 @@
 // PROGRAM "Quartus Prime"
 // VERSION "Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
 
-// DATE "12/04/2026 19:00:11"
+// DATE "12/05/2026 16:58:50"
 
 // 
 // Device: Altera 5CGXFC7C7F23C8 Package FBGA484
@@ -29,40 +29,92 @@
 
 `timescale 1 ps/ 1 ps
 
-module div (
+module ALU (
 	a,
 	b,
+	sel,
+	rem_tcp_out,
+	r_tcp_out,
+	rem_absolute_out,
+	r_absolute_out,
 	r,
 	rem,
-	dbz);
+	dzf,
+	zf,
+	sf);
 input 	[3:0] a;
 input 	[3:0] b;
-output 	[7:0] r;
-output 	[3:0] rem;
-output 	dbz;
+input 	[1:0] sel;
+output 	[3:0] rem_tcp_out;
+output 	[7:0] r_tcp_out;
+output 	[3:0] rem_absolute_out;
+output 	[7:0] r_absolute_out;
+output 	[13:0] r;
+output 	[7:0] rem;
+output 	dzf;
+output 	zf;
+output 	sf;
 
 // Design Ports Information
-// r[0]	=>  Location: PIN_N21,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[1]	=>  Location: PIN_M16,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[2]	=>  Location: PIN_N20,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[3]	=>  Location: PIN_N16,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[4]	=>  Location: PIN_R21,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[5]	=>  Location: PIN_P18,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[6]	=>  Location: PIN_R16,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// r[7]	=>  Location: PIN_P22,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// rem[0]	=>  Location: PIN_M21,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// rem[1]	=>  Location: PIN_P16,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// rem[2]	=>  Location: PIN_K21,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// rem[3]	=>  Location: PIN_L18,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// dbz	=>  Location: PIN_L17,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// b[2]	=>  Location: PIN_M18,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// b[1]	=>  Location: PIN_K17,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// b[0]	=>  Location: PIN_L22,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// b[3]	=>  Location: PIN_K22,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// a[2]	=>  Location: PIN_L19,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// a[3]	=>  Location: PIN_M20,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// a[1]	=>  Location: PIN_M22,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// a[0]	=>  Location: PIN_N19,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_tcp_out[0]	=>  Location: PIN_V18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_tcp_out[1]	=>  Location: PIN_Y21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_tcp_out[2]	=>  Location: PIN_Y19,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_tcp_out[3]	=>  Location: PIN_R22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[0]	=>  Location: PIN_AA19,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[1]	=>  Location: PIN_AA20,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[2]	=>  Location: PIN_U13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[3]	=>  Location: PIN_W16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[4]	=>  Location: PIN_AA22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[5]	=>  Location: PIN_W22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[6]	=>  Location: PIN_V20,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_tcp_out[7]	=>  Location: PIN_T22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_absolute_out[0]	=>  Location: PIN_V19,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_absolute_out[1]	=>  Location: PIN_U22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_absolute_out[2]	=>  Location: PIN_W21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem_absolute_out[3]	=>  Location: PIN_AB22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[0]	=>  Location: PIN_Y15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[1]	=>  Location: PIN_W19,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[2]	=>  Location: PIN_T13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[3]	=>  Location: PIN_AB21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[4]	=>  Location: PIN_R16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[5]	=>  Location: PIN_U15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[6]	=>  Location: PIN_AA14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r_absolute_out[7]	=>  Location: PIN_AA17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[0]	=>  Location: PIN_AA15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[1]	=>  Location: PIN_Y14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[2]	=>  Location: PIN_Y17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[3]	=>  Location: PIN_AB20,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[4]	=>  Location: PIN_AA13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[5]	=>  Location: PIN_AA18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[6]	=>  Location: PIN_T12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[7]	=>  Location: PIN_AB17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[8]	=>  Location: PIN_AB15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[9]	=>  Location: PIN_Y16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[10]	=>  Location: PIN_AB13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[11]	=>  Location: PIN_V15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[12]	=>  Location: PIN_V14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// r[13]	=>  Location: PIN_AB18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[0]	=>  Location: PIN_V16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[1]	=>  Location: PIN_P14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[2]	=>  Location: PIN_P22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[3]	=>  Location: PIN_T19,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[4]	=>  Location: PIN_P18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[5]	=>  Location: PIN_Y20,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[6]	=>  Location: PIN_R14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rem[7]	=>  Location: PIN_G17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// dzf	=>  Location: PIN_T15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// zf	=>  Location: PIN_T14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sf	=>  Location: PIN_R17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// b[0]	=>  Location: PIN_T17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// a[0]	=>  Location: PIN_U16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// b[2]	=>  Location: PIN_R15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// b[1]	=>  Location: PIN_U20,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// b[3]	=>  Location: PIN_T18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// a[2]	=>  Location: PIN_R21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// a[3]	=>  Location: PIN_T20,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// a[1]	=>  Location: PIN_U21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sel[1]	=>  Location: PIN_V21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// sel[0]	=>  Location: PIN_U17,	 I/O Standard: 2.5 V,	 Current Strength: Default
 
 
 wire gnd;
@@ -81,51 +133,508 @@ wire \a[0]~input_o ;
 wire \a[3]~input_o ;
 wire \a[1]~input_o ;
 wire \a[2]~input_o ;
-wire \absA|fa|fa2|cout~0_combout ;
-wire \absA|fa|fa2|sum~combout ;
-wire \b[0]~input_o ;
+wire \d|absA|fa|fa2|cout~0_combout ;
+wire \d|absA|fa|fa2|sum~combout ;
 wire \b[1]~input_o ;
+wire \b[0]~input_o ;
 wire \b[3]~input_o ;
-wire \absB|fa|fa1|sum~combout ;
+wire \d|absB|fa|fa1|sum~combout ;
 wire \b[2]~input_o ;
-wire \st1|fit~0_combout ;
-wire \st1|p_mux|out[1]~0_combout ;
-wire \absB|fa|fa2|cout~0_combout ;
-wire \absA|fa|fa1|sum~combout ;
-wire \st2|sub|fa1|cout~combout ;
-wire \absB|fa|fa2|sum~combout ;
-wire \st2|p_mux|out[0]~1_combout ;
-wire \st3|sub|fa0|cout~0_combout ;
-wire \st3|sub|fa3|sum~0_combout ;
-wire \st1|p_mux|out[0]~1_combout ;
-wire \st2|sub|fa0|cout~0_combout ;
-wire \st2|p_mux|out[1]~0_combout ;
-wire \st3|sub|fa3|cout~1_combout ;
-wire \st3|sub|fa3|cout~0_combout ;
-wire \st3|fit~combout ;
-wire \st2|fit~0_combout ;
-wire \q_sign~combout ;
-wire \en|fa_low|fa1|sum~combout ;
-wire \st1|fit~1_combout ;
-wire \en|fa_low|fa2|sum~combout ;
-wire \st0|sub|fa3|cout~0_combout ;
-wire \en|fa_low|fa3|sum~combout ;
-wire \en|fa_high|fa0|sum~combout ;
-wire \st3|p_mux|out[0]~0_combout ;
-wire \st3|p_mux|out[1]~1_combout ;
-wire \fn|fa|fa1|sum~combout ;
-wire \st3|sub|fa1|cout~combout ;
-wire \st2|p_mux|out[2]~2_combout ;
-wire \st3|p_mux|out[2]~2_combout ;
-wire \fn|fa|fa2|sum~combout ;
-wire \st3|p_mux|out[3]~3_combout ;
-wire \fn|fa|fa3|sum~combout ;
-wire \dbz~0_combout ;
+wire \d|st1|fit~0_combout ;
+wire \d|st1|p_mux|out[1]~0_combout ;
+wire \d|absB|fa|fa2|sum~combout ;
+wire \d|absB|fa|fa2|cout~0_combout ;
+wire \d|absA|fa|fa1|sum~combout ;
+wire \d|st2|sub|fa1|cout~combout ;
+wire \d|st3|sub|fa3|cout~0_combout ;
+wire \d|st2|p_mux|out[0]~1_combout ;
+wire \d|st2|sub|fa0|cout~0_combout ;
+wire \d|st1|p_mux|out[0]~1_combout ;
+wire \d|st2|p_mux|out[1]~0_combout ;
+wire \d|st3|sub|fa3|sum~0_combout ;
+wire \d|st3|sub|fa0|cout~0_combout ;
+wire \d|st3|sub|fa3|cout~1_combout ;
+wire \d|st3|fit~combout ;
+wire \d|st3|p_mux|out[0]~0_combout ;
+wire \dzf~0_combout ;
+wire \d|st3|p_mux|out[1]~1_combout ;
+wire \d|st3|p_mux|out[2]~2_combout ;
+wire \d|st3|sub|fa2|cout~combout ;
+wire \d|st3|p_mux|out[3]~3_combout ;
+wire \sel[1]~input_o ;
+wire \sel[0]~input_o ;
+wire \s_rem~0_combout ;
+wire \mux1|m_low_out|out[0]~0_combout ;
+wire \mux1|m_low_out|out[0]~1_combout ;
+wire \m|first|fa0|sum~0_combout ;
+wire \add|fa1|sum~combout ;
+wire \s|fa1|sum~combout ;
+wire \d|q_sign~combout ;
+wire \d|st2|fit~0_combout ;
+wire \mux1|m_low_out|out[1]~2_combout ;
+wire \d|st1|fit~1_combout ;
+wire \m|second|fa0|sum~0_combout ;
+wire \add|fa1|cout~combout ;
+wire \add|fa2|sum~combout ;
+wire \s|fa1|cout~combout ;
+wire \s|fa2|sum~combout ;
+wire \mux1|m_low_out|out[2]~3_combout ;
+wire \d|st0|sub|fa3|cout~0_combout ;
+wire \m|first|fa2|sum~combout ;
+wire \m|second|fa0|cout~0_combout ;
+wire \m|second|fa1|sum~combout ;
+wire \m|third|fa0|sum~0_combout ;
+wire \s|fa3|sum~combout ;
+wire \add|fa3|sum~combout ;
+wire \mux1|m_low_out|out[3]~4_combout ;
+wire \s|fa4|sum~0_combout ;
+wire \m|first|fa3|sum~combout ;
+wire \m|second|fa2|sum~combout ;
+wire \m|third|fa1|sum~combout ;
+wire \d|r[4]~0_combout ;
+wire \add|fa4|sum~0_combout ;
+wire \mux1|m_high_out|out[0]~0_combout ;
+wire \m|second|fa2|cout~combout ;
+wire \m|first|fa3|cout~combout ;
+wire \m|second|fa3|sum~combout ;
+wire \m|third|fa1|cout~combout ;
+wire \m|third|fa2|sum~combout ;
+wire \mux1|m_high_out|out[1]~1_combout ;
+wire \m|second|fa3|cout~combout ;
+wire \m|third|fa3|sum~combout ;
+wire \mux1|m_high_out|out[2]~2_combout ;
+wire \m|third|fa3|cout~combout ;
+wire \mux1|m_high_out|out[3]~3_combout ;
+wire \abs4|fa0|sum~0_combout ;
+wire \abs4|fa1|sum~combout ;
+wire \d|fn|fa|fa1|sum~combout ;
+wire \abs4|fa2|sum~combout ;
+wire \abs4|fa2|cout~0_combout ;
+wire \abs8|fa1|sum~combout ;
+wire \abs8|fa2|sum~combout ;
+wire \abs8|fa3|sum~combout ;
+wire \abs8|fa4|sum~combout ;
+wire \abs8|fa3|cout~0_combout ;
+wire \abs8|fa5|sum~combout ;
+wire \abs8|fa6|sum~combout ;
+wire \abs8|fa6|cout~0_combout ;
+wire \to_bcd|bcd6|mux2|out[2]~2_combout ;
+wire \to_bcd|bcd8|fa2|fa1|sum~0_combout ;
+wire \to_bcd|bcd6|mux2|out[1]~1_combout ;
+wire \to_bcd|bcd6|mux2|out[0]~0_combout ;
+wire \to_bcd|bcd8|mux2|out[1]~1_combout ;
+wire \to_bcd|bcd8|mux2|out[0]~0_combout ;
+wire \to_bcd|bcd8|mux2|out[2]~2_combout ;
+wire \seg1|segment[1]~0_combout ;
+wire \seg1|segment[2]~1_combout ;
+wire \seg1|segment[3]~2_combout ;
+wire \to_bcd|bcd6|mux2|out[3]~3_combout ;
+wire \to_bcd|bcd7|mux2|out[3]~0_combout ;
+wire \to_bcd|bcd8|mux2|out[3]~3_combout ;
+wire \to_bcd|bcd5|res2~0_combout ;
+wire \seg2|segment[1]~0_combout ;
+wire \seg2|segment[2]~1_combout ;
+wire \seg2|segment[3]~2_combout ;
+wire \seg3|segment[1]~0_combout ;
+wire \seg3|segment[2]~1_combout ;
+wire \seg3|segment[3]~2_combout ;
+wire \dzf~1_combout ;
+wire \WideOr0~0_combout ;
+wire \WideOr0~combout ;
+wire [3:0] \d|rem ;
+wire [7:0] \seg1|segment ;
+wire [7:0] \d|r ;
+wire [7:0] \seg3|segment ;
+wire [7:0] \seg2|segment ;
 
 
-// Location: IOOBUF_X89_Y35_N96
+// Location: IOOBUF_X70_Y0_N2
+cyclonev_io_obuf \rem_tcp_out[0]~output (
+	.i(\d|rem [0]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_tcp_out[0]),
+	.obar());
+// synopsys translate_off
+defparam \rem_tcp_out[0]~output .bus_hold = "false";
+defparam \rem_tcp_out[0]~output .open_drain_output = "false";
+defparam \rem_tcp_out[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X68_Y0_N53
+cyclonev_io_obuf \rem_tcp_out[1]~output (
+	.i(\d|rem [1]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_tcp_out[1]),
+	.obar());
+// synopsys translate_off
+defparam \rem_tcp_out[1]~output .bus_hold = "false";
+defparam \rem_tcp_out[1]~output .open_drain_output = "false";
+defparam \rem_tcp_out[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X66_Y0_N42
+cyclonev_io_obuf \rem_tcp_out[2]~output (
+	.i(\d|rem [2]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_tcp_out[2]),
+	.obar());
+// synopsys translate_off
+defparam \rem_tcp_out[2]~output .bus_hold = "false";
+defparam \rem_tcp_out[2]~output .open_drain_output = "false";
+defparam \rem_tcp_out[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X89_Y6_N56
+cyclonev_io_obuf \rem_tcp_out[3]~output (
+	.i(\d|rem [3]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_tcp_out[3]),
+	.obar());
+// synopsys translate_off
+defparam \rem_tcp_out[3]~output .bus_hold = "false";
+defparam \rem_tcp_out[3]~output .open_drain_output = "false";
+defparam \rem_tcp_out[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X62_Y0_N53
+cyclonev_io_obuf \r_tcp_out[0]~output (
+	.i(\mux1|m_low_out|out[0]~1_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[0]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[0]~output .bus_hold = "false";
+defparam \r_tcp_out[0]~output .open_drain_output = "false";
+defparam \r_tcp_out[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X62_Y0_N36
+cyclonev_io_obuf \r_tcp_out[1]~output (
+	.i(\mux1|m_low_out|out[1]~2_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[1]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[1]~output .bus_hold = "false";
+defparam \r_tcp_out[1]~output .open_drain_output = "false";
+defparam \r_tcp_out[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X50_Y0_N42
+cyclonev_io_obuf \r_tcp_out[2]~output (
+	.i(\mux1|m_low_out|out[2]~3_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[2]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[2]~output .bus_hold = "false";
+defparam \r_tcp_out[2]~output .open_drain_output = "false";
+defparam \r_tcp_out[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X64_Y0_N2
+cyclonev_io_obuf \r_tcp_out[3]~output (
+	.i(\mux1|m_low_out|out[3]~4_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[3]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[3]~output .bus_hold = "false";
+defparam \r_tcp_out[3]~output .open_drain_output = "false";
+defparam \r_tcp_out[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X64_Y0_N36
+cyclonev_io_obuf \r_tcp_out[4]~output (
+	.i(\mux1|m_high_out|out[0]~0_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[4]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[4]~output .bus_hold = "false";
+defparam \r_tcp_out[4]~output .open_drain_output = "false";
+defparam \r_tcp_out[4]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X66_Y0_N76
+cyclonev_io_obuf \r_tcp_out[5]~output (
+	.i(\mux1|m_high_out|out[1]~1_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[5]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[5]~output .bus_hold = "false";
+defparam \r_tcp_out[5]~output .open_drain_output = "false";
+defparam \r_tcp_out[5]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X62_Y0_N19
+cyclonev_io_obuf \r_tcp_out[6]~output (
+	.i(\mux1|m_high_out|out[2]~2_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[6]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[6]~output .bus_hold = "false";
+defparam \r_tcp_out[6]~output .open_drain_output = "false";
+defparam \r_tcp_out[6]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X89_Y6_N39
+cyclonev_io_obuf \r_tcp_out[7]~output (
+	.i(\mux1|m_high_out|out[3]~3_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_tcp_out[7]),
+	.obar());
+// synopsys translate_off
+defparam \r_tcp_out[7]~output .bus_hold = "false";
+defparam \r_tcp_out[7]~output .open_drain_output = "false";
+defparam \r_tcp_out[7]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X70_Y0_N19
+cyclonev_io_obuf \rem_absolute_out[0]~output (
+	.i(\abs4|fa0|sum~0_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_absolute_out[0]),
+	.obar());
+// synopsys translate_off
+defparam \rem_absolute_out[0]~output .bus_hold = "false";
+defparam \rem_absolute_out[0]~output .open_drain_output = "false";
+defparam \rem_absolute_out[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X70_Y0_N53
+cyclonev_io_obuf \rem_absolute_out[1]~output (
+	.i(!\abs4|fa1|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_absolute_out[1]),
+	.obar());
+// synopsys translate_off
+defparam \rem_absolute_out[1]~output .bus_hold = "false";
+defparam \rem_absolute_out[1]~output .open_drain_output = "false";
+defparam \rem_absolute_out[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X68_Y0_N36
+cyclonev_io_obuf \rem_absolute_out[2]~output (
+	.i(!\abs4|fa2|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_absolute_out[2]),
+	.obar());
+// synopsys translate_off
+defparam \rem_absolute_out[2]~output .bus_hold = "false";
+defparam \rem_absolute_out[2]~output .open_drain_output = "false";
+defparam \rem_absolute_out[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X64_Y0_N53
+cyclonev_io_obuf \rem_absolute_out[3]~output (
+	.i(!\abs4|fa2|cout~0_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem_absolute_out[3]),
+	.obar());
+// synopsys translate_off
+defparam \rem_absolute_out[3]~output .bus_hold = "false";
+defparam \rem_absolute_out[3]~output .open_drain_output = "false";
+defparam \rem_absolute_out[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X54_Y0_N2
+cyclonev_io_obuf \r_absolute_out[0]~output (
+	.i(\mux1|m_low_out|out[0]~1_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[0]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[0]~output .bus_hold = "false";
+defparam \r_absolute_out[0]~output .open_drain_output = "false";
+defparam \r_absolute_out[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X62_Y0_N2
+cyclonev_io_obuf \r_absolute_out[1]~output (
+	.i(\abs8|fa1|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[1]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[1]~output .bus_hold = "false";
+defparam \r_absolute_out[1]~output .open_drain_output = "false";
+defparam \r_absolute_out[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X52_Y0_N2
+cyclonev_io_obuf \r_absolute_out[2]~output (
+	.i(!\abs8|fa2|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[2]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[2]~output .bus_hold = "false";
+defparam \r_absolute_out[2]~output .open_drain_output = "false";
+defparam \r_absolute_out[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X58_Y0_N76
+cyclonev_io_obuf \r_absolute_out[3]~output (
+	.i(!\abs8|fa3|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[3]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[3]~output .bus_hold = "false";
+defparam \r_absolute_out[3]~output .open_drain_output = "false";
+defparam \r_absolute_out[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X89_Y8_N5
+cyclonev_io_obuf \r_absolute_out[4]~output (
+	.i(\abs8|fa4|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[4]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[4]~output .bus_hold = "false";
+defparam \r_absolute_out[4]~output .open_drain_output = "false";
+defparam \r_absolute_out[4]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X60_Y0_N2
+cyclonev_io_obuf \r_absolute_out[5]~output (
+	.i(\abs8|fa5|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[5]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[5]~output .bus_hold = "false";
+defparam \r_absolute_out[5]~output .open_drain_output = "false";
+defparam \r_absolute_out[5]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X52_Y0_N53
+cyclonev_io_obuf \r_absolute_out[6]~output (
+	.i(\abs8|fa6|sum~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[6]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[6]~output .bus_hold = "false";
+defparam \r_absolute_out[6]~output .open_drain_output = "false";
+defparam \r_absolute_out[6]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X60_Y0_N53
+cyclonev_io_obuf \r_absolute_out[7]~output (
+	.i(\abs8|fa6|cout~0_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r_absolute_out[7]),
+	.obar());
+// synopsys translate_off
+defparam \r_absolute_out[7]~output .bus_hold = "false";
+defparam \r_absolute_out[7]~output .open_drain_output = "false";
+defparam \r_absolute_out[7]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X54_Y0_N36
 cyclonev_io_obuf \r[0]~output (
-	.i(\st3|fit~combout ),
+	.i(\seg1|segment [0]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -139,9 +648,9 @@ defparam \r[0]~output .open_drain_output = "false";
 defparam \r[0]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y35_N62
+// Location: IOOBUF_X54_Y0_N19
 cyclonev_io_obuf \r[1]~output (
-	.i(\en|fa_low|fa1|sum~combout ),
+	.i(\seg1|segment[1]~0_combout ),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -155,9 +664,9 @@ defparam \r[1]~output .open_drain_output = "false";
 defparam \r[1]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y35_N79
+// Location: IOOBUF_X58_Y0_N42
 cyclonev_io_obuf \r[2]~output (
-	.i(!\en|fa_low|fa2|sum~combout ),
+	.i(\seg1|segment[2]~1_combout ),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -171,9 +680,9 @@ defparam \r[2]~output .open_drain_output = "false";
 defparam \r[2]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y35_N45
+// Location: IOOBUF_X58_Y0_N93
 cyclonev_io_obuf \r[3]~output (
-	.i(!\en|fa_low|fa3|sum~combout ),
+	.i(\seg1|segment[3]~2_combout ),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -187,9 +696,9 @@ defparam \r[3]~output .open_drain_output = "false";
 defparam \r[3]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y8_N39
+// Location: IOOBUF_X52_Y0_N36
 cyclonev_io_obuf \r[4]~output (
-	.i(\en|fa_high|fa0|sum~combout ),
+	.i(\seg1|segment [4]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -203,9 +712,9 @@ defparam \r[4]~output .open_drain_output = "false";
 defparam \r[4]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y9_N56
+// Location: IOOBUF_X60_Y0_N36
 cyclonev_io_obuf \r[5]~output (
-	.i(\en|fa_high|fa0|sum~combout ),
+	.i(\seg1|segment [5]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -219,9 +728,9 @@ defparam \r[5]~output .open_drain_output = "false";
 defparam \r[5]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y8_N5
+// Location: IOOBUF_X52_Y0_N19
 cyclonev_io_obuf \r[6]~output (
-	.i(\en|fa_high|fa0|sum~combout ),
+	.i(\seg1|segment [6]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -235,9 +744,9 @@ defparam \r[6]~output .open_drain_output = "false";
 defparam \r[6]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y8_N56
+// Location: IOOBUF_X56_Y0_N53
 cyclonev_io_obuf \r[7]~output (
-	.i(\en|fa_high|fa0|sum~combout ),
+	.i(\seg2|segment [0]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -251,9 +760,105 @@ defparam \r[7]~output .open_drain_output = "false";
 defparam \r[7]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y37_N56
+// Location: IOOBUF_X54_Y0_N53
+cyclonev_io_obuf \r[8]~output (
+	.i(\seg2|segment[1]~0_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r[8]),
+	.obar());
+// synopsys translate_off
+defparam \r[8]~output .bus_hold = "false";
+defparam \r[8]~output .open_drain_output = "false";
+defparam \r[8]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X58_Y0_N59
+cyclonev_io_obuf \r[9]~output (
+	.i(\seg2|segment[2]~1_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r[9]),
+	.obar());
+// synopsys translate_off
+defparam \r[9]~output .bus_hold = "false";
+defparam \r[9]~output .open_drain_output = "false";
+defparam \r[9]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X50_Y0_N93
+cyclonev_io_obuf \r[10]~output (
+	.i(\seg2|segment[3]~2_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r[10]),
+	.obar());
+// synopsys translate_off
+defparam \r[10]~output .bus_hold = "false";
+defparam \r[10]~output .open_drain_output = "false";
+defparam \r[10]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X56_Y0_N2
+cyclonev_io_obuf \r[11]~output (
+	.i(\seg2|segment [4]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r[11]),
+	.obar());
+// synopsys translate_off
+defparam \r[11]~output .bus_hold = "false";
+defparam \r[11]~output .open_drain_output = "false";
+defparam \r[11]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X56_Y0_N19
+cyclonev_io_obuf \r[12]~output (
+	.i(\seg2|segment [5]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r[12]),
+	.obar());
+// synopsys translate_off
+defparam \r[12]~output .bus_hold = "false";
+defparam \r[12]~output .open_drain_output = "false";
+defparam \r[12]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X56_Y0_N36
+cyclonev_io_obuf \r[13]~output (
+	.i(\seg2|segment [6]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(r[13]),
+	.obar());
+// synopsys translate_off
+defparam \r[13]~output .bus_hold = "false";
+defparam \r[13]~output .open_drain_output = "false";
+defparam \r[13]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X64_Y0_N19
 cyclonev_io_obuf \rem[0]~output (
-	.i(\st3|p_mux|out[0]~0_combout ),
+	.i(\seg3|segment [0]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -267,9 +872,9 @@ defparam \rem[0]~output .open_drain_output = "false";
 defparam \rem[0]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y9_N5
+// Location: IOOBUF_X68_Y0_N19
 cyclonev_io_obuf \rem[1]~output (
-	.i(\fn|fa|fa1|sum~combout ),
+	.i(\seg3|segment[1]~0_combout ),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -283,9 +888,9 @@ defparam \rem[1]~output .open_drain_output = "false";
 defparam \rem[1]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y38_N39
+// Location: IOOBUF_X89_Y8_N56
 cyclonev_io_obuf \rem[2]~output (
-	.i(\fn|fa|fa2|sum~combout ),
+	.i(\seg3|segment[2]~1_combout ),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -299,9 +904,9 @@ defparam \rem[2]~output .open_drain_output = "false";
 defparam \rem[2]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y38_N22
+// Location: IOOBUF_X89_Y4_N79
 cyclonev_io_obuf \rem[3]~output (
-	.i(!\fn|fa|fa3|sum~combout ),
+	.i(\seg3|segment[3]~2_combout ),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
@@ -315,23 +920,119 @@ defparam \rem[3]~output .open_drain_output = "false";
 defparam \rem[3]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOOBUF_X89_Y37_N22
-cyclonev_io_obuf \dbz~output (
-	.i(!\dbz~0_combout ),
+// Location: IOOBUF_X89_Y9_N56
+cyclonev_io_obuf \rem[4]~output (
+	.i(\seg3|segment [4]),
 	.oe(vcc),
 	.dynamicterminationcontrol(gnd),
 	.seriesterminationcontrol(16'b0000000000000000),
 	.parallelterminationcontrol(16'b0000000000000000),
 	.devoe(devoe),
-	.o(dbz),
+	.o(rem[4]),
 	.obar());
 // synopsys translate_off
-defparam \dbz~output .bus_hold = "false";
-defparam \dbz~output .open_drain_output = "false";
-defparam \dbz~output .shift_series_termination_control = "false";
+defparam \rem[4]~output .bus_hold = "false";
+defparam \rem[4]~output .open_drain_output = "false";
+defparam \rem[4]~output .shift_series_termination_control = "false";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y36_N4
+// Location: IOOBUF_X66_Y0_N59
+cyclonev_io_obuf \rem[5]~output (
+	.i(\seg3|segment [5]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem[5]),
+	.obar());
+// synopsys translate_off
+defparam \rem[5]~output .bus_hold = "false";
+defparam \rem[5]~output .open_drain_output = "false";
+defparam \rem[5]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X68_Y0_N2
+cyclonev_io_obuf \rem[6]~output (
+	.i(\seg3|segment [6]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem[6]),
+	.obar());
+// synopsys translate_off
+defparam \rem[6]~output .bus_hold = "false";
+defparam \rem[6]~output .open_drain_output = "false";
+defparam \rem[6]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X70_Y81_N36
+cyclonev_io_obuf \rem[7]~output (
+	.i(gnd),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(rem[7]),
+	.obar());
+// synopsys translate_off
+defparam \rem[7]~output .bus_hold = "false";
+defparam \rem[7]~output .open_drain_output = "false";
+defparam \rem[7]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X89_Y6_N5
+cyclonev_io_obuf \dzf~output (
+	.i(\dzf~1_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(dzf),
+	.obar());
+// synopsys translate_off
+defparam \dzf~output .bus_hold = "false";
+defparam \dzf~output .open_drain_output = "false";
+defparam \dzf~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X60_Y0_N19
+cyclonev_io_obuf \zf~output (
+	.i(!\WideOr0~combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(zf),
+	.obar());
+// synopsys translate_off
+defparam \zf~output .bus_hold = "false";
+defparam \zf~output .open_drain_output = "false";
+defparam \zf~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X89_Y8_N22
+cyclonev_io_obuf \sf~output (
+	.i(\mux1|m_high_out|out[3]~3_combout ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(sf),
+	.obar());
+// synopsys translate_off
+defparam \sf~output .bus_hold = "false";
+defparam \sf~output .open_drain_output = "false";
+defparam \sf~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+// Location: IOIBUF_X72_Y0_N18
 cyclonev_io_ibuf \a[0]~input (
 	.i(a[0]),
 	.ibar(gnd),
@@ -342,7 +1043,7 @@ defparam \a[0]~input .bus_hold = "false";
 defparam \a[0]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y37_N38
+// Location: IOIBUF_X89_Y4_N95
 cyclonev_io_ibuf \a[3]~input (
 	.i(a[3]),
 	.ibar(gnd),
@@ -353,7 +1054,7 @@ defparam \a[3]~input .bus_hold = "false";
 defparam \a[3]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y36_N38
+// Location: IOIBUF_X72_Y0_N52
 cyclonev_io_ibuf \a[1]~input (
 	.i(a[1]),
 	.ibar(gnd),
@@ -364,7 +1065,7 @@ defparam \a[1]~input .bus_hold = "false";
 defparam \a[1]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y38_N4
+// Location: IOIBUF_X89_Y8_N38
 cyclonev_io_ibuf \a[2]~input (
 	.i(a[2]),
 	.ibar(gnd),
@@ -375,67 +1076,55 @@ defparam \a[2]~input .bus_hold = "false";
 defparam \a[2]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: MLABCELL_X87_Y36_N39
-cyclonev_lcell_comb \absA|fa|fa2|cout~0 (
+// Location: LABCELL_X74_Y4_N3
+cyclonev_lcell_comb \d|absA|fa|fa2|cout~0 (
 // Equation(s):
-// \absA|fa|fa2|cout~0_combout  = ( !\a[1]~input_o  & ( !\a[2]~input_o  & ( (!\a[0]~input_o  & \a[3]~input_o ) ) ) )
+// \d|absA|fa|fa2|cout~0_combout  = ( !\a[2]~input_o  & ( (\a[3]~input_o  & (!\a[0]~input_o  & !\a[1]~input_o )) ) )
 
-	.dataa(!\a[0]~input_o ),
-	.datab(gnd),
-	.datac(!\a[3]~input_o ),
+	.dataa(!\a[3]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(!\a[1]~input_o ),
 	.datad(gnd),
-	.datae(!\a[1]~input_o ),
+	.datae(gnd),
 	.dataf(!\a[2]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\absA|fa|fa2|cout~0_combout ),
+	.combout(\d|absA|fa|fa2|cout~0_combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \absA|fa|fa2|cout~0 .extended_lut = "off";
-defparam \absA|fa|fa2|cout~0 .lut_mask = 64'h0A0A000000000000;
-defparam \absA|fa|fa2|cout~0 .shared_arith = "off";
+defparam \d|absA|fa|fa2|cout~0 .extended_lut = "off";
+defparam \d|absA|fa|fa2|cout~0 .lut_mask = 64'h4040404000000000;
+defparam \d|absA|fa|fa2|cout~0 .shared_arith = "off";
 // synopsys translate_on
 
-// Location: MLABCELL_X87_Y36_N0
-cyclonev_lcell_comb \absA|fa|fa2|sum (
+// Location: LABCELL_X74_Y4_N0
+cyclonev_lcell_comb \d|absA|fa|fa2|sum (
 // Equation(s):
-// \absA|fa|fa2|sum~combout  = ( \a[1]~input_o  & ( \a[2]~input_o  & ( \a[3]~input_o  ) ) ) # ( !\a[1]~input_o  & ( \a[2]~input_o  & ( (\a[3]~input_o  & \a[0]~input_o ) ) ) ) # ( \a[1]~input_o  & ( !\a[2]~input_o  & ( !\a[3]~input_o  ) ) ) # ( !\a[1]~input_o 
-//  & ( !\a[2]~input_o  & ( (!\a[3]~input_o ) # (!\a[0]~input_o ) ) ) )
+// \d|absA|fa|fa2|sum~combout  = ( \a[2]~input_o  & ( (\a[3]~input_o  & ((\a[1]~input_o ) # (\a[0]~input_o ))) ) ) # ( !\a[2]~input_o  & ( (!\a[3]~input_o ) # ((!\a[0]~input_o  & !\a[1]~input_o )) ) )
 
 	.dataa(gnd),
-	.datab(!\a[3]~input_o ),
-	.datac(!\a[0]~input_o ),
-	.datad(gnd),
-	.datae(!\a[1]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(!\a[3]~input_o ),
+	.datad(!\a[1]~input_o ),
+	.datae(gnd),
 	.dataf(!\a[2]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\absA|fa|fa2|sum~combout ),
+	.combout(\d|absA|fa|fa2|sum~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \absA|fa|fa2|sum .extended_lut = "off";
-defparam \absA|fa|fa2|sum .lut_mask = 64'hFCFCCCCC03033333;
-defparam \absA|fa|fa2|sum .shared_arith = "off";
+defparam \d|absA|fa|fa2|sum .extended_lut = "off";
+defparam \d|absA|fa|fa2|sum .lut_mask = 64'hFCF0FCF0030F030F;
+defparam \d|absA|fa|fa2|sum .shared_arith = "off";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y36_N55
-cyclonev_io_ibuf \b[0]~input (
-	.i(b[0]),
-	.ibar(gnd),
-	.dynamicterminationcontrol(gnd),
-	.o(\b[0]~input_o ));
-// synopsys translate_off
-defparam \b[0]~input .bus_hold = "false";
-defparam \b[0]~input .simulate_z_as = "z";
-// synopsys translate_on
-
-// Location: IOIBUF_X89_Y37_N4
+// Location: IOIBUF_X72_Y0_N35
 cyclonev_io_ibuf \b[1]~input (
 	.i(b[1]),
 	.ibar(gnd),
@@ -446,7 +1135,18 @@ defparam \b[1]~input .bus_hold = "false";
 defparam \b[1]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y38_N55
+// Location: IOIBUF_X89_Y4_N61
+cyclonev_io_ibuf \b[0]~input (
+	.i(b[0]),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\b[0]~input_o ));
+// synopsys translate_off
+defparam \b[0]~input .bus_hold = "false";
+defparam \b[0]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X89_Y4_N44
 cyclonev_io_ibuf \b[3]~input (
 	.i(b[3]),
 	.ibar(gnd),
@@ -457,31 +1157,31 @@ defparam \b[3]~input .bus_hold = "false";
 defparam \b[3]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N12
-cyclonev_lcell_comb \absB|fa|fa1|sum (
+// Location: LABCELL_X73_Y3_N39
+cyclonev_lcell_comb \d|absB|fa|fa1|sum (
 // Equation(s):
-// \absB|fa|fa1|sum~combout  = ( \b[3]~input_o  & ( !\b[0]~input_o  $ (!\b[1]~input_o ) ) ) # ( !\b[3]~input_o  & ( \b[1]~input_o  ) )
+// \d|absB|fa|fa1|sum~combout  = ( \b[3]~input_o  & ( !\b[1]~input_o  $ (!\b[0]~input_o ) ) ) # ( !\b[3]~input_o  & ( \b[1]~input_o  ) )
 
-	.dataa(gnd),
-	.datab(gnd),
-	.datac(!\b[0]~input_o ),
-	.datad(!\b[1]~input_o ),
+	.dataa(!\b[1]~input_o ),
+	.datab(!\b[0]~input_o ),
+	.datac(gnd),
+	.datad(gnd),
 	.datae(gnd),
 	.dataf(!\b[3]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\absB|fa|fa1|sum~combout ),
+	.combout(\d|absB|fa|fa1|sum~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \absB|fa|fa1|sum .extended_lut = "off";
-defparam \absB|fa|fa1|sum .lut_mask = 64'h00FF00FF0FF00FF0;
-defparam \absB|fa|fa1|sum .shared_arith = "off";
+defparam \d|absB|fa|fa1|sum .extended_lut = "off";
+defparam \d|absB|fa|fa1|sum .lut_mask = 64'h5555555566666666;
+defparam \d|absB|fa|fa1|sum .shared_arith = "off";
 // synopsys translate_on
 
-// Location: IOIBUF_X89_Y36_N21
+// Location: IOIBUF_X89_Y6_N21
 cyclonev_io_ibuf \b[2]~input (
 	.i(b[2]),
 	.ibar(gnd),
@@ -492,13 +1192,62 @@ defparam \b[2]~input .bus_hold = "false";
 defparam \b[2]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N6
-cyclonev_lcell_comb \st1|fit~0 (
+// Location: LABCELL_X73_Y3_N36
+cyclonev_lcell_comb \d|st1|fit~0 (
 // Equation(s):
-// \st1|fit~0_combout  = ( \b[2]~input_o  & ( (\b[3]~input_o  & ((\b[1]~input_o ) # (\b[0]~input_o ))) ) ) # ( !\b[2]~input_o  & ( !\b[3]~input_o  ) )
+// \d|st1|fit~0_combout  = ( \b[2]~input_o  & ( (\b[3]~input_o  & ((\b[0]~input_o ) # (\b[1]~input_o ))) ) ) # ( !\b[2]~input_o  & ( !\b[3]~input_o  ) )
 
-	.dataa(gnd),
-	.datab(!\b[3]~input_o ),
+	.dataa(!\b[1]~input_o ),
+	.datab(!\b[0]~input_o ),
+	.datac(!\b[3]~input_o ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\b[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st1|fit~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st1|fit~0 .extended_lut = "off";
+defparam \d|st1|fit~0 .lut_mask = 64'hF0F0F0F007070707;
+defparam \d|st1|fit~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N21
+cyclonev_lcell_comb \d|st1|p_mux|out[1]~0 (
+// Equation(s):
+// \d|st1|p_mux|out[1]~0_combout  = ( \b[0]~input_o  & ( (\d|absA|fa|fa2|cout~0_combout  & ((!\d|st1|fit~0_combout ) # ((\d|absA|fa|fa2|sum~combout  & \d|absB|fa|fa1|sum~combout )))) ) ) # ( !\b[0]~input_o  & ( (\d|absA|fa|fa2|cout~0_combout  & 
+// ((!\d|absB|fa|fa1|sum~combout ) # (!\d|st1|fit~0_combout ))) ) )
+
+	.dataa(!\d|absA|fa|fa2|cout~0_combout ),
+	.datab(!\d|absA|fa|fa2|sum~combout ),
+	.datac(!\d|absB|fa|fa1|sum~combout ),
+	.datad(!\d|st1|fit~0_combout ),
+	.datae(gnd),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st1|p_mux|out[1]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st1|p_mux|out[1]~0 .extended_lut = "off";
+defparam \d|st1|p_mux|out[1]~0 .lut_mask = 64'h5550555055015501;
+defparam \d|st1|p_mux|out[1]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N3
+cyclonev_lcell_comb \d|absB|fa|fa2|sum (
+// Equation(s):
+// \d|absB|fa|fa2|sum~combout  = ( \b[2]~input_o  & ( (\b[3]~input_o  & ((\b[1]~input_o ) # (\b[0]~input_o ))) ) ) # ( !\b[2]~input_o  & ( (!\b[3]~input_o ) # ((!\b[0]~input_o  & !\b[1]~input_o )) ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(gnd),
 	.datac(!\b[0]~input_o ),
 	.datad(!\b[1]~input_o ),
 	.datae(gnd),
@@ -506,48 +1255,23 @@ cyclonev_lcell_comb \st1|fit~0 (
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st1|fit~0_combout ),
+	.combout(\d|absB|fa|fa2|sum~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st1|fit~0 .extended_lut = "off";
-defparam \st1|fit~0 .lut_mask = 64'hCCCCCCCC03330333;
-defparam \st1|fit~0 .shared_arith = "off";
+defparam \d|absB|fa|fa2|sum .extended_lut = "off";
+defparam \d|absB|fa|fa2|sum .lut_mask = 64'hFAAAFAAA05550555;
+defparam \d|absB|fa|fa2|sum .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N0
-cyclonev_lcell_comb \st1|p_mux|out[1]~0 (
+// Location: LABCELL_X73_Y3_N0
+cyclonev_lcell_comb \d|absB|fa|fa2|cout~0 (
 // Equation(s):
-// \st1|p_mux|out[1]~0_combout  = ( \st1|fit~0_combout  & ( (\absA|fa|fa2|cout~0_combout  & ((!\b[0]~input_o  & ((!\absB|fa|fa1|sum~combout ))) # (\b[0]~input_o  & (\absA|fa|fa2|sum~combout  & \absB|fa|fa1|sum~combout )))) ) ) # ( !\st1|fit~0_combout  & ( 
-// \absA|fa|fa2|cout~0_combout  ) )
+// \d|absB|fa|fa2|cout~0_combout  = ( !\b[2]~input_o  & ( (\b[3]~input_o  & (!\b[0]~input_o  & !\b[1]~input_o )) ) )
 
-	.dataa(!\absA|fa|fa2|cout~0_combout ),
-	.datab(!\absA|fa|fa2|sum~combout ),
-	.datac(!\b[0]~input_o ),
-	.datad(!\absB|fa|fa1|sum~combout ),
-	.datae(gnd),
-	.dataf(!\st1|fit~0_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st1|p_mux|out[1]~0_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st1|p_mux|out[1]~0 .extended_lut = "off";
-defparam \st1|p_mux|out[1]~0 .lut_mask = 64'h5555555550015001;
-defparam \st1|p_mux|out[1]~0 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N30
-cyclonev_lcell_comb \absB|fa|fa2|cout~0 (
-// Equation(s):
-// \absB|fa|fa2|cout~0_combout  = ( !\b[2]~input_o  & ( (!\b[0]~input_o  & (\b[3]~input_o  & !\b[1]~input_o )) ) )
-
-	.dataa(!\b[0]~input_o ),
-	.datab(!\b[3]~input_o ),
+	.dataa(!\b[3]~input_o ),
+	.datab(!\b[0]~input_o ),
 	.datac(!\b[1]~input_o ),
 	.datad(gnd),
 	.datae(gnd),
@@ -555,761 +1279,2912 @@ cyclonev_lcell_comb \absB|fa|fa2|cout~0 (
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\absB|fa|fa2|cout~0_combout ),
+	.combout(\d|absB|fa|fa2|cout~0_combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \absB|fa|fa2|cout~0 .extended_lut = "off";
-defparam \absB|fa|fa2|cout~0 .lut_mask = 64'h2020202000000000;
-defparam \absB|fa|fa2|cout~0 .shared_arith = "off";
+defparam \d|absB|fa|fa2|cout~0 .extended_lut = "off";
+defparam \d|absB|fa|fa2|cout~0 .lut_mask = 64'h4040404000000000;
+defparam \d|absB|fa|fa2|cout~0 .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N21
-cyclonev_lcell_comb \absA|fa|fa1|sum (
+// Location: LABCELL_X74_Y4_N6
+cyclonev_lcell_comb \d|absA|fa|fa1|sum (
 // Equation(s):
-// \absA|fa|fa1|sum~combout  = ( \a[3]~input_o  & ( !\a[0]~input_o  $ (!\a[1]~input_o ) ) ) # ( !\a[3]~input_o  & ( \a[1]~input_o  ) )
+// \d|absA|fa|fa1|sum~combout  = ( \a[3]~input_o  & ( !\a[1]~input_o  $ (!\a[0]~input_o ) ) ) # ( !\a[3]~input_o  & ( \a[1]~input_o  ) )
 
-	.dataa(!\a[0]~input_o ),
-	.datab(gnd),
-	.datac(!\a[1]~input_o ),
+	.dataa(!\a[1]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(gnd),
 	.datad(gnd),
 	.datae(gnd),
 	.dataf(!\a[3]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\absA|fa|fa1|sum~combout ),
+	.combout(\d|absA|fa|fa1|sum~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \absA|fa|fa1|sum .extended_lut = "off";
-defparam \absA|fa|fa1|sum .lut_mask = 64'h0F0F0F0F5A5A5A5A;
-defparam \absA|fa|fa1|sum .shared_arith = "off";
+defparam \d|absA|fa|fa1|sum .extended_lut = "off";
+defparam \d|absA|fa|fa1|sum .lut_mask = 64'h5555555566666666;
+defparam \d|absA|fa|fa1|sum .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N54
-cyclonev_lcell_comb \st2|sub|fa1|cout (
+// Location: LABCELL_X73_Y3_N42
+cyclonev_lcell_comb \d|st2|sub|fa1|cout (
 // Equation(s):
-// \st2|sub|fa1|cout~combout  = ( \b[0]~input_o  & ( \absB|fa|fa1|sum~combout  & ( (!\absA|fa|fa1|sum~combout ) # (((\absA|fa|fa2|cout~0_combout  & \st1|fit~0_combout )) # (\absA|fa|fa2|sum~combout )) ) ) ) # ( !\b[0]~input_o  & ( \absB|fa|fa1|sum~combout  & 
-// ( \absA|fa|fa2|sum~combout  ) ) ) # ( \b[0]~input_o  & ( !\absB|fa|fa1|sum~combout  & ( (!\absA|fa|fa1|sum~combout  & ((\st1|fit~0_combout ) # (\absA|fa|fa2|sum~combout ))) ) ) )
+// \d|st2|sub|fa1|cout~combout  = ( \d|absA|fa|fa2|sum~combout  & ( \b[0]~input_o  & ( (!\d|absA|fa|fa1|sum~combout ) # (\d|absB|fa|fa1|sum~combout ) ) ) ) # ( !\d|absA|fa|fa2|sum~combout  & ( \b[0]~input_o  & ( (!\d|absB|fa|fa1|sum~combout  & 
+// (((\d|st1|fit~0_combout  & !\d|absA|fa|fa1|sum~combout )))) # (\d|absB|fa|fa1|sum~combout  & ((!\d|absA|fa|fa1|sum~combout ) # ((\d|absA|fa|fa2|cout~0_combout  & \d|st1|fit~0_combout )))) ) ) ) # ( \d|absA|fa|fa2|sum~combout  & ( !\b[0]~input_o  & ( 
+// \d|absB|fa|fa1|sum~combout  ) ) )
 
-	.dataa(!\absA|fa|fa1|sum~combout ),
-	.datab(!\absA|fa|fa2|sum~combout ),
-	.datac(!\absA|fa|fa2|cout~0_combout ),
-	.datad(!\st1|fit~0_combout ),
-	.datae(!\b[0]~input_o ),
-	.dataf(!\absB|fa|fa1|sum~combout ),
+	.dataa(!\d|absA|fa|fa2|cout~0_combout ),
+	.datab(!\d|absB|fa|fa1|sum~combout ),
+	.datac(!\d|st1|fit~0_combout ),
+	.datad(!\d|absA|fa|fa1|sum~combout ),
+	.datae(!\d|absA|fa|fa2|sum~combout ),
+	.dataf(!\b[0]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st2|sub|fa1|cout~combout ),
+	.combout(\d|st2|sub|fa1|cout~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st2|sub|fa1|cout .extended_lut = "off";
-defparam \st2|sub|fa1|cout .lut_mask = 64'h000022AA3333BBBF;
-defparam \st2|sub|fa1|cout .shared_arith = "off";
+defparam \d|st2|sub|fa1|cout .extended_lut = "off";
+defparam \d|st2|sub|fa1|cout .lut_mask = 64'h000033333F01FF33;
+defparam \d|st2|sub|fa1|cout .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N33
-cyclonev_lcell_comb \absB|fa|fa2|sum (
+// Location: LABCELL_X74_Y3_N33
+cyclonev_lcell_comb \d|st3|sub|fa3|cout~0 (
 // Equation(s):
-// \absB|fa|fa2|sum~combout  = ( \b[2]~input_o  & ( (\b[3]~input_o  & ((\b[1]~input_o ) # (\b[0]~input_o ))) ) ) # ( !\b[2]~input_o  & ( (!\b[3]~input_o ) # ((!\b[0]~input_o  & !\b[1]~input_o )) ) )
+// \d|st3|sub|fa3|cout~0_combout  = ( \d|st2|sub|fa1|cout~combout  & ( (\d|st1|p_mux|out[1]~0_combout  & (!\d|absB|fa|fa2|sum~combout  & !\d|absB|fa|fa2|cout~0_combout )) ) ) # ( !\d|st2|sub|fa1|cout~combout  & ( (\d|st1|p_mux|out[1]~0_combout  & 
+// (\d|absB|fa|fa2|sum~combout  & !\d|absB|fa|fa2|cout~0_combout )) ) )
 
-	.dataa(!\b[0]~input_o ),
-	.datab(!\b[3]~input_o ),
-	.datac(gnd),
-	.datad(!\b[1]~input_o ),
-	.datae(gnd),
-	.dataf(!\b[2]~input_o ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\absB|fa|fa2|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \absB|fa|fa2|sum .extended_lut = "off";
-defparam \absB|fa|fa2|sum .lut_mask = 64'hEECCEECC11331133;
-defparam \absB|fa|fa2|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N24
-cyclonev_lcell_comb \st2|p_mux|out[0]~1 (
-// Equation(s):
-// \st2|p_mux|out[0]~1_combout  = ( \st2|sub|fa1|cout~combout  & ( \absB|fa|fa2|sum~combout  & ( !\absA|fa|fa1|sum~combout  $ (((!\st1|p_mux|out[1]~0_combout ) # ((!\b[0]~input_o ) # (\absB|fa|fa2|cout~0_combout )))) ) ) ) # ( !\st2|sub|fa1|cout~combout  & ( 
-// \absB|fa|fa2|sum~combout  & ( !\absA|fa|fa1|sum~combout  $ (((!\b[0]~input_o ) # (\absB|fa|fa2|cout~0_combout ))) ) ) ) # ( \st2|sub|fa1|cout~combout  & ( !\absB|fa|fa2|sum~combout  & ( \absA|fa|fa1|sum~combout  ) ) ) # ( !\st2|sub|fa1|cout~combout  & ( 
-// !\absB|fa|fa2|sum~combout  & ( !\absA|fa|fa1|sum~combout  $ (((!\st1|p_mux|out[1]~0_combout ) # ((!\b[0]~input_o ) # (\absB|fa|fa2|cout~0_combout )))) ) ) )
-
-	.dataa(!\st1|p_mux|out[1]~0_combout ),
-	.datab(!\absB|fa|fa2|cout~0_combout ),
-	.datac(!\b[0]~input_o ),
-	.datad(!\absA|fa|fa1|sum~combout ),
-	.datae(!\st2|sub|fa1|cout~combout ),
-	.dataf(!\absB|fa|fa2|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st2|p_mux|out[0]~1_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st2|p_mux|out[0]~1 .extended_lut = "off";
-defparam \st2|p_mux|out[0]~1 .lut_mask = 64'h04FB00FF0CF304FB;
-defparam \st2|p_mux|out[0]~1 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N15
-cyclonev_lcell_comb \st3|sub|fa0|cout~0 (
-// Equation(s):
-// \st3|sub|fa0|cout~0_combout  = ( \b[0]~input_o  & ( !\a[0]~input_o  ) )
-
-	.dataa(!\a[0]~input_o ),
+	.dataa(!\d|st1|p_mux|out[1]~0_combout ),
 	.datab(gnd),
-	.datac(gnd),
+	.datac(!\d|absB|fa|fa2|sum~combout ),
+	.datad(!\d|absB|fa|fa2|cout~0_combout ),
+	.datae(!\d|st2|sub|fa1|cout~combout ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|sub|fa3|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|sub|fa3|cout~0 .extended_lut = "off";
+defparam \d|st3|sub|fa3|cout~0 .lut_mask = 64'h0500500005005000;
+defparam \d|st3|sub|fa3|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N6
+cyclonev_lcell_comb \d|st2|p_mux|out[0]~1 (
+// Equation(s):
+// \d|st2|p_mux|out[0]~1_combout  = ( \d|absB|fa|fa2|cout~0_combout  & ( \d|absA|fa|fa1|sum~combout  ) ) # ( !\d|absB|fa|fa2|cout~0_combout  & ( \d|absA|fa|fa1|sum~combout  & ( (!\b[0]~input_o ) # ((!\d|absB|fa|fa2|sum~combout  & 
+// ((!\d|st1|p_mux|out[1]~0_combout ) # (\d|st2|sub|fa1|cout~combout ))) # (\d|absB|fa|fa2|sum~combout  & (\d|st2|sub|fa1|cout~combout  & !\d|st1|p_mux|out[1]~0_combout ))) ) ) ) # ( !\d|absB|fa|fa2|cout~0_combout  & ( !\d|absA|fa|fa1|sum~combout  & ( 
+// (\b[0]~input_o  & ((!\d|absB|fa|fa2|sum~combout  & (!\d|st2|sub|fa1|cout~combout  & \d|st1|p_mux|out[1]~0_combout )) # (\d|absB|fa|fa2|sum~combout  & ((!\d|st2|sub|fa1|cout~combout ) # (\d|st1|p_mux|out[1]~0_combout ))))) ) ) )
+
+	.dataa(!\d|absB|fa|fa2|sum~combout ),
+	.datab(!\d|st2|sub|fa1|cout~combout ),
+	.datac(!\d|st1|p_mux|out[1]~0_combout ),
+	.datad(!\b[0]~input_o ),
+	.datae(!\d|absB|fa|fa2|cout~0_combout ),
+	.dataf(!\d|absA|fa|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st2|p_mux|out[0]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st2|p_mux|out[0]~1 .extended_lut = "off";
+defparam \d|st2|p_mux|out[0]~1 .lut_mask = 64'h004D0000FFB2FFFF;
+defparam \d|st2|p_mux|out[0]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N54
+cyclonev_lcell_comb \d|st2|sub|fa0|cout~0 (
+// Equation(s):
+// \d|st2|sub|fa0|cout~0_combout  = ( \a[3]~input_o  & ( (\b[0]~input_o  & (!\a[0]~input_o  $ (\a[1]~input_o ))) ) ) # ( !\a[3]~input_o  & ( (\b[0]~input_o  & !\a[1]~input_o ) ) )
+
+	.dataa(gnd),
+	.datab(!\b[0]~input_o ),
+	.datac(!\a[0]~input_o ),
+	.datad(!\a[1]~input_o ),
+	.datae(gnd),
+	.dataf(!\a[3]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st2|sub|fa0|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st2|sub|fa0|cout~0 .extended_lut = "off";
+defparam \d|st2|sub|fa0|cout~0 .lut_mask = 64'h3300330030033003;
+defparam \d|st2|sub|fa0|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N18
+cyclonev_lcell_comb \d|st1|p_mux|out[0]~1 (
+// Equation(s):
+// \d|st1|p_mux|out[0]~1_combout  = ( \b[0]~input_o  & ( (!\d|absA|fa|fa2|sum~combout  & ((!\d|st1|fit~0_combout ) # ((!\d|absA|fa|fa2|cout~0_combout  & \d|absB|fa|fa1|sum~combout )))) ) ) # ( !\b[0]~input_o  & ( !\d|absA|fa|fa2|sum~combout  ) )
+
+	.dataa(!\d|absA|fa|fa2|cout~0_combout ),
+	.datab(!\d|absA|fa|fa2|sum~combout ),
+	.datac(!\d|st1|fit~0_combout ),
+	.datad(!\d|absB|fa|fa1|sum~combout ),
+	.datae(gnd),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st1|p_mux|out[0]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st1|p_mux|out[0]~1 .extended_lut = "off";
+defparam \d|st1|p_mux|out[0]~1 .lut_mask = 64'hCCCCCCCCC0C8C0C8;
+defparam \d|st1|p_mux|out[0]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N30
+cyclonev_lcell_comb \d|st2|p_mux|out[1]~0 (
+// Equation(s):
+// \d|st2|p_mux|out[1]~0_combout  = ( \d|absB|fa|fa2|sum~combout  & ( \d|st1|p_mux|out[0]~1_combout  & ( (!\d|st2|sub|fa0|cout~0_combout  $ (\d|absB|fa|fa1|sum~combout )) # (\d|absB|fa|fa2|cout~0_combout ) ) ) ) # ( !\d|absB|fa|fa2|sum~combout  & ( 
+// \d|st1|p_mux|out[0]~1_combout  & ( ((!\d|st1|p_mux|out[1]~0_combout ) # (!\d|st2|sub|fa0|cout~0_combout  $ (\d|absB|fa|fa1|sum~combout ))) # (\d|absB|fa|fa2|cout~0_combout ) ) ) ) # ( \d|absB|fa|fa2|sum~combout  & ( !\d|st1|p_mux|out[0]~1_combout  & ( 
+// (!\d|absB|fa|fa2|cout~0_combout  & (\d|st1|p_mux|out[1]~0_combout  & (!\d|st2|sub|fa0|cout~0_combout  $ (!\d|absB|fa|fa1|sum~combout )))) ) ) )
+
+	.dataa(!\d|st2|sub|fa0|cout~0_combout ),
+	.datab(!\d|absB|fa|fa1|sum~combout ),
+	.datac(!\d|absB|fa|fa2|cout~0_combout ),
+	.datad(!\d|st1|p_mux|out[1]~0_combout ),
+	.datae(!\d|absB|fa|fa2|sum~combout ),
+	.dataf(!\d|st1|p_mux|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st2|p_mux|out[1]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st2|p_mux|out[1]~0 .extended_lut = "off";
+defparam \d|st2|p_mux|out[1]~0 .lut_mask = 64'h00000060FF9F9F9F;
+defparam \d|st2|p_mux|out[1]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N12
+cyclonev_lcell_comb \d|st3|sub|fa3|sum~0 (
+// Equation(s):
+// \d|st3|sub|fa3|sum~0_combout  = ( \d|st2|sub|fa1|cout~combout  & ( (!\d|st1|p_mux|out[1]~0_combout  & ((\d|absB|fa|fa2|cout~0_combout ))) # (\d|st1|p_mux|out[1]~0_combout  & (!\d|absB|fa|fa2|sum~combout  & !\d|absB|fa|fa2|cout~0_combout )) ) ) # ( 
+// !\d|st2|sub|fa1|cout~combout  & ( (!\d|st1|p_mux|out[1]~0_combout  & ((\d|absB|fa|fa2|cout~0_combout ))) # (\d|st1|p_mux|out[1]~0_combout  & (\d|absB|fa|fa2|sum~combout  & !\d|absB|fa|fa2|cout~0_combout )) ) )
+
+	.dataa(!\d|absB|fa|fa2|sum~combout ),
+	.datab(gnd),
+	.datac(!\d|st1|p_mux|out[1]~0_combout ),
+	.datad(!\d|absB|fa|fa2|cout~0_combout ),
+	.datae(gnd),
+	.dataf(!\d|st2|sub|fa1|cout~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|sub|fa3|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|sub|fa3|sum~0 .extended_lut = "off";
+defparam \d|st3|sub|fa3|sum~0 .lut_mask = 64'h05F005F00AF00AF0;
+defparam \d|st3|sub|fa3|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N3
+cyclonev_lcell_comb \d|st3|sub|fa0|cout~0 (
+// Equation(s):
+// \d|st3|sub|fa0|cout~0_combout  = ( \b[0]~input_o  & ( !\a[0]~input_o  ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\a[0]~input_o ),
 	.datad(gnd),
 	.datae(gnd),
 	.dataf(!\b[0]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st3|sub|fa0|cout~0_combout ),
+	.combout(\d|st3|sub|fa0|cout~0_combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st3|sub|fa0|cout~0 .extended_lut = "off";
-defparam \st3|sub|fa0|cout~0 .lut_mask = 64'h00000000AAAAAAAA;
-defparam \st3|sub|fa0|cout~0 .shared_arith = "off";
+defparam \d|st3|sub|fa0|cout~0 .extended_lut = "off";
+defparam \d|st3|sub|fa0|cout~0 .lut_mask = 64'h00000000F0F0F0F0;
+defparam \d|st3|sub|fa0|cout~0 .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N18
-cyclonev_lcell_comb \st3|sub|fa3|sum~0 (
+// Location: LABCELL_X73_Y3_N48
+cyclonev_lcell_comb \d|st3|sub|fa3|cout~1 (
 // Equation(s):
-// \st3|sub|fa3|sum~0_combout  = ( \absB|fa|fa2|sum~combout  & ( (!\absB|fa|fa2|cout~0_combout  & (\st1|p_mux|out[1]~0_combout  & !\st2|sub|fa1|cout~combout )) # (\absB|fa|fa2|cout~0_combout  & (!\st1|p_mux|out[1]~0_combout )) ) ) # ( 
-// !\absB|fa|fa2|sum~combout  & ( (!\absB|fa|fa2|cout~0_combout  & (\st1|p_mux|out[1]~0_combout  & \st2|sub|fa1|cout~combout )) # (\absB|fa|fa2|cout~0_combout  & (!\st1|p_mux|out[1]~0_combout )) ) )
+// \d|st3|sub|fa3|cout~1_combout  = ( \d|absB|fa|fa2|sum~combout  & ( \d|st3|sub|fa0|cout~0_combout  & ( (!\d|st3|sub|fa3|sum~0_combout  & (((\d|st2|p_mux|out[0]~1_combout  & !\d|absB|fa|fa1|sum~combout )) # (\d|st2|p_mux|out[1]~0_combout ))) ) ) ) # ( 
+// !\d|absB|fa|fa2|sum~combout  & ( \d|st3|sub|fa0|cout~0_combout  & ( (\d|st2|p_mux|out[0]~1_combout  & (!\d|absB|fa|fa1|sum~combout  & (\d|st2|p_mux|out[1]~0_combout  & !\d|st3|sub|fa3|sum~0_combout ))) ) ) ) # ( \d|absB|fa|fa2|sum~combout  & ( 
+// !\d|st3|sub|fa0|cout~0_combout  & ( (!\d|st3|sub|fa3|sum~0_combout  & (((!\d|absB|fa|fa1|sum~combout ) # (\d|st2|p_mux|out[1]~0_combout )) # (\d|st2|p_mux|out[0]~1_combout ))) ) ) ) # ( !\d|absB|fa|fa2|sum~combout  & ( !\d|st3|sub|fa0|cout~0_combout  & ( 
+// (\d|st2|p_mux|out[1]~0_combout  & (!\d|st3|sub|fa3|sum~0_combout  & ((!\d|absB|fa|fa1|sum~combout ) # (\d|st2|p_mux|out[0]~1_combout )))) ) ) )
+
+	.dataa(!\d|st2|p_mux|out[0]~1_combout ),
+	.datab(!\d|absB|fa|fa1|sum~combout ),
+	.datac(!\d|st2|p_mux|out[1]~0_combout ),
+	.datad(!\d|st3|sub|fa3|sum~0_combout ),
+	.datae(!\d|absB|fa|fa2|sum~combout ),
+	.dataf(!\d|st3|sub|fa0|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|sub|fa3|cout~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|sub|fa3|cout~1 .extended_lut = "off";
+defparam \d|st3|sub|fa3|cout~1 .lut_mask = 64'h0D00DF0004004F00;
+defparam \d|st3|sub|fa3|cout~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N33
+cyclonev_lcell_comb \d|st3|fit (
+// Equation(s):
+// \d|st3|fit~combout  = ( !\d|st3|sub|fa3|cout~1_combout  & ( !\d|st3|sub|fa3|cout~0_combout  ) )
 
 	.dataa(gnd),
-	.datab(!\absB|fa|fa2|cout~0_combout ),
-	.datac(!\st1|p_mux|out[1]~0_combout ),
-	.datad(!\st2|sub|fa1|cout~combout ),
-	.datae(gnd),
-	.dataf(!\absB|fa|fa2|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|sub|fa3|sum~0_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|sub|fa3|sum~0 .extended_lut = "off";
-defparam \st3|sub|fa3|sum~0 .lut_mask = 64'h303C303C3C303C30;
-defparam \st3|sub|fa3|sum~0 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N15
-cyclonev_lcell_comb \st1|p_mux|out[0]~1 (
-// Equation(s):
-// \st1|p_mux|out[0]~1_combout  = ( \absA|fa|fa2|cout~0_combout  & ( (!\absA|fa|fa2|sum~combout  & ((!\b[0]~input_o ) # (!\st1|fit~0_combout ))) ) ) # ( !\absA|fa|fa2|cout~0_combout  & ( (!\absA|fa|fa2|sum~combout  & ((!\b[0]~input_o ) # 
-// ((!\st1|fit~0_combout ) # (\absB|fa|fa1|sum~combout )))) ) )
-
-	.dataa(!\b[0]~input_o ),
-	.datab(!\absB|fa|fa1|sum~combout ),
-	.datac(!\absA|fa|fa2|sum~combout ),
-	.datad(!\st1|fit~0_combout ),
-	.datae(gnd),
-	.dataf(!\absA|fa|fa2|cout~0_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st1|p_mux|out[0]~1_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st1|p_mux|out[0]~1 .extended_lut = "off";
-defparam \st1|p_mux|out[0]~1 .lut_mask = 64'hF0B0F0B0F0A0F0A0;
-defparam \st1|p_mux|out[0]~1 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N45
-cyclonev_lcell_comb \st2|sub|fa0|cout~0 (
-// Equation(s):
-// \st2|sub|fa0|cout~0_combout  = ( \a[3]~input_o  & ( (\b[0]~input_o  & (!\a[1]~input_o  $ (\a[0]~input_o ))) ) ) # ( !\a[3]~input_o  & ( (\b[0]~input_o  & !\a[1]~input_o ) ) )
-
-	.dataa(!\b[0]~input_o ),
 	.datab(gnd),
-	.datac(!\a[1]~input_o ),
+	.datac(!\d|st3|sub|fa3|cout~0_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\d|st3|sub|fa3|cout~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|fit~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|fit .extended_lut = "off";
+defparam \d|st3|fit .lut_mask = 64'hF0F0F0F000000000;
+defparam \d|st3|fit .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N6
+cyclonev_lcell_comb \d|st3|p_mux|out[0]~0 (
+// Equation(s):
+// \d|st3|p_mux|out[0]~0_combout  = ( \b[0]~input_o  & ( !\a[0]~input_o  $ (\d|st3|fit~combout ) ) ) # ( !\b[0]~input_o  & ( \a[0]~input_o  ) )
+
+	.dataa(gnd),
+	.datab(!\a[0]~input_o ),
+	.datac(!\d|st3|fit~combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|p_mux|out[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|p_mux|out[0]~0 .extended_lut = "off";
+defparam \d|st3|p_mux|out[0]~0 .lut_mask = 64'h33333333C3C3C3C3;
+defparam \d|st3|p_mux|out[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N6
+cyclonev_lcell_comb \dzf~0 (
+// Equation(s):
+// \dzf~0_combout  = ( !\b[1]~input_o  & ( (!\b[0]~input_o  & (!\b[3]~input_o  & !\b[2]~input_o )) ) )
+
+	.dataa(gnd),
+	.datab(!\b[0]~input_o ),
+	.datac(!\b[3]~input_o ),
+	.datad(!\b[2]~input_o ),
+	.datae(gnd),
+	.dataf(!\b[1]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\dzf~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \dzf~0 .extended_lut = "off";
+defparam \dzf~0 .lut_mask = 64'hC000C00000000000;
+defparam \dzf~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N45
+cyclonev_lcell_comb \d|rem[0] (
+// Equation(s):
+// \d|rem [0] = ( !\dzf~0_combout  & ( \d|st3|p_mux|out[0]~0_combout  ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\d|st3|p_mux|out[0]~0_combout ),
+	.datad(gnd),
+	.datae(!\dzf~0_combout ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|rem [0]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|rem[0] .extended_lut = "off";
+defparam \d|rem[0] .lut_mask = 64'h0F0F00000F0F0000;
+defparam \d|rem[0] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N51
+cyclonev_lcell_comb \d|st3|p_mux|out[1]~1 (
+// Equation(s):
+// \d|st3|p_mux|out[1]~1_combout  = ( \d|st3|sub|fa0|cout~0_combout  & ( \d|st3|fit~combout  & ( \d|st2|p_mux|out[0]~1_combout  ) ) ) # ( !\d|st3|sub|fa0|cout~0_combout  & ( \d|st3|fit~combout  & ( \d|st2|p_mux|out[0]~1_combout  ) ) ) # ( 
+// \d|st3|sub|fa0|cout~0_combout  & ( !\d|st3|fit~combout  & ( !\d|absB|fa|fa1|sum~combout  $ (\d|st2|p_mux|out[0]~1_combout ) ) ) ) # ( !\d|st3|sub|fa0|cout~0_combout  & ( !\d|st3|fit~combout  & ( !\d|absB|fa|fa1|sum~combout  $ 
+// (!\d|st2|p_mux|out[0]~1_combout ) ) ) )
+
+	.dataa(!\d|absB|fa|fa1|sum~combout ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!\d|st2|p_mux|out[0]~1_combout ),
+	.datae(!\d|st3|sub|fa0|cout~0_combout ),
+	.dataf(!\d|st3|fit~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|p_mux|out[1]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|p_mux|out[1]~1 .extended_lut = "off";
+defparam \d|st3|p_mux|out[1]~1 .lut_mask = 64'h55AAAA5500FF00FF;
+defparam \d|st3|p_mux|out[1]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N3
+cyclonev_lcell_comb \d|rem[1] (
+// Equation(s):
+// \d|rem [1] = ( \d|st3|p_mux|out[1]~1_combout  & ( (!\dzf~0_combout  & ((!\a[3]~input_o ) # (!\d|st3|p_mux|out[0]~0_combout ))) ) ) # ( !\d|st3|p_mux|out[1]~1_combout  & ( (\a[3]~input_o  & (!\dzf~0_combout  & \d|st3|p_mux|out[0]~0_combout )) ) )
+
+	.dataa(!\a[3]~input_o ),
+	.datab(gnd),
+	.datac(!\dzf~0_combout ),
+	.datad(!\d|st3|p_mux|out[0]~0_combout ),
+	.datae(gnd),
+	.dataf(!\d|st3|p_mux|out[1]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|rem [1]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|rem[1] .extended_lut = "off";
+defparam \d|rem[1] .lut_mask = 64'h00500050F0A0F0A0;
+defparam \d|rem[1] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N24
+cyclonev_lcell_comb \d|st3|p_mux|out[2]~2 (
+// Equation(s):
+// \d|st3|p_mux|out[2]~2_combout  = ( \d|st2|p_mux|out[0]~1_combout  & ( \d|st3|fit~combout  & ( !\d|st2|p_mux|out[1]~0_combout  ) ) ) # ( !\d|st2|p_mux|out[0]~1_combout  & ( \d|st3|fit~combout  & ( !\d|st2|p_mux|out[1]~0_combout  ) ) ) # ( 
+// \d|st2|p_mux|out[0]~1_combout  & ( !\d|st3|fit~combout  & ( !\d|st2|p_mux|out[1]~0_combout  $ (!\d|absB|fa|fa2|sum~combout  $ (((\d|st3|sub|fa0|cout~0_combout  & \d|absB|fa|fa1|sum~combout )))) ) ) ) # ( !\d|st2|p_mux|out[0]~1_combout  & ( 
+// !\d|st3|fit~combout  & ( !\d|st2|p_mux|out[1]~0_combout  $ (!\d|absB|fa|fa2|sum~combout  $ (((\d|absB|fa|fa1|sum~combout ) # (\d|st3|sub|fa0|cout~0_combout )))) ) ) )
+
+	.dataa(!\d|st3|sub|fa0|cout~0_combout ),
+	.datab(!\d|st2|p_mux|out[1]~0_combout ),
+	.datac(!\d|absB|fa|fa1|sum~combout ),
+	.datad(!\d|absB|fa|fa2|sum~combout ),
+	.datae(!\d|st2|p_mux|out[0]~1_combout ),
+	.dataf(!\d|st3|fit~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|p_mux|out[2]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|p_mux|out[2]~2 .extended_lut = "off";
+defparam \d|st3|p_mux|out[2]~2 .lut_mask = 64'h6C9336C9CCCCCCCC;
+defparam \d|st3|p_mux|out[2]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N0
+cyclonev_lcell_comb \d|rem[2] (
+// Equation(s):
+// \d|rem [2] = ( \d|st3|p_mux|out[2]~2_combout  & ( (\a[3]~input_o  & (!\dzf~0_combout  & ((\d|st3|p_mux|out[1]~1_combout ) # (\d|st3|p_mux|out[0]~0_combout )))) ) ) # ( !\d|st3|p_mux|out[2]~2_combout  & ( (!\dzf~0_combout  & ((!\a[3]~input_o ) # 
+// ((!\d|st3|p_mux|out[0]~0_combout  & !\d|st3|p_mux|out[1]~1_combout )))) ) )
+
+	.dataa(!\a[3]~input_o ),
+	.datab(!\dzf~0_combout ),
+	.datac(!\d|st3|p_mux|out[0]~0_combout ),
+	.datad(!\d|st3|p_mux|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\d|st3|p_mux|out[2]~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|rem [2]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|rem[2] .extended_lut = "off";
+defparam \d|rem[2] .lut_mask = 64'hC888C88804440444;
+defparam \d|rem[2] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N15
+cyclonev_lcell_comb \d|st3|sub|fa2|cout (
+// Equation(s):
+// \d|st3|sub|fa2|cout~combout  = ( \d|st2|p_mux|out[0]~1_combout  & ( (!\d|absB|fa|fa2|sum~combout  & (\d|st2|p_mux|out[1]~0_combout  & ((!\d|st3|sub|fa0|cout~0_combout ) # (!\d|absB|fa|fa1|sum~combout )))) # (\d|absB|fa|fa2|sum~combout  & 
+// ((!\d|st3|sub|fa0|cout~0_combout ) # ((!\d|absB|fa|fa1|sum~combout ) # (\d|st2|p_mux|out[1]~0_combout )))) ) ) # ( !\d|st2|p_mux|out[0]~1_combout  & ( (!\d|absB|fa|fa2|sum~combout  & (!\d|st3|sub|fa0|cout~0_combout  & (\d|st2|p_mux|out[1]~0_combout  & 
+// !\d|absB|fa|fa1|sum~combout ))) # (\d|absB|fa|fa2|sum~combout  & (((!\d|st3|sub|fa0|cout~0_combout  & !\d|absB|fa|fa1|sum~combout )) # (\d|st2|p_mux|out[1]~0_combout ))) ) )
+
+	.dataa(!\d|absB|fa|fa2|sum~combout ),
+	.datab(!\d|st3|sub|fa0|cout~0_combout ),
+	.datac(!\d|st2|p_mux|out[1]~0_combout ),
+	.datad(!\d|absB|fa|fa1|sum~combout ),
+	.datae(gnd),
+	.dataf(!\d|st2|p_mux|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|sub|fa2|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|sub|fa2|cout .extended_lut = "off";
+defparam \d|st3|sub|fa2|cout .lut_mask = 64'h4D054D055F4D5F4D;
+defparam \d|st3|sub|fa2|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y3_N36
+cyclonev_lcell_comb \d|st3|p_mux|out[3]~3 (
+// Equation(s):
+// \d|st3|p_mux|out[3]~3_combout  = ( \d|st2|sub|fa1|cout~combout  & ( \d|st3|sub|fa2|cout~combout  & ( (!\d|absB|fa|fa2|cout~0_combout  & (!\d|absB|fa|fa2|sum~combout  & \d|st1|p_mux|out[1]~0_combout )) ) ) ) # ( !\d|st2|sub|fa1|cout~combout  & ( 
+// \d|st3|sub|fa2|cout~combout  & ( (!\d|absB|fa|fa2|cout~0_combout  & (\d|absB|fa|fa2|sum~combout  & \d|st1|p_mux|out[1]~0_combout )) ) ) ) # ( \d|st2|sub|fa1|cout~combout  & ( !\d|st3|sub|fa2|cout~combout  & ( (\d|absB|fa|fa2|cout~0_combout  & 
+// \d|st1|p_mux|out[1]~0_combout ) ) ) ) # ( !\d|st2|sub|fa1|cout~combout  & ( !\d|st3|sub|fa2|cout~combout  & ( (\d|absB|fa|fa2|cout~0_combout  & \d|st1|p_mux|out[1]~0_combout ) ) ) )
+
+	.dataa(!\d|absB|fa|fa2|cout~0_combout ),
+	.datab(!\d|absB|fa|fa2|sum~combout ),
+	.datac(!\d|st1|p_mux|out[1]~0_combout ),
+	.datad(gnd),
+	.datae(!\d|st2|sub|fa1|cout~combout ),
+	.dataf(!\d|st3|sub|fa2|cout~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st3|p_mux|out[3]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st3|p_mux|out[3]~3 .extended_lut = "off";
+defparam \d|st3|p_mux|out[3]~3 .lut_mask = 64'h0505050502020808;
+defparam \d|st3|p_mux|out[3]~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N36
+cyclonev_lcell_comb \d|rem[3] (
+// Equation(s):
+// \d|rem [3] = ( \d|st3|p_mux|out[0]~0_combout  & ( \a[3]~input_o  & ( (!\d|st3|p_mux|out[3]~3_combout  & !\dzf~0_combout ) ) ) ) # ( !\d|st3|p_mux|out[0]~0_combout  & ( \a[3]~input_o  & ( (!\dzf~0_combout  & (!\d|st3|p_mux|out[3]~3_combout  $ 
+// (((\d|st3|p_mux|out[2]~2_combout  & !\d|st3|p_mux|out[1]~1_combout ))))) ) ) ) # ( \d|st3|p_mux|out[0]~0_combout  & ( !\a[3]~input_o  & ( (\d|st3|p_mux|out[3]~3_combout  & !\dzf~0_combout ) ) ) ) # ( !\d|st3|p_mux|out[0]~0_combout  & ( !\a[3]~input_o  & ( 
+// (\d|st3|p_mux|out[3]~3_combout  & !\dzf~0_combout ) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[3]~3_combout ),
+	.datab(!\d|st3|p_mux|out[2]~2_combout ),
+	.datac(!\d|st3|p_mux|out[1]~1_combout ),
+	.datad(!\dzf~0_combout ),
+	.datae(!\d|st3|p_mux|out[0]~0_combout ),
+	.dataf(!\a[3]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|rem [3]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|rem[3] .extended_lut = "off";
+defparam \d|rem[3] .lut_mask = 64'h550055009A00AA00;
+defparam \d|rem[3] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: IOIBUF_X70_Y0_N35
+cyclonev_io_ibuf \sel[1]~input (
+	.i(sel[1]),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\sel[1]~input_o ));
+// synopsys translate_off
+defparam \sel[1]~input .bus_hold = "false";
+defparam \sel[1]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X72_Y0_N1
+cyclonev_io_ibuf \sel[0]~input (
+	.i(sel[0]),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\sel[0]~input_o ));
+// synopsys translate_off
+defparam \sel[0]~input .bus_hold = "false";
+defparam \sel[0]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y3_N12
+cyclonev_lcell_comb \s_rem~0 (
+// Equation(s):
+// \s_rem~0_combout  = ( !\sel[1]~input_o  & ( \sel[0]~input_o  ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(!\sel[1]~input_o ),
+	.dataf(!\sel[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\s_rem~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \s_rem~0 .extended_lut = "off";
+defparam \s_rem~0 .lut_mask = 64'h00000000FFFF0000;
+defparam \s_rem~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N30
+cyclonev_lcell_comb \mux1|m_low_out|out[0]~0 (
+// Equation(s):
+// \mux1|m_low_out|out[0]~0_combout  = ( \b[0]~input_o  & ( (!\a[0]~input_o  & (\sel[1]~input_o )) # (\a[0]~input_o  & (!\sel[1]~input_o  & !\sel[0]~input_o )) ) ) # ( !\b[0]~input_o  & ( (\a[0]~input_o  & \sel[1]~input_o ) ) )
+
+	.dataa(!\a[0]~input_o ),
+	.datab(!\sel[1]~input_o ),
+	.datac(!\sel[0]~input_o ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_low_out|out[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_low_out|out[0]~0 .extended_lut = "off";
+defparam \mux1|m_low_out|out[0]~0 .lut_mask = 64'h1111111162626262;
+defparam \mux1|m_low_out|out[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N45
+cyclonev_lcell_comb \mux1|m_low_out|out[0]~1 (
+// Equation(s):
+// \mux1|m_low_out|out[0]~1_combout  = ( \mux1|m_low_out|out[0]~0_combout  ) # ( !\mux1|m_low_out|out[0]~0_combout  & ( (!\dzf~0_combout  & (\s_rem~0_combout  & ((\d|st3|sub|fa3|cout~0_combout ) # (\d|st3|sub|fa3|cout~1_combout )))) ) )
+
+	.dataa(!\d|st3|sub|fa3|cout~1_combout ),
+	.datab(!\dzf~0_combout ),
+	.datac(!\d|st3|sub|fa3|cout~0_combout ),
+	.datad(!\s_rem~0_combout ),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_low_out|out[0]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_low_out|out[0]~1 .extended_lut = "off";
+defparam \mux1|m_low_out|out[0]~1 .lut_mask = 64'h004C004CFFFFFFFF;
+defparam \mux1|m_low_out|out[0]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N33
+cyclonev_lcell_comb \m|first|fa0|sum~0 (
+// Equation(s):
+// \m|first|fa0|sum~0_combout  = ( \a[1]~input_o  & ( \b[0]~input_o  & ( (!\b[1]~input_o ) # (!\a[0]~input_o ) ) ) ) # ( !\a[1]~input_o  & ( \b[0]~input_o  & ( (\b[1]~input_o  & \a[0]~input_o ) ) ) ) # ( \a[1]~input_o  & ( !\b[0]~input_o  & ( (\b[1]~input_o  
+// & \a[0]~input_o ) ) ) ) # ( !\a[1]~input_o  & ( !\b[0]~input_o  & ( (\b[1]~input_o  & \a[0]~input_o ) ) ) )
+
+	.dataa(gnd),
+	.datab(!\b[1]~input_o ),
+	.datac(!\a[0]~input_o ),
+	.datad(gnd),
+	.datae(!\a[1]~input_o ),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|first|fa0|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|first|fa0|sum~0 .extended_lut = "off";
+defparam \m|first|fa0|sum~0 .lut_mask = 64'h030303030303FCFC;
+defparam \m|first|fa0|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N9
+cyclonev_lcell_comb \add|fa1|sum (
+// Equation(s):
+// \add|fa1|sum~combout  = ( \b[1]~input_o  & ( !\a[1]~input_o  $ (((\b[0]~input_o  & \a[0]~input_o ))) ) ) # ( !\b[1]~input_o  & ( !\a[1]~input_o  $ (((!\b[0]~input_o ) # (!\a[0]~input_o ))) ) )
+
+	.dataa(!\a[1]~input_o ),
+	.datab(!\b[0]~input_o ),
+	.datac(gnd),
 	.datad(!\a[0]~input_o ),
+	.datae(gnd),
+	.dataf(!\b[1]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\add|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \add|fa1|sum .extended_lut = "off";
+defparam \add|fa1|sum .lut_mask = 64'h55665566AA99AA99;
+defparam \add|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N48
+cyclonev_lcell_comb \s|fa1|sum (
+// Equation(s):
+// \s|fa1|sum~combout  = ( \d|st3|sub|fa0|cout~0_combout  & ( !\a[1]~input_o  $ (!\b[1]~input_o ) ) ) # ( !\d|st3|sub|fa0|cout~0_combout  & ( !\a[1]~input_o  $ (\b[1]~input_o ) ) )
+
+	.dataa(!\a[1]~input_o ),
+	.datab(!\b[1]~input_o ),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\d|st3|sub|fa0|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\s|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \s|fa1|sum .extended_lut = "off";
+defparam \s|fa1|sum .lut_mask = 64'h9999999966666666;
+defparam \s|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X77_Y3_N3
+cyclonev_lcell_comb \d|q_sign (
+// Equation(s):
+// \d|q_sign~combout  = ( \a[3]~input_o  & ( !\b[3]~input_o  ) ) # ( !\a[3]~input_o  & ( \b[3]~input_o  ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
 	.datae(gnd),
 	.dataf(!\a[3]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st2|sub|fa0|cout~0_combout ),
+	.combout(\d|q_sign~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st2|sub|fa0|cout~0 .extended_lut = "off";
-defparam \st2|sub|fa0|cout~0 .lut_mask = 64'h5050505050055005;
-defparam \st2|sub|fa0|cout~0 .shared_arith = "off";
+defparam \d|q_sign .extended_lut = "off";
+defparam \d|q_sign .lut_mask = 64'h55555555AAAAAAAA;
+defparam \d|q_sign .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N48
-cyclonev_lcell_comb \st2|p_mux|out[1]~0 (
+// Location: LABCELL_X74_Y3_N51
+cyclonev_lcell_comb \d|st2|fit~0 (
 // Equation(s):
-// \st2|p_mux|out[1]~0_combout  = ( \st2|sub|fa0|cout~0_combout  & ( \absB|fa|fa1|sum~combout  & ( \st1|p_mux|out[0]~1_combout  ) ) ) # ( !\st2|sub|fa0|cout~0_combout  & ( \absB|fa|fa1|sum~combout  & ( (!\st1|p_mux|out[0]~1_combout  & 
-// (\st1|p_mux|out[1]~0_combout  & (\absB|fa|fa2|sum~combout  & !\absB|fa|fa2|cout~0_combout ))) # (\st1|p_mux|out[0]~1_combout  & (((!\st1|p_mux|out[1]~0_combout  & !\absB|fa|fa2|sum~combout )) # (\absB|fa|fa2|cout~0_combout ))) ) ) ) # ( 
-// \st2|sub|fa0|cout~0_combout  & ( !\absB|fa|fa1|sum~combout  & ( (!\st1|p_mux|out[0]~1_combout  & (\st1|p_mux|out[1]~0_combout  & (\absB|fa|fa2|sum~combout  & !\absB|fa|fa2|cout~0_combout ))) # (\st1|p_mux|out[0]~1_combout  & 
-// (((!\st1|p_mux|out[1]~0_combout  & !\absB|fa|fa2|sum~combout )) # (\absB|fa|fa2|cout~0_combout ))) ) ) ) # ( !\st2|sub|fa0|cout~0_combout  & ( !\absB|fa|fa1|sum~combout  & ( \st1|p_mux|out[0]~1_combout  ) ) )
+// \d|st2|fit~0_combout  = ( \d|st1|p_mux|out[1]~0_combout  & ( (!\d|absB|fa|fa2|cout~0_combout  & ((!\d|st2|sub|fa1|cout~combout ) # (\d|absB|fa|fa2|sum~combout ))) ) ) # ( !\d|st1|p_mux|out[1]~0_combout  & ( (!\d|absB|fa|fa2|cout~0_combout  & 
+// (\d|absB|fa|fa2|sum~combout  & !\d|st2|sub|fa1|cout~combout )) ) )
 
-	.dataa(!\st1|p_mux|out[1]~0_combout ),
-	.datab(!\st1|p_mux|out[0]~1_combout ),
-	.datac(!\absB|fa|fa2|sum~combout ),
-	.datad(!\absB|fa|fa2|cout~0_combout ),
-	.datae(!\st2|sub|fa0|cout~0_combout ),
-	.dataf(!\absB|fa|fa1|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st2|p_mux|out[1]~0_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st2|p_mux|out[1]~0 .extended_lut = "off";
-defparam \st2|p_mux|out[1]~0 .lut_mask = 64'h3333243324333333;
-defparam \st2|p_mux|out[1]~0 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N48
-cyclonev_lcell_comb \st3|sub|fa3|cout~1 (
-// Equation(s):
-// \st3|sub|fa3|cout~1_combout  = ( \st2|p_mux|out[1]~0_combout  & ( \absB|fa|fa1|sum~combout  & ( (!\st3|sub|fa3|sum~0_combout  & (((\st2|p_mux|out[0]~1_combout  & !\st3|sub|fa0|cout~0_combout )) # (\absB|fa|fa2|sum~combout ))) ) ) ) # ( 
-// !\st2|p_mux|out[1]~0_combout  & ( \absB|fa|fa1|sum~combout  & ( (\st2|p_mux|out[0]~1_combout  & (!\st3|sub|fa0|cout~0_combout  & (\absB|fa|fa2|sum~combout  & !\st3|sub|fa3|sum~0_combout ))) ) ) ) # ( \st2|p_mux|out[1]~0_combout  & ( 
-// !\absB|fa|fa1|sum~combout  & ( (!\st3|sub|fa3|sum~0_combout  & (((!\st3|sub|fa0|cout~0_combout ) # (\absB|fa|fa2|sum~combout )) # (\st2|p_mux|out[0]~1_combout ))) ) ) ) # ( !\st2|p_mux|out[1]~0_combout  & ( !\absB|fa|fa1|sum~combout  & ( 
-// (\absB|fa|fa2|sum~combout  & (!\st3|sub|fa3|sum~0_combout  & ((!\st3|sub|fa0|cout~0_combout ) # (\st2|p_mux|out[0]~1_combout )))) ) ) )
-
-	.dataa(!\st2|p_mux|out[0]~1_combout ),
-	.datab(!\st3|sub|fa0|cout~0_combout ),
-	.datac(!\absB|fa|fa2|sum~combout ),
-	.datad(!\st3|sub|fa3|sum~0_combout ),
-	.datae(!\st2|p_mux|out[1]~0_combout ),
-	.dataf(!\absB|fa|fa1|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|sub|fa3|cout~1_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|sub|fa3|cout~1 .extended_lut = "off";
-defparam \st3|sub|fa3|cout~1 .lut_mask = 64'h0D00DF0004004F00;
-defparam \st3|sub|fa3|cout~1 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N39
-cyclonev_lcell_comb \st3|sub|fa3|cout~0 (
-// Equation(s):
-// \st3|sub|fa3|cout~0_combout  = ( \absB|fa|fa2|sum~combout  & ( (\st1|p_mux|out[1]~0_combout  & (!\absB|fa|fa2|cout~0_combout  & !\st2|sub|fa1|cout~combout )) ) ) # ( !\absB|fa|fa2|sum~combout  & ( (\st1|p_mux|out[1]~0_combout  & 
-// (!\absB|fa|fa2|cout~0_combout  & \st2|sub|fa1|cout~combout )) ) )
-
-	.dataa(!\st1|p_mux|out[1]~0_combout ),
-	.datab(!\absB|fa|fa2|cout~0_combout ),
-	.datac(gnd),
-	.datad(!\st2|sub|fa1|cout~combout ),
-	.datae(gnd),
-	.dataf(!\absB|fa|fa2|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|sub|fa3|cout~0_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|sub|fa3|cout~0 .extended_lut = "off";
-defparam \st3|sub|fa3|cout~0 .lut_mask = 64'h0044004444004400;
-defparam \st3|sub|fa3|cout~0 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y35_N33
-cyclonev_lcell_comb \st3|fit (
-// Equation(s):
-// \st3|fit~combout  = ( \st3|sub|fa3|cout~0_combout  ) # ( !\st3|sub|fa3|cout~0_combout  & ( \st3|sub|fa3|cout~1_combout  ) )
-
-	.dataa(!\st3|sub|fa3|cout~1_combout ),
+	.dataa(!\d|absB|fa|fa2|cout~0_combout ),
 	.datab(gnd),
-	.datac(gnd),
-	.datad(gnd),
-	.datae(!\st3|sub|fa3|cout~0_combout ),
-	.dataf(gnd),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|fit~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|fit .extended_lut = "off";
-defparam \st3|fit .lut_mask = 64'h5555FFFF5555FFFF;
-defparam \st3|fit .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N36
-cyclonev_lcell_comb \st2|fit~0 (
-// Equation(s):
-// \st2|fit~0_combout  = ( \absB|fa|fa2|sum~combout  & ( (!\absB|fa|fa2|cout~0_combout  & ((!\st2|sub|fa1|cout~combout ) # (\st1|p_mux|out[1]~0_combout ))) ) ) # ( !\absB|fa|fa2|sum~combout  & ( (\st1|p_mux|out[1]~0_combout  & (!\absB|fa|fa2|cout~0_combout  
-// & !\st2|sub|fa1|cout~combout )) ) )
-
-	.dataa(!\st1|p_mux|out[1]~0_combout ),
-	.datab(!\absB|fa|fa2|cout~0_combout ),
-	.datac(!\st2|sub|fa1|cout~combout ),
-	.datad(gnd),
+	.datac(!\d|absB|fa|fa2|sum~combout ),
+	.datad(!\d|st2|sub|fa1|cout~combout ),
 	.datae(gnd),
-	.dataf(!\absB|fa|fa2|sum~combout ),
+	.dataf(!\d|st1|p_mux|out[1]~0_combout ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st2|fit~0_combout ),
+	.combout(\d|st2|fit~0_combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st2|fit~0 .extended_lut = "off";
-defparam \st2|fit~0 .lut_mask = 64'h40404040C4C4C4C4;
-defparam \st2|fit~0 .shared_arith = "off";
+defparam \d|st2|fit~0 .extended_lut = "off";
+defparam \d|st2|fit~0 .lut_mask = 64'h0A000A00AA0AAA0A;
+defparam \d|st2|fit~0 .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y35_N6
-cyclonev_lcell_comb q_sign(
+// Location: LABCELL_X75_Y3_N42
+cyclonev_lcell_comb \d|r[1] (
 // Equation(s):
-// \q_sign~combout  = ( !\a[3]~input_o  & ( \b[3]~input_o  ) ) # ( \a[3]~input_o  & ( !\b[3]~input_o  ) )
+// \d|r [1] = ( \d|st2|fit~0_combout  & ( (!\dzf~0_combout  & ((!\d|q_sign~combout ) # ((!\d|st3|sub|fa3|cout~1_combout  & !\d|st3|sub|fa3|cout~0_combout )))) ) ) # ( !\d|st2|fit~0_combout  & ( (!\dzf~0_combout  & (\d|q_sign~combout  & 
+// ((\d|st3|sub|fa3|cout~0_combout ) # (\d|st3|sub|fa3|cout~1_combout )))) ) )
 
-	.dataa(gnd),
-	.datab(gnd),
-	.datac(gnd),
-	.datad(gnd),
-	.datae(!\a[3]~input_o ),
-	.dataf(!\b[3]~input_o ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\q_sign~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam q_sign.extended_lut = "off";
-defparam q_sign.lut_mask = 64'h0000FFFFFFFF0000;
-defparam q_sign.shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y35_N15
-cyclonev_lcell_comb \en|fa_low|fa1|sum (
-// Equation(s):
-// \en|fa_low|fa1|sum~combout  = ( \st3|sub|fa3|cout~0_combout  & ( !\st2|fit~0_combout  $ (!\q_sign~combout ) ) ) # ( !\st3|sub|fa3|cout~0_combout  & ( !\st2|fit~0_combout  $ (((!\st3|sub|fa3|cout~1_combout ) # (!\q_sign~combout ))) ) )
-
-	.dataa(!\st3|sub|fa3|cout~1_combout ),
-	.datab(!\st2|fit~0_combout ),
-	.datac(!\q_sign~combout ),
-	.datad(gnd),
-	.datae(!\st3|sub|fa3|cout~0_combout ),
-	.dataf(gnd),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\en|fa_low|fa1|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \en|fa_low|fa1|sum .extended_lut = "off";
-defparam \en|fa_low|fa1|sum .lut_mask = 64'h36363C3C36363C3C;
-defparam \en|fa_low|fa1|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N3
-cyclonev_lcell_comb \st1|fit~1 (
-// Equation(s):
-// \st1|fit~1_combout  = ( \absB|fa|fa1|sum~combout  & ( (\absA|fa|fa2|cout~0_combout  & (\st1|fit~0_combout  & ((!\absA|fa|fa2|sum~combout ) # (!\b[0]~input_o )))) ) ) # ( !\absB|fa|fa1|sum~combout  & ( (\st1|fit~0_combout  & ((!\absA|fa|fa2|sum~combout ) # 
-// (!\b[0]~input_o ))) ) )
-
-	.dataa(!\absA|fa|fa2|cout~0_combout ),
-	.datab(!\absA|fa|fa2|sum~combout ),
-	.datac(!\st1|fit~0_combout ),
-	.datad(!\b[0]~input_o ),
+	.dataa(!\d|st3|sub|fa3|cout~1_combout ),
+	.datab(!\dzf~0_combout ),
+	.datac(!\d|q_sign~combout ),
+	.datad(!\d|st3|sub|fa3|cout~0_combout ),
 	.datae(gnd),
-	.dataf(!\absB|fa|fa1|sum~combout ),
+	.dataf(!\d|st2|fit~0_combout ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st1|fit~1_combout ),
+	.combout(\d|r [1]),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st1|fit~1 .extended_lut = "off";
-defparam \st1|fit~1 .lut_mask = 64'h0F0C0F0C05040504;
-defparam \st1|fit~1 .shared_arith = "off";
+defparam \d|r[1] .extended_lut = "off";
+defparam \d|r[1] .lut_mask = 64'h040C040CC8C0C8C0;
+defparam \d|r[1] .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y35_N18
-cyclonev_lcell_comb \en|fa_low|fa2|sum (
+// Location: LABCELL_X75_Y3_N54
+cyclonev_lcell_comb \mux1|m_low_out|out[1]~2 (
 // Equation(s):
-// \en|fa_low|fa2|sum~combout  = ( \st3|sub|fa3|cout~0_combout  & ( !\st1|fit~1_combout  $ (\q_sign~combout ) ) ) # ( !\st3|sub|fa3|cout~0_combout  & ( !\st1|fit~1_combout  $ (((\q_sign~combout  & ((\st2|fit~0_combout ) # (\st3|sub|fa3|cout~1_combout ))))) ) 
-// )
+// \mux1|m_low_out|out[1]~2_combout  = ( \sel[0]~input_o  & ( \d|r [1] & ( (!\s|fa1|sum~combout ) # (!\sel[1]~input_o ) ) ) ) # ( !\sel[0]~input_o  & ( \d|r [1] & ( (!\sel[1]~input_o  & (\m|first|fa0|sum~0_combout )) # (\sel[1]~input_o  & 
+// ((\add|fa1|sum~combout ))) ) ) ) # ( \sel[0]~input_o  & ( !\d|r [1] & ( (!\s|fa1|sum~combout  & \sel[1]~input_o ) ) ) ) # ( !\sel[0]~input_o  & ( !\d|r [1] & ( (!\sel[1]~input_o  & (\m|first|fa0|sum~0_combout )) # (\sel[1]~input_o  & 
+// ((\add|fa1|sum~combout ))) ) ) )
 
-	.dataa(!\st1|fit~1_combout ),
-	.datab(!\q_sign~combout ),
-	.datac(!\st3|sub|fa3|cout~1_combout ),
-	.datad(!\st2|fit~0_combout ),
-	.datae(!\st3|sub|fa3|cout~0_combout ),
-	.dataf(gnd),
+	.dataa(!\m|first|fa0|sum~0_combout ),
+	.datab(!\add|fa1|sum~combout ),
+	.datac(!\s|fa1|sum~combout ),
+	.datad(!\sel[1]~input_o ),
+	.datae(!\sel[0]~input_o ),
+	.dataf(!\d|r [1]),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\en|fa_low|fa2|sum~combout ),
+	.combout(\mux1|m_low_out|out[1]~2_combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \en|fa_low|fa2|sum .extended_lut = "off";
-defparam \en|fa_low|fa2|sum .lut_mask = 64'hA9999999A9999999;
-defparam \en|fa_low|fa2|sum .shared_arith = "off";
+defparam \mux1|m_low_out|out[1]~2 .extended_lut = "off";
+defparam \mux1|m_low_out|out[1]~2 .lut_mask = 64'h553300F05533FFF0;
+defparam \mux1|m_low_out|out[1]~2 .shared_arith = "off";
 // synopsys translate_on
 
-// Location: LABCELL_X88_Y36_N42
-cyclonev_lcell_comb \st0|sub|fa3|cout~0 (
+// Location: LABCELL_X73_Y3_N57
+cyclonev_lcell_comb \d|st1|fit~1 (
 // Equation(s):
-// \st0|sub|fa3|cout~0_combout  = ( !\absB|fa|fa1|sum~combout  & ( (\st1|fit~0_combout  & ((!\b[0]~input_o ) # (\absA|fa|fa2|cout~0_combout ))) ) )
+// \d|st1|fit~1_combout  = ( \d|absB|fa|fa1|sum~combout  & ( (\d|absA|fa|fa2|cout~0_combout  & (\d|st1|fit~0_combout  & ((!\b[0]~input_o ) # (!\d|absA|fa|fa2|sum~combout )))) ) ) # ( !\d|absB|fa|fa1|sum~combout  & ( (\d|st1|fit~0_combout  & ((!\b[0]~input_o 
+// ) # (!\d|absA|fa|fa2|sum~combout ))) ) )
 
-	.dataa(!\b[0]~input_o ),
-	.datab(!\st1|fit~0_combout ),
-	.datac(!\absA|fa|fa2|cout~0_combout ),
-	.datad(gnd),
-	.datae(gnd),
-	.dataf(!\absB|fa|fa1|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st0|sub|fa3|cout~0_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st0|sub|fa3|cout~0 .extended_lut = "off";
-defparam \st0|sub|fa3|cout~0 .lut_mask = 64'h2323232300000000;
-defparam \st0|sub|fa3|cout~0 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y35_N24
-cyclonev_lcell_comb \en|fa_low|fa3|sum (
-// Equation(s):
-// \en|fa_low|fa3|sum~combout  = ( \st0|sub|fa3|cout~0_combout  & ( \st1|fit~1_combout  & ( \q_sign~combout  ) ) ) # ( !\st0|sub|fa3|cout~0_combout  & ( \st1|fit~1_combout  & ( !\q_sign~combout  ) ) ) # ( \st0|sub|fa3|cout~0_combout  & ( !\st1|fit~1_combout  
-// & ( (\q_sign~combout  & (((\st2|fit~0_combout ) # (\st3|sub|fa3|cout~1_combout )) # (\st3|sub|fa3|cout~0_combout ))) ) ) ) # ( !\st0|sub|fa3|cout~0_combout  & ( !\st1|fit~1_combout  & ( (!\q_sign~combout ) # ((!\st3|sub|fa3|cout~0_combout  & 
-// (!\st3|sub|fa3|cout~1_combout  & !\st2|fit~0_combout ))) ) ) )
-
-	.dataa(!\st3|sub|fa3|cout~0_combout ),
-	.datab(!\q_sign~combout ),
-	.datac(!\st3|sub|fa3|cout~1_combout ),
-	.datad(!\st2|fit~0_combout ),
-	.datae(!\st0|sub|fa3|cout~0_combout ),
-	.dataf(!\st1|fit~1_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\en|fa_low|fa3|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \en|fa_low|fa3|sum .extended_lut = "off";
-defparam \en|fa_low|fa3|sum .lut_mask = 64'hECCC1333CCCC3333;
-defparam \en|fa_low|fa3|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y35_N0
-cyclonev_lcell_comb \en|fa_high|fa0|sum (
-// Equation(s):
-// \en|fa_high|fa0|sum~combout  = ( \st0|sub|fa3|cout~0_combout  & ( \st1|fit~1_combout  & ( \q_sign~combout  ) ) ) # ( !\st0|sub|fa3|cout~0_combout  & ( \st1|fit~1_combout  & ( \q_sign~combout  ) ) ) # ( \st0|sub|fa3|cout~0_combout  & ( !\st1|fit~1_combout  
-// & ( \q_sign~combout  ) ) ) # ( !\st0|sub|fa3|cout~0_combout  & ( !\st1|fit~1_combout  & ( (\q_sign~combout  & (((\st2|fit~0_combout ) # (\st3|sub|fa3|cout~1_combout )) # (\st3|sub|fa3|cout~0_combout ))) ) ) )
-
-	.dataa(!\st3|sub|fa3|cout~0_combout ),
-	.datab(!\q_sign~combout ),
-	.datac(!\st3|sub|fa3|cout~1_combout ),
-	.datad(!\st2|fit~0_combout ),
-	.datae(!\st0|sub|fa3|cout~0_combout ),
-	.dataf(!\st1|fit~1_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\en|fa_high|fa0|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \en|fa_high|fa0|sum .extended_lut = "off";
-defparam \en|fa_high|fa0|sum .lut_mask = 64'h1333333333333333;
-defparam \en|fa_high|fa0|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N24
-cyclonev_lcell_comb \st3|p_mux|out[0]~0 (
-// Equation(s):
-// \st3|p_mux|out[0]~0_combout  = ( \a[0]~input_o  & ( (!\b[0]~input_o ) # ((!\st3|sub|fa3|cout~0_combout  & !\st3|sub|fa3|cout~1_combout )) ) ) # ( !\a[0]~input_o  & ( (\b[0]~input_o  & ((\st3|sub|fa3|cout~1_combout ) # (\st3|sub|fa3|cout~0_combout ))) ) )
-
-	.dataa(!\st3|sub|fa3|cout~0_combout ),
+	.dataa(!\d|absA|fa|fa2|cout~0_combout ),
 	.datab(!\b[0]~input_o ),
-	.datac(!\st3|sub|fa3|cout~1_combout ),
-	.datad(gnd),
+	.datac(!\d|absA|fa|fa2|sum~combout ),
+	.datad(!\d|st1|fit~0_combout ),
 	.datae(gnd),
-	.dataf(!\a[0]~input_o ),
+	.dataf(!\d|absB|fa|fa1|sum~combout ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st3|p_mux|out[0]~0_combout ),
+	.combout(\d|st1|fit~1_combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st3|p_mux|out[0]~0 .extended_lut = "off";
-defparam \st3|p_mux|out[0]~0 .lut_mask = 64'h13131313ECECECEC;
-defparam \st3|p_mux|out[0]~0 .shared_arith = "off";
+defparam \d|st1|fit~1 .extended_lut = "off";
+defparam \d|st1|fit~1 .lut_mask = 64'h00FC00FC00540054;
+defparam \d|st1|fit~1 .shared_arith = "off";
 // synopsys translate_on
 
-// Location: MLABCELL_X87_Y36_N33
-cyclonev_lcell_comb \st3|p_mux|out[1]~1 (
+// Location: LABCELL_X75_Y3_N0
+cyclonev_lcell_comb \d|r[2] (
 // Equation(s):
-// \st3|p_mux|out[1]~1_combout  = ( \st2|p_mux|out[0]~1_combout  & ( \absB|fa|fa1|sum~combout  & ( ((!\st3|sub|fa3|cout~1_combout  & !\st3|sub|fa3|cout~0_combout )) # (\st3|sub|fa0|cout~0_combout ) ) ) ) # ( !\st2|p_mux|out[0]~1_combout  & ( 
-// \absB|fa|fa1|sum~combout  & ( (!\st3|sub|fa0|cout~0_combout  & ((\st3|sub|fa3|cout~0_combout ) # (\st3|sub|fa3|cout~1_combout ))) ) ) ) # ( \st2|p_mux|out[0]~1_combout  & ( !\absB|fa|fa1|sum~combout  & ( (!\st3|sub|fa0|cout~0_combout ) # 
-// ((!\st3|sub|fa3|cout~1_combout  & !\st3|sub|fa3|cout~0_combout )) ) ) ) # ( !\st2|p_mux|out[0]~1_combout  & ( !\absB|fa|fa1|sum~combout  & ( (\st3|sub|fa0|cout~0_combout  & ((\st3|sub|fa3|cout~0_combout ) # (\st3|sub|fa3|cout~1_combout ))) ) ) )
+// \d|r [2] = ( \d|st3|sub|fa3|cout~0_combout  & ( \d|st3|sub|fa3|cout~1_combout  & ( (!\dzf~0_combout  & (!\d|q_sign~combout  $ (!\d|st1|fit~1_combout ))) ) ) ) # ( !\d|st3|sub|fa3|cout~0_combout  & ( \d|st3|sub|fa3|cout~1_combout  & ( (!\dzf~0_combout  & 
+// (!\d|q_sign~combout  $ (!\d|st1|fit~1_combout ))) ) ) ) # ( \d|st3|sub|fa3|cout~0_combout  & ( !\d|st3|sub|fa3|cout~1_combout  & ( (!\dzf~0_combout  & (!\d|q_sign~combout  $ (!\d|st1|fit~1_combout ))) ) ) ) # ( !\d|st3|sub|fa3|cout~0_combout  & ( 
+// !\d|st3|sub|fa3|cout~1_combout  & ( (!\dzf~0_combout  & (!\d|st1|fit~1_combout  $ (((!\d|q_sign~combout ) # (!\d|st2|fit~0_combout ))))) ) ) )
 
-	.dataa(!\st3|sub|fa3|cout~1_combout ),
-	.datab(gnd),
-	.datac(!\st3|sub|fa0|cout~0_combout ),
-	.datad(!\st3|sub|fa3|cout~0_combout ),
-	.datae(!\st2|p_mux|out[0]~1_combout ),
-	.dataf(!\absB|fa|fa1|sum~combout ),
+	.dataa(!\d|q_sign~combout ),
+	.datab(!\d|st1|fit~1_combout ),
+	.datac(!\d|st2|fit~0_combout ),
+	.datad(!\dzf~0_combout ),
+	.datae(!\d|st3|sub|fa3|cout~0_combout ),
+	.dataf(!\d|st3|sub|fa3|cout~1_combout ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\st3|p_mux|out[1]~1_combout ),
+	.combout(\d|r [2]),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \st3|p_mux|out[1]~1 .extended_lut = "off";
-defparam \st3|p_mux|out[1]~1 .lut_mask = 64'h050FFAF050F0AF0F;
-defparam \st3|p_mux|out[1]~1 .shared_arith = "off";
+defparam \d|r[2] .extended_lut = "off";
+defparam \d|r[2] .lut_mask = 64'h3600660066006600;
+defparam \d|r[2] .shared_arith = "off";
 // synopsys translate_on
 
-// Location: MLABCELL_X87_Y36_N9
-cyclonev_lcell_comb \fn|fa|fa1|sum (
+// Location: LABCELL_X74_Y4_N12
+cyclonev_lcell_comb \m|second|fa0|sum~0 (
 // Equation(s):
-// \fn|fa|fa1|sum~combout  = ( \st3|p_mux|out[1]~1_combout  & ( (!\a[3]~input_o ) # (!\st3|p_mux|out[0]~0_combout ) ) ) # ( !\st3|p_mux|out[1]~1_combout  & ( (\a[3]~input_o  & \st3|p_mux|out[0]~0_combout ) ) )
-
-	.dataa(gnd),
-	.datab(gnd),
-	.datac(!\a[3]~input_o ),
-	.datad(!\st3|p_mux|out[0]~0_combout ),
-	.datae(gnd),
-	.dataf(!\st3|p_mux|out[1]~1_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\fn|fa|fa1|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \fn|fa|fa1|sum .extended_lut = "off";
-defparam \fn|fa|fa1|sum .lut_mask = 64'h000F000FFFF0FFF0;
-defparam \fn|fa|fa1|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N18
-cyclonev_lcell_comb \st3|sub|fa1|cout (
-// Equation(s):
-// \st3|sub|fa1|cout~combout  = ( \absB|fa|fa1|sum~combout  & ( (\st2|p_mux|out[0]~1_combout  & !\st3|sub|fa0|cout~0_combout ) ) ) # ( !\absB|fa|fa1|sum~combout  & ( (!\st3|sub|fa0|cout~0_combout ) # (\st2|p_mux|out[0]~1_combout ) ) )
-
-	.dataa(gnd),
-	.datab(gnd),
-	.datac(!\st2|p_mux|out[0]~1_combout ),
-	.datad(!\st3|sub|fa0|cout~0_combout ),
-	.datae(gnd),
-	.dataf(!\absB|fa|fa1|sum~combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|sub|fa1|cout~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|sub|fa1|cout .extended_lut = "off";
-defparam \st3|sub|fa1|cout .lut_mask = 64'hFF0FFF0F0F000F00;
-defparam \st3|sub|fa1|cout .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N42
-cyclonev_lcell_comb \st2|p_mux|out[2]~2 (
-// Equation(s):
-// \st2|p_mux|out[2]~2_combout  = ( \st1|p_mux|out[1]~0_combout  & ( \absB|fa|fa2|cout~0_combout  ) ) # ( \st1|p_mux|out[1]~0_combout  & ( !\absB|fa|fa2|cout~0_combout  & ( !\st2|sub|fa1|cout~combout  $ (!\absB|fa|fa2|sum~combout ) ) ) )
-
-	.dataa(gnd),
-	.datab(!\st2|sub|fa1|cout~combout ),
-	.datac(!\absB|fa|fa2|sum~combout ),
-	.datad(gnd),
-	.datae(!\st1|p_mux|out[1]~0_combout ),
-	.dataf(!\absB|fa|fa2|cout~0_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st2|p_mux|out[2]~2_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st2|p_mux|out[2]~2 .extended_lut = "off";
-defparam \st2|p_mux|out[2]~2 .lut_mask = 64'h00003C3C0000FFFF;
-defparam \st2|p_mux|out[2]~2 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N21
-cyclonev_lcell_comb \st3|p_mux|out[2]~2 (
-// Equation(s):
-// \st3|p_mux|out[2]~2_combout  = ( \absB|fa|fa2|cout~0_combout  & ( (\st2|p_mux|out[1]~0_combout  & ((!\st2|p_mux|out[2]~2_combout ) # (!\st3|sub|fa1|cout~combout  $ (\absB|fa|fa2|sum~combout )))) ) ) # ( !\absB|fa|fa2|cout~0_combout  & ( 
-// (!\st2|p_mux|out[1]~0_combout  & (\st2|p_mux|out[2]~2_combout  & (!\st3|sub|fa1|cout~combout  $ (!\absB|fa|fa2|sum~combout )))) # (\st2|p_mux|out[1]~0_combout  & (!\st3|sub|fa1|cout~combout  $ (((\absB|fa|fa2|sum~combout ))))) ) )
-
-	.dataa(!\st3|sub|fa1|cout~combout ),
-	.datab(!\st2|p_mux|out[2]~2_combout ),
-	.datac(!\absB|fa|fa2|sum~combout ),
-	.datad(!\st2|p_mux|out[1]~0_combout ),
-	.datae(gnd),
-	.dataf(!\absB|fa|fa2|cout~0_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|p_mux|out[2]~2_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|p_mux|out[2]~2 .extended_lut = "off";
-defparam \st3|p_mux|out[2]~2 .lut_mask = 64'h12A512A500ED00ED;
-defparam \st3|p_mux|out[2]~2 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N57
-cyclonev_lcell_comb \fn|fa|fa2|sum (
-// Equation(s):
-// \fn|fa|fa2|sum~combout  = ( \st3|p_mux|out[1]~1_combout  & ( !\a[3]~input_o  $ (!\st3|p_mux|out[2]~2_combout ) ) ) # ( !\st3|p_mux|out[1]~1_combout  & ( !\st3|p_mux|out[2]~2_combout  $ (((!\st3|p_mux|out[0]~0_combout ) # (!\a[3]~input_o ))) ) )
-
-	.dataa(!\st3|p_mux|out[0]~0_combout ),
-	.datab(!\a[3]~input_o ),
-	.datac(gnd),
-	.datad(!\st3|p_mux|out[2]~2_combout ),
-	.datae(gnd),
-	.dataf(!\st3|p_mux|out[1]~1_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\fn|fa|fa2|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \fn|fa|fa2|sum .extended_lut = "off";
-defparam \fn|fa|fa2|sum .lut_mask = 64'h11EE11EE33CC33CC;
-defparam \fn|fa|fa2|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N6
-cyclonev_lcell_comb \st3|p_mux|out[3]~3 (
-// Equation(s):
-// \st3|p_mux|out[3]~3_combout  = ( \absB|fa|fa2|cout~0_combout  & ( (\st2|p_mux|out[2]~2_combout  & ((!\st3|sub|fa1|cout~combout  & ((!\absB|fa|fa2|sum~combout ) # (!\st2|p_mux|out[1]~0_combout ))) # (\st3|sub|fa1|cout~combout  & (!\absB|fa|fa2|sum~combout  
-// & !\st2|p_mux|out[1]~0_combout )))) ) ) # ( !\absB|fa|fa2|cout~0_combout  & ( (\st2|p_mux|out[2]~2_combout  & ((!\st3|sub|fa1|cout~combout  & (\absB|fa|fa2|sum~combout  & \st2|p_mux|out[1]~0_combout )) # (\st3|sub|fa1|cout~combout  & 
-// ((\st2|p_mux|out[1]~0_combout ) # (\absB|fa|fa2|sum~combout ))))) ) )
-
-	.dataa(!\st3|sub|fa1|cout~combout ),
-	.datab(!\st2|p_mux|out[2]~2_combout ),
-	.datac(!\absB|fa|fa2|sum~combout ),
-	.datad(!\st2|p_mux|out[1]~0_combout ),
-	.datae(gnd),
-	.dataf(!\absB|fa|fa2|cout~0_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\st3|p_mux|out[3]~3_combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \st3|p_mux|out[3]~3 .extended_lut = "off";
-defparam \st3|p_mux|out[3]~3 .lut_mask = 64'h0113011332203220;
-defparam \st3|p_mux|out[3]~3 .shared_arith = "off";
-// synopsys translate_on
-
-// Location: MLABCELL_X87_Y36_N54
-cyclonev_lcell_comb \fn|fa|fa3|sum (
-// Equation(s):
-// \fn|fa|fa3|sum~combout  = ( \st3|p_mux|out[1]~1_combout  & ( !\a[3]~input_o  $ (\st3|p_mux|out[3]~3_combout ) ) ) # ( !\st3|p_mux|out[1]~1_combout  & ( !\st3|p_mux|out[3]~3_combout  $ (((\a[3]~input_o  & ((\st3|p_mux|out[2]~2_combout ) # 
-// (\st3|p_mux|out[0]~0_combout ))))) ) )
-
-	.dataa(!\st3|p_mux|out[0]~0_combout ),
-	.datab(!\a[3]~input_o ),
-	.datac(!\st3|p_mux|out[2]~2_combout ),
-	.datad(!\st3|p_mux|out[3]~3_combout ),
-	.datae(gnd),
-	.dataf(!\st3|p_mux|out[1]~1_combout ),
-	.datag(gnd),
-	.cin(gnd),
-	.sharein(gnd),
-	.combout(\fn|fa|fa3|sum~combout ),
-	.sumout(),
-	.cout(),
-	.shareout());
-// synopsys translate_off
-defparam \fn|fa|fa3|sum .extended_lut = "off";
-defparam \fn|fa|fa3|sum .lut_mask = 64'hEC13EC13CC33CC33;
-defparam \fn|fa|fa3|sum .shared_arith = "off";
-// synopsys translate_on
-
-// Location: LABCELL_X88_Y36_N9
-cyclonev_lcell_comb \dbz~0 (
-// Equation(s):
-// \dbz~0_combout  = ( \b[2]~input_o  ) # ( !\b[2]~input_o  & ( ((\b[1]~input_o ) # (\b[3]~input_o )) # (\b[0]~input_o ) ) )
+// \m|second|fa0|sum~0_combout  = ( \b[1]~input_o  & ( \a[2]~input_o  & ( (!\a[0]~input_o  & (!\b[0]~input_o  $ ((!\a[1]~input_o )))) # (\a[0]~input_o  & (!\b[2]~input_o  $ (((!\b[0]~input_o  & !\a[1]~input_o ))))) ) ) ) # ( !\b[1]~input_o  & ( \a[2]~input_o 
+//  & ( !\b[0]~input_o  $ (((!\a[0]~input_o ) # (!\b[2]~input_o ))) ) ) ) # ( \b[1]~input_o  & ( !\a[2]~input_o  & ( (!\a[0]~input_o  & (((\a[1]~input_o )))) # (\a[0]~input_o  & (!\b[2]~input_o  $ (((!\a[1]~input_o ) # (\b[0]~input_o ))))) ) ) ) # ( 
+// !\b[1]~input_o  & ( !\a[2]~input_o  & ( (\a[0]~input_o  & \b[2]~input_o ) ) ) )
 
 	.dataa(!\b[0]~input_o ),
-	.datab(!\b[3]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\b[2]~input_o ),
+	.datae(!\b[1]~input_o ),
+	.dataf(!\a[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa0|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa0|sum~0 .extended_lut = "off";
+defparam \m|second|fa0|sum~0 .lut_mask = 64'h00330E3D55665B68;
+defparam \m|second|fa0|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N51
+cyclonev_lcell_comb \add|fa1|cout (
+// Equation(s):
+// \add|fa1|cout~combout  = ( \b[0]~input_o  & ( (!\a[1]~input_o  & (\b[1]~input_o  & \a[0]~input_o )) # (\a[1]~input_o  & ((\a[0]~input_o ) # (\b[1]~input_o ))) ) ) # ( !\b[0]~input_o  & ( (\a[1]~input_o  & \b[1]~input_o ) ) )
+
+	.dataa(!\a[1]~input_o ),
+	.datab(!\b[1]~input_o ),
 	.datac(gnd),
-	.datad(!\b[1]~input_o ),
+	.datad(!\a[0]~input_o ),
+	.datae(gnd),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\add|fa1|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \add|fa1|cout .extended_lut = "off";
+defparam \add|fa1|cout .lut_mask = 64'h1111111111771177;
+defparam \add|fa1|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N30
+cyclonev_lcell_comb \add|fa2|sum (
+// Equation(s):
+// \add|fa2|sum~combout  = ( \b[2]~input_o  & ( !\a[2]~input_o  $ (\add|fa1|cout~combout ) ) ) # ( !\b[2]~input_o  & ( !\a[2]~input_o  $ (!\add|fa1|cout~combout ) ) )
+
+	.dataa(!\a[2]~input_o ),
+	.datab(gnd),
+	.datac(!\add|fa1|cout~combout ),
+	.datad(gnd),
 	.datae(gnd),
 	.dataf(!\b[2]~input_o ),
 	.datag(gnd),
 	.cin(gnd),
 	.sharein(gnd),
-	.combout(\dbz~0_combout ),
+	.combout(\add|fa2|sum~combout ),
 	.sumout(),
 	.cout(),
 	.shareout());
 // synopsys translate_off
-defparam \dbz~0 .extended_lut = "off";
-defparam \dbz~0 .lut_mask = 64'h77FF77FFFFFFFFFF;
-defparam \dbz~0 .shared_arith = "off";
+defparam \add|fa2|sum .extended_lut = "off";
+defparam \add|fa2|sum .lut_mask = 64'h5A5A5A5AA5A5A5A5;
+defparam \add|fa2|sum .shared_arith = "off";
 // synopsys translate_on
 
-// Location: MLABCELL_X52_Y73_N0
+// Location: MLABCELL_X72_Y3_N36
+cyclonev_lcell_comb \s|fa1|cout (
+// Equation(s):
+// \s|fa1|cout~combout  = ( \d|st3|sub|fa0|cout~0_combout  & ( (!\b[1]~input_o  & \a[1]~input_o ) ) ) # ( !\d|st3|sub|fa0|cout~0_combout  & ( (!\b[1]~input_o ) # (\a[1]~input_o ) ) )
+
+	.dataa(gnd),
+	.datab(!\b[1]~input_o ),
+	.datac(gnd),
+	.datad(!\a[1]~input_o ),
+	.datae(!\d|st3|sub|fa0|cout~0_combout ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\s|fa1|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \s|fa1|cout .extended_lut = "off";
+defparam \s|fa1|cout .lut_mask = 64'hCCFF00CCCCFF00CC;
+defparam \s|fa1|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N33
+cyclonev_lcell_comb \s|fa2|sum (
+// Equation(s):
+// \s|fa2|sum~combout  = ( \b[2]~input_o  & ( !\a[2]~input_o  $ (\s|fa1|cout~combout ) ) ) # ( !\b[2]~input_o  & ( !\a[2]~input_o  $ (!\s|fa1|cout~combout ) ) )
+
+	.dataa(!\a[2]~input_o ),
+	.datab(gnd),
+	.datac(!\s|fa1|cout~combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\b[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\s|fa2|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \s|fa2|sum .extended_lut = "off";
+defparam \s|fa2|sum .lut_mask = 64'h5A5A5A5AA5A5A5A5;
+defparam \s|fa2|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N36
+cyclonev_lcell_comb \mux1|m_low_out|out[2]~3 (
+// Equation(s):
+// \mux1|m_low_out|out[2]~3_combout  = ( \sel[1]~input_o  & ( \s|fa2|sum~combout  & ( (!\sel[0]~input_o  & \add|fa2|sum~combout ) ) ) ) # ( !\sel[1]~input_o  & ( \s|fa2|sum~combout  & ( (!\sel[0]~input_o  & ((\m|second|fa0|sum~0_combout ))) # 
+// (\sel[0]~input_o  & (\d|r [2])) ) ) ) # ( \sel[1]~input_o  & ( !\s|fa2|sum~combout  & ( (\add|fa2|sum~combout ) # (\sel[0]~input_o ) ) ) ) # ( !\sel[1]~input_o  & ( !\s|fa2|sum~combout  & ( (!\sel[0]~input_o  & ((\m|second|fa0|sum~0_combout ))) # 
+// (\sel[0]~input_o  & (\d|r [2])) ) ) )
+
+	.dataa(!\d|r [2]),
+	.datab(!\sel[0]~input_o ),
+	.datac(!\m|second|fa0|sum~0_combout ),
+	.datad(!\add|fa2|sum~combout ),
+	.datae(!\sel[1]~input_o ),
+	.dataf(!\s|fa2|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_low_out|out[2]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_low_out|out[2]~3 .extended_lut = "off";
+defparam \mux1|m_low_out|out[2]~3 .lut_mask = 64'h1D1D33FF1D1D00CC;
+defparam \mux1|m_low_out|out[2]~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X73_Y3_N24
+cyclonev_lcell_comb \d|st0|sub|fa3|cout~0 (
+// Equation(s):
+// \d|st0|sub|fa3|cout~0_combout  = ( \d|absA|fa|fa2|cout~0_combout  & ( (!\d|absB|fa|fa1|sum~combout  & \d|st1|fit~0_combout ) ) ) # ( !\d|absA|fa|fa2|cout~0_combout  & ( (!\d|absB|fa|fa1|sum~combout  & (\d|st1|fit~0_combout  & !\b[0]~input_o )) ) )
+
+	.dataa(gnd),
+	.datab(!\d|absB|fa|fa1|sum~combout ),
+	.datac(!\d|st1|fit~0_combout ),
+	.datad(!\b[0]~input_o ),
+	.datae(gnd),
+	.dataf(!\d|absA|fa|fa2|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|st0|sub|fa3|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|st0|sub|fa3|cout~0 .extended_lut = "off";
+defparam \d|st0|sub|fa3|cout~0 .lut_mask = 64'h0C000C000C0C0C0C;
+defparam \d|st0|sub|fa3|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N36
+cyclonev_lcell_comb \d|r[3] (
+// Equation(s):
+// \d|r [3] = ( \d|q_sign~combout  & ( \d|st0|sub|fa3|cout~0_combout  & ( (!\d|st2|fit~0_combout  & (!\dzf~0_combout  & (\d|st3|fit~combout  & !\d|st1|fit~1_combout ))) ) ) ) # ( !\d|q_sign~combout  & ( \d|st0|sub|fa3|cout~0_combout  & ( !\dzf~0_combout  ) ) 
+// ) # ( \d|q_sign~combout  & ( !\d|st0|sub|fa3|cout~0_combout  & ( (!\dzf~0_combout  & (((!\d|st3|fit~combout ) # (\d|st1|fit~1_combout )) # (\d|st2|fit~0_combout ))) ) ) )
+
+	.dataa(!\d|st2|fit~0_combout ),
+	.datab(!\dzf~0_combout ),
+	.datac(!\d|st3|fit~combout ),
+	.datad(!\d|st1|fit~1_combout ),
+	.datae(!\d|q_sign~combout ),
+	.dataf(!\d|st0|sub|fa3|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|r [3]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|r[3] .extended_lut = "off";
+defparam \d|r[3] .lut_mask = 64'h0000C4CCCCCC0800;
+defparam \d|r[3] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N54
+cyclonev_lcell_comb \m|first|fa2|sum (
+// Equation(s):
+// \m|first|fa2|sum~combout  = ( \b[1]~input_o  & ( \a[3]~input_o  & ( (!\b[0]~input_o  & (((\a[2]~input_o )))) # (\b[0]~input_o  & ((!\a[1]~input_o  & ((!\a[2]~input_o ))) # (\a[1]~input_o  & ((!\a[0]~input_o ) # (\a[2]~input_o ))))) ) ) ) # ( 
+// !\b[1]~input_o  & ( \a[3]~input_o  & ( \b[0]~input_o  ) ) ) # ( \b[1]~input_o  & ( !\a[3]~input_o  & ( (!\b[0]~input_o  & (((\a[2]~input_o )))) # (\b[0]~input_o  & ((!\a[1]~input_o  & ((\a[2]~input_o ))) # (\a[1]~input_o  & (\a[0]~input_o  & 
+// !\a[2]~input_o )))) ) ) )
+
+	.dataa(!\b[0]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\a[2]~input_o ),
+	.datae(!\b[1]~input_o ),
+	.dataf(!\a[3]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|first|fa2|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|first|fa2|sum .extended_lut = "off";
+defparam \m|first|fa2|sum .lut_mask = 64'h000001FA555554AF;
+defparam \m|first|fa2|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N48
+cyclonev_lcell_comb \m|second|fa0|cout~0 (
+// Equation(s):
+// \m|second|fa0|cout~0_combout  = ( \b[1]~input_o  & ( \a[2]~input_o  & ( (\a[0]~input_o  & (\b[2]~input_o  & ((\a[1]~input_o ) # (\b[0]~input_o )))) ) ) ) # ( !\b[1]~input_o  & ( \a[2]~input_o  & ( (\b[0]~input_o  & (\a[0]~input_o  & \b[2]~input_o )) ) ) ) 
+// # ( \b[1]~input_o  & ( !\a[2]~input_o  & ( (!\b[0]~input_o  & (\a[0]~input_o  & (\a[1]~input_o  & \b[2]~input_o ))) ) ) )
+
+	.dataa(!\b[0]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\b[2]~input_o ),
+	.datae(!\b[1]~input_o ),
+	.dataf(!\a[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa0|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa0|cout~0 .extended_lut = "off";
+defparam \m|second|fa0|cout~0 .lut_mask = 64'h0000000200110013;
+defparam \m|second|fa0|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N9
+cyclonev_lcell_comb \m|second|fa1|sum (
+// Equation(s):
+// \m|second|fa1|sum~combout  = ( \m|second|fa0|cout~0_combout  & ( !\m|first|fa2|sum~combout  $ (((\a[1]~input_o  & \b[2]~input_o ))) ) ) # ( !\m|second|fa0|cout~0_combout  & ( !\m|first|fa2|sum~combout  $ (((!\a[1]~input_o ) # (!\b[2]~input_o ))) ) )
+
+	.dataa(!\a[1]~input_o ),
+	.datab(gnd),
+	.datac(!\b[2]~input_o ),
+	.datad(!\m|first|fa2|sum~combout ),
+	.datae(gnd),
+	.dataf(!\m|second|fa0|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa1|sum .extended_lut = "off";
+defparam \m|second|fa1|sum .lut_mask = 64'h05FA05FAFA05FA05;
+defparam \m|second|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y3_N48
+cyclonev_lcell_comb \m|third|fa0|sum~0 (
+// Equation(s):
+// \m|third|fa0|sum~0_combout  = ( \m|second|fa1|sum~combout  & ( (!\a[0]~input_o ) # (!\b[3]~input_o ) ) ) # ( !\m|second|fa1|sum~combout  & ( (\a[0]~input_o  & \b[3]~input_o ) ) )
+
+	.dataa(gnd),
+	.datab(!\a[0]~input_o ),
+	.datac(!\b[3]~input_o ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\m|second|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|third|fa0|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|third|fa0|sum~0 .extended_lut = "off";
+defparam \m|third|fa0|sum~0 .lut_mask = 64'h03030303FCFCFCFC;
+defparam \m|third|fa0|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N15
+cyclonev_lcell_comb \s|fa3|sum (
+// Equation(s):
+// \s|fa3|sum~combout  = !\d|q_sign~combout  $ (((!\a[2]~input_o  & ((!\s|fa1|cout~combout ) # (\b[2]~input_o ))) # (\a[2]~input_o  & (\b[2]~input_o  & !\s|fa1|cout~combout ))))
+
+	.dataa(!\a[2]~input_o ),
+	.datab(!\b[2]~input_o ),
+	.datac(!\s|fa1|cout~combout ),
+	.datad(!\d|q_sign~combout ),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\s|fa3|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \s|fa3|sum .extended_lut = "off";
+defparam \s|fa3|sum .lut_mask = 64'h4DB24DB24DB24DB2;
+defparam \s|fa3|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N12
+cyclonev_lcell_comb \add|fa3|sum (
+// Equation(s):
+// \add|fa3|sum~combout  = !\d|q_sign~combout  $ (((!\a[2]~input_o  & ((!\b[2]~input_o ) # (!\add|fa1|cout~combout ))) # (\a[2]~input_o  & (!\b[2]~input_o  & !\add|fa1|cout~combout ))))
+
+	.dataa(!\a[2]~input_o ),
+	.datab(!\b[2]~input_o ),
+	.datac(!\add|fa1|cout~combout ),
+	.datad(!\d|q_sign~combout ),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\add|fa3|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \add|fa3|sum .extended_lut = "off";
+defparam \add|fa3|sum .lut_mask = 64'h17E817E817E817E8;
+defparam \add|fa3|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N18
+cyclonev_lcell_comb \mux1|m_low_out|out[3]~4 (
+// Equation(s):
+// \mux1|m_low_out|out[3]~4_combout  = ( \sel[1]~input_o  & ( \add|fa3|sum~combout  & ( (!\sel[0]~input_o ) # (!\s|fa3|sum~combout ) ) ) ) # ( !\sel[1]~input_o  & ( \add|fa3|sum~combout  & ( (!\sel[0]~input_o  & ((\m|third|fa0|sum~0_combout ))) # 
+// (\sel[0]~input_o  & (\d|r [3])) ) ) ) # ( \sel[1]~input_o  & ( !\add|fa3|sum~combout  & ( (\sel[0]~input_o  & !\s|fa3|sum~combout ) ) ) ) # ( !\sel[1]~input_o  & ( !\add|fa3|sum~combout  & ( (!\sel[0]~input_o  & ((\m|third|fa0|sum~0_combout ))) # 
+// (\sel[0]~input_o  & (\d|r [3])) ) ) )
+
+	.dataa(!\d|r [3]),
+	.datab(!\m|third|fa0|sum~0_combout ),
+	.datac(!\sel[0]~input_o ),
+	.datad(!\s|fa3|sum~combout ),
+	.datae(!\sel[1]~input_o ),
+	.dataf(!\add|fa3|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_low_out|out[3]~4_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_low_out|out[3]~4 .extended_lut = "off";
+defparam \mux1|m_low_out|out[3]~4 .lut_mask = 64'h35350F003535FFF0;
+defparam \mux1|m_low_out|out[3]~4 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N15
+cyclonev_lcell_comb \s|fa4|sum~0 (
+// Equation(s):
+// \s|fa4|sum~0_combout  = ( \b[2]~input_o  & ( (!\b[3]~input_o  & (!\a[3]~input_o  & (\s|fa1|cout~combout  & \a[2]~input_o ))) # (\b[3]~input_o  & ((!\a[3]~input_o ) # ((\s|fa1|cout~combout  & \a[2]~input_o )))) ) ) # ( !\b[2]~input_o  & ( (!\b[3]~input_o  
+// & (!\a[3]~input_o  & ((\a[2]~input_o ) # (\s|fa1|cout~combout )))) # (\b[3]~input_o  & ((!\a[3]~input_o ) # ((\a[2]~input_o ) # (\s|fa1|cout~combout )))) ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(!\a[3]~input_o ),
+	.datac(!\s|fa1|cout~combout ),
+	.datad(!\a[2]~input_o ),
+	.datae(gnd),
+	.dataf(!\b[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\s|fa4|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \s|fa4|sum~0 .extended_lut = "off";
+defparam \s|fa4|sum~0 .lut_mask = 64'h4DDD4DDD444D444D;
+defparam \s|fa4|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N30
+cyclonev_lcell_comb \m|first|fa3|sum (
+// Equation(s):
+// \m|first|fa3|sum~combout  = ( \b[1]~input_o  & ( \a[3]~input_o  & ( (!\a[2]~input_o ) # ((\b[0]~input_o  & !\a[1]~input_o )) ) ) ) # ( \b[1]~input_o  & ( !\a[3]~input_o  & ( ((\b[0]~input_o  & (\a[0]~input_o  & \a[1]~input_o ))) # (\a[2]~input_o ) ) ) )
+
+	.dataa(!\b[0]~input_o ),
+	.datab(!\a[0]~input_o ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\a[2]~input_o ),
+	.datae(!\b[1]~input_o ),
+	.dataf(!\a[3]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|first|fa3|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|first|fa3|sum .extended_lut = "off";
+defparam \m|first|fa3|sum .lut_mask = 64'h000001FF0000FF50;
+defparam \m|first|fa3|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N36
+cyclonev_lcell_comb \m|second|fa2|sum (
+// Equation(s):
+// \m|second|fa2|sum~combout  = ( \m|first|fa2|sum~combout  & ( \a[2]~input_o  & ( !\m|first|fa3|sum~combout  $ (((!\b[2]~input_o ) # ((\m|second|fa0|cout~0_combout  & \a[1]~input_o )))) ) ) ) # ( !\m|first|fa2|sum~combout  & ( \a[2]~input_o  & ( 
+// !\m|first|fa3|sum~combout  $ (((!\m|second|fa0|cout~0_combout  & ((!\b[2]~input_o ) # (\a[1]~input_o ))) # (\m|second|fa0|cout~0_combout  & ((\b[2]~input_o ))))) ) ) ) # ( \m|first|fa2|sum~combout  & ( !\a[2]~input_o  & ( !\m|first|fa3|sum~combout  $ 
+// (((!\m|second|fa0|cout~0_combout ) # ((!\a[1]~input_o ) # (!\b[2]~input_o )))) ) ) ) # ( !\m|first|fa2|sum~combout  & ( !\a[2]~input_o  & ( !\m|first|fa3|sum~combout  $ (((!\m|second|fa0|cout~0_combout  & ((!\a[1]~input_o ) # (!\b[2]~input_o ))))) ) ) )
+
+	.dataa(!\m|second|fa0|cout~0_combout ),
+	.datab(!\m|first|fa3|sum~combout ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\b[2]~input_o ),
+	.datae(!\m|first|fa2|sum~combout ),
+	.dataf(!\a[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa2|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa2|sum .extended_lut = "off";
+defparam \m|second|fa2|sum .lut_mask = 64'h666C3336669333C9;
+defparam \m|second|fa2|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N42
+cyclonev_lcell_comb \m|third|fa1|sum (
+// Equation(s):
+// \m|third|fa1|sum~combout  = ( \a[0]~input_o  & ( !\m|second|fa2|sum~combout  $ (((!\b[3]~input_o  & (!\m|second|fa1|sum~combout )) # (\b[3]~input_o  & ((\a[1]~input_o ))))) ) ) # ( !\a[0]~input_o  & ( !\m|second|fa1|sum~combout  $ 
+// (!\m|second|fa2|sum~combout  $ (((\b[3]~input_o  & \a[1]~input_o )))) ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(!\m|second|fa1|sum~combout ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\m|second|fa2|sum~combout ),
+	.datae(gnd),
+	.dataf(!\a[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|third|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|third|fa1|sum .extended_lut = "off";
+defparam \m|third|fa1|sum .lut_mask = 64'h36C936C9728D728D;
+defparam \m|third|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y3_N24
+cyclonev_lcell_comb \d|r[4]~0 (
+// Equation(s):
+// \d|r[4]~0_combout  = ( \d|q_sign~combout  & ( \d|st0|sub|fa3|cout~0_combout  & ( !\dzf~0_combout  ) ) ) # ( \d|q_sign~combout  & ( !\d|st0|sub|fa3|cout~0_combout  & ( (!\dzf~0_combout  & (((!\d|st3|fit~combout ) # (\d|st1|fit~1_combout )) # 
+// (\d|st2|fit~0_combout ))) ) ) )
+
+	.dataa(!\d|st2|fit~0_combout ),
+	.datab(!\dzf~0_combout ),
+	.datac(!\d|st3|fit~combout ),
+	.datad(!\d|st1|fit~1_combout ),
+	.datae(!\d|q_sign~combout ),
+	.dataf(!\d|st0|sub|fa3|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|r[4]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|r[4]~0 .extended_lut = "off";
+defparam \d|r[4]~0 .lut_mask = 64'h0000C4CC0000CCCC;
+defparam \d|r[4]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N12
+cyclonev_lcell_comb \add|fa4|sum~0 (
+// Equation(s):
+// \add|fa4|sum~0_combout  = ( \b[2]~input_o  & ( (!\b[3]~input_o  & (\a[3]~input_o  & (!\add|fa1|cout~combout  & !\a[2]~input_o ))) # (\b[3]~input_o  & (((!\add|fa1|cout~combout  & !\a[2]~input_o )) # (\a[3]~input_o ))) ) ) # ( !\b[2]~input_o  & ( 
+// (!\b[3]~input_o  & (\a[3]~input_o  & ((!\add|fa1|cout~combout ) # (!\a[2]~input_o )))) # (\b[3]~input_o  & (((!\add|fa1|cout~combout ) # (!\a[2]~input_o )) # (\a[3]~input_o ))) ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(!\a[3]~input_o ),
+	.datac(!\add|fa1|cout~combout ),
+	.datad(!\a[2]~input_o ),
+	.datae(gnd),
+	.dataf(!\b[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\add|fa4|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \add|fa4|sum~0 .extended_lut = "off";
+defparam \add|fa4|sum~0 .lut_mask = 64'h7771777171117111;
+defparam \add|fa4|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N18
+cyclonev_lcell_comb \mux1|m_high_out|out[0]~0 (
+// Equation(s):
+// \mux1|m_high_out|out[0]~0_combout  = ( \d|r[4]~0_combout  & ( \add|fa4|sum~0_combout  & ( (!\sel[1]~input_o  & (((\m|third|fa1|sum~combout ) # (\sel[0]~input_o )))) # (\sel[1]~input_o  & ((!\s|fa4|sum~0_combout ) # ((!\sel[0]~input_o )))) ) ) ) # ( 
+// !\d|r[4]~0_combout  & ( \add|fa4|sum~0_combout  & ( (!\sel[1]~input_o  & (((!\sel[0]~input_o  & \m|third|fa1|sum~combout )))) # (\sel[1]~input_o  & ((!\s|fa4|sum~0_combout ) # ((!\sel[0]~input_o )))) ) ) ) # ( \d|r[4]~0_combout  & ( 
+// !\add|fa4|sum~0_combout  & ( (!\sel[1]~input_o  & (((\m|third|fa1|sum~combout ) # (\sel[0]~input_o )))) # (\sel[1]~input_o  & (!\s|fa4|sum~0_combout  & (\sel[0]~input_o ))) ) ) ) # ( !\d|r[4]~0_combout  & ( !\add|fa4|sum~0_combout  & ( (!\sel[1]~input_o  
+// & (((!\sel[0]~input_o  & \m|third|fa1|sum~combout )))) # (\sel[1]~input_o  & (!\s|fa4|sum~0_combout  & (\sel[0]~input_o ))) ) ) )
+
+	.dataa(!\sel[1]~input_o ),
+	.datab(!\s|fa4|sum~0_combout ),
+	.datac(!\sel[0]~input_o ),
+	.datad(!\m|third|fa1|sum~combout ),
+	.datae(!\d|r[4]~0_combout ),
+	.dataf(!\add|fa4|sum~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_high_out|out[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_high_out|out[0]~0 .extended_lut = "off";
+defparam \mux1|m_high_out|out[0]~0 .lut_mask = 64'h04A40EAE54F45EFE;
+defparam \mux1|m_high_out|out[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N18
+cyclonev_lcell_comb \m|second|fa2|cout (
+// Equation(s):
+// \m|second|fa2|cout~combout  = ( \m|first|fa2|sum~combout  & ( \a[2]~input_o  & ( (\b[2]~input_o  & (((\m|second|fa0|cout~0_combout  & \a[1]~input_o )) # (\m|first|fa3|sum~combout ))) ) ) ) # ( !\m|first|fa2|sum~combout  & ( \a[2]~input_o  & ( 
+// (!\m|second|fa0|cout~0_combout  & (\b[2]~input_o  & ((\a[1]~input_o ) # (\m|first|fa3|sum~combout )))) # (\m|second|fa0|cout~0_combout  & (((\b[2]~input_o )) # (\m|first|fa3|sum~combout ))) ) ) ) # ( \m|first|fa2|sum~combout  & ( !\a[2]~input_o  & ( 
+// (\m|second|fa0|cout~0_combout  & (\m|first|fa3|sum~combout  & (\a[1]~input_o  & \b[2]~input_o ))) ) ) ) # ( !\m|first|fa2|sum~combout  & ( !\a[2]~input_o  & ( (\m|first|fa3|sum~combout  & (((\a[1]~input_o  & \b[2]~input_o )) # 
+// (\m|second|fa0|cout~0_combout ))) ) ) )
+
+	.dataa(!\m|second|fa0|cout~0_combout ),
+	.datab(!\m|first|fa3|sum~combout ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\b[2]~input_o ),
+	.datae(!\m|first|fa2|sum~combout ),
+	.dataf(!\a[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa2|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa2|cout .extended_lut = "off";
+defparam \m|second|fa2|cout .lut_mask = 64'h11130001117F0037;
+defparam \m|second|fa2|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N24
+cyclonev_lcell_comb \m|first|fa3|cout (
+// Equation(s):
+// \m|first|fa3|cout~combout  = ( \b[0]~input_o  & ( (\a[3]~input_o  & (\b[1]~input_o  & ((!\a[2]~input_o ) # (!\a[1]~input_o )))) ) ) # ( !\b[0]~input_o  & ( (\a[3]~input_o  & (!\a[2]~input_o  & \b[1]~input_o )) ) )
+
+	.dataa(!\a[3]~input_o ),
+	.datab(!\a[2]~input_o ),
+	.datac(!\a[1]~input_o ),
+	.datad(!\b[1]~input_o ),
+	.datae(gnd),
+	.dataf(!\b[0]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|first|fa3|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|first|fa3|cout .extended_lut = "off";
+defparam \m|first|fa3|cout .lut_mask = 64'h0044004400540054;
+defparam \m|first|fa3|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N54
+cyclonev_lcell_comb \m|second|fa3|sum (
+// Equation(s):
+// \m|second|fa3|sum~combout  = ( \b[2]~input_o  & ( !\m|second|fa2|cout~combout  $ (!\a[3]~input_o  $ (!\m|first|fa3|cout~combout )) ) ) # ( !\b[2]~input_o  & ( !\m|second|fa2|cout~combout  $ (\m|first|fa3|cout~combout ) ) )
+
+	.dataa(gnd),
+	.datab(!\m|second|fa2|cout~combout ),
+	.datac(!\a[3]~input_o ),
+	.datad(!\m|first|fa3|cout~combout ),
+	.datae(gnd),
+	.dataf(!\b[2]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa3|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa3|sum .extended_lut = "off";
+defparam \m|second|fa3|sum .lut_mask = 64'hCC33CC33C33CC33C;
+defparam \m|second|fa3|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N45
+cyclonev_lcell_comb \m|third|fa1|cout (
+// Equation(s):
+// \m|third|fa1|cout~combout  = ( \a[1]~input_o  & ( (!\b[3]~input_o  & (\m|second|fa1|sum~combout  & ((!\m|second|fa2|sum~combout )))) # (\b[3]~input_o  & (((!\m|second|fa2|sum~combout ) # (\a[0]~input_o )) # (\m|second|fa1|sum~combout ))) ) ) # ( 
+// !\a[1]~input_o  & ( (!\m|second|fa2|sum~combout  & (((\b[3]~input_o  & \a[0]~input_o )) # (\m|second|fa1|sum~combout ))) ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(!\m|second|fa1|sum~combout ),
+	.datac(!\a[0]~input_o ),
+	.datad(!\m|second|fa2|sum~combout ),
+	.datae(gnd),
+	.dataf(!\a[1]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|third|fa1|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|third|fa1|cout .extended_lut = "off";
+defparam \m|third|fa1|cout .lut_mask = 64'h3700370077157715;
+defparam \m|third|fa1|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N57
+cyclonev_lcell_comb \m|third|fa2|sum (
+// Equation(s):
+// \m|third|fa2|sum~combout  = ( \m|third|fa1|cout~combout  & ( !\m|second|fa3|sum~combout  $ (((!\b[3]~input_o ) # (!\a[2]~input_o ))) ) ) # ( !\m|third|fa1|cout~combout  & ( !\m|second|fa3|sum~combout  $ (((\b[3]~input_o  & \a[2]~input_o ))) ) )
+
+	.dataa(!\b[3]~input_o ),
+	.datab(gnd),
+	.datac(!\m|second|fa3|sum~combout ),
+	.datad(!\a[2]~input_o ),
+	.datae(gnd),
+	.dataf(!\m|third|fa1|cout~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|third|fa2|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|third|fa2|sum .extended_lut = "off";
+defparam \m|third|fa2|sum .lut_mask = 64'hF0A5F0A50F5A0F5A;
+defparam \m|third|fa2|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N0
+cyclonev_lcell_comb \mux1|m_high_out|out[1]~1 (
+// Equation(s):
+// \mux1|m_high_out|out[1]~1_combout  = ( \sel[1]~input_o  & ( \m|third|fa2|sum~combout  & ( (!\sel[0]~input_o  & ((\add|fa4|sum~0_combout ))) # (\sel[0]~input_o  & (!\s|fa4|sum~0_combout )) ) ) ) # ( !\sel[1]~input_o  & ( \m|third|fa2|sum~combout  & ( 
+// (!\sel[0]~input_o ) # (\d|r[4]~0_combout ) ) ) ) # ( \sel[1]~input_o  & ( !\m|third|fa2|sum~combout  & ( (!\sel[0]~input_o  & ((\add|fa4|sum~0_combout ))) # (\sel[0]~input_o  & (!\s|fa4|sum~0_combout )) ) ) ) # ( !\sel[1]~input_o  & ( 
+// !\m|third|fa2|sum~combout  & ( (\d|r[4]~0_combout  & \sel[0]~input_o ) ) ) )
+
+	.dataa(!\d|r[4]~0_combout ),
+	.datab(!\s|fa4|sum~0_combout ),
+	.datac(!\sel[0]~input_o ),
+	.datad(!\add|fa4|sum~0_combout ),
+	.datae(!\sel[1]~input_o ),
+	.dataf(!\m|third|fa2|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_high_out|out[1]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_high_out|out[1]~1 .extended_lut = "off";
+defparam \mux1|m_high_out|out[1]~1 .lut_mask = 64'h05050CFCF5F50CFC;
+defparam \mux1|m_high_out|out[1]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X74_Y4_N27
+cyclonev_lcell_comb \m|second|fa3|cout (
+// Equation(s):
+// \m|second|fa3|cout~combout  = ( \m|second|fa2|cout~combout  & ( (\a[3]~input_o  & (\b[2]~input_o  & \m|first|fa3|cout~combout )) ) ) # ( !\m|second|fa2|cout~combout  & ( ((\a[3]~input_o  & \b[2]~input_o )) # (\m|first|fa3|cout~combout ) ) )
+
+	.dataa(!\a[3]~input_o ),
+	.datab(gnd),
+	.datac(!\b[2]~input_o ),
+	.datad(!\m|first|fa3|cout~combout ),
+	.datae(gnd),
+	.dataf(!\m|second|fa2|cout~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|second|fa3|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|second|fa3|cout .extended_lut = "off";
+defparam \m|second|fa3|cout .lut_mask = 64'h05FF05FF00050005;
+defparam \m|second|fa3|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N6
+cyclonev_lcell_comb \m|third|fa3|sum (
+// Equation(s):
+// \m|third|fa3|sum~combout  = ( \a[2]~input_o  & ( \a[3]~input_o  & ( !\m|second|fa3|cout~combout  $ (((!\m|second|fa3|sum~combout  & ((!\b[3]~input_o ) # (\m|third|fa1|cout~combout ))) # (\m|second|fa3|sum~combout  & ((!\m|third|fa1|cout~combout ) # 
+// (\b[3]~input_o ))))) ) ) ) # ( !\a[2]~input_o  & ( \a[3]~input_o  & ( !\m|second|fa3|cout~combout  $ (!\b[3]~input_o  $ (((\m|second|fa3|sum~combout  & \m|third|fa1|cout~combout )))) ) ) ) # ( \a[2]~input_o  & ( !\a[3]~input_o  & ( 
+// !\m|second|fa3|cout~combout  $ (((!\m|second|fa3|sum~combout  & ((!\b[3]~input_o ) # (!\m|third|fa1|cout~combout ))) # (\m|second|fa3|sum~combout  & (!\b[3]~input_o  & !\m|third|fa1|cout~combout )))) ) ) ) # ( !\a[2]~input_o  & ( !\a[3]~input_o  & ( 
+// !\m|second|fa3|cout~combout  $ (((!\m|second|fa3|sum~combout ) # (!\m|third|fa1|cout~combout ))) ) ) )
+
+	.dataa(!\m|second|fa3|sum~combout ),
+	.datab(!\m|second|fa3|cout~combout ),
+	.datac(!\b[3]~input_o ),
+	.datad(!\m|third|fa1|cout~combout ),
+	.datae(!\a[2]~input_o ),
+	.dataf(!\a[3]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|third|fa3|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|third|fa3|sum .extended_lut = "off";
+defparam \m|third|fa3|sum .lut_mask = 64'h3366366C3C693963;
+defparam \m|third|fa3|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N3
+cyclonev_lcell_comb \mux1|m_high_out|out[2]~2 (
+// Equation(s):
+// \mux1|m_high_out|out[2]~2_combout  = ( \sel[1]~input_o  & ( \m|third|fa3|sum~combout  & ( (!\sel[0]~input_o  & ((\add|fa4|sum~0_combout ))) # (\sel[0]~input_o  & (!\s|fa4|sum~0_combout )) ) ) ) # ( !\sel[1]~input_o  & ( \m|third|fa3|sum~combout  & ( 
+// (!\sel[0]~input_o ) # (\d|r[4]~0_combout ) ) ) ) # ( \sel[1]~input_o  & ( !\m|third|fa3|sum~combout  & ( (!\sel[0]~input_o  & ((\add|fa4|sum~0_combout ))) # (\sel[0]~input_o  & (!\s|fa4|sum~0_combout )) ) ) ) # ( !\sel[1]~input_o  & ( 
+// !\m|third|fa3|sum~combout  & ( (\d|r[4]~0_combout  & \sel[0]~input_o ) ) ) )
+
+	.dataa(!\d|r[4]~0_combout ),
+	.datab(!\s|fa4|sum~0_combout ),
+	.datac(!\add|fa4|sum~0_combout ),
+	.datad(!\sel[0]~input_o ),
+	.datae(!\sel[1]~input_o ),
+	.dataf(!\m|third|fa3|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_high_out|out[2]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_high_out|out[2]~2 .extended_lut = "off";
+defparam \mux1|m_high_out|out[2]~2 .lut_mask = 64'h00550FCCFF550FCC;
+defparam \mux1|m_high_out|out[2]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N42
+cyclonev_lcell_comb \m|third|fa3|cout (
+// Equation(s):
+// \m|third|fa3|cout~combout  = ( \a[2]~input_o  & ( \m|third|fa1|cout~combout  & ( (!\m|second|fa3|cout~combout  & ((!\b[3]~input_o  & (!\m|second|fa3|sum~combout )) # (\b[3]~input_o  & ((\a[3]~input_o ))))) ) ) ) # ( !\a[2]~input_o  & ( 
+// \m|third|fa1|cout~combout  & ( (!\m|second|fa3|sum~combout  & ((!\m|second|fa3|cout~combout ) # ((\b[3]~input_o  & \a[3]~input_o )))) # (\m|second|fa3|sum~combout  & (!\m|second|fa3|cout~combout  & (\b[3]~input_o  & \a[3]~input_o ))) ) ) ) # ( 
+// \a[2]~input_o  & ( !\m|third|fa1|cout~combout  & ( (!\m|second|fa3|sum~combout  & ((!\m|second|fa3|cout~combout ) # ((\b[3]~input_o  & \a[3]~input_o )))) # (\m|second|fa3|sum~combout  & (!\m|second|fa3|cout~combout  & ((!\b[3]~input_o ) # (\a[3]~input_o 
+// )))) ) ) ) # ( !\a[2]~input_o  & ( !\m|third|fa1|cout~combout  & ( (!\m|second|fa3|cout~combout ) # ((\b[3]~input_o  & \a[3]~input_o )) ) ) )
+
+	.dataa(!\m|second|fa3|sum~combout ),
+	.datab(!\m|second|fa3|cout~combout ),
+	.datac(!\b[3]~input_o ),
+	.datad(!\a[3]~input_o ),
+	.datae(!\a[2]~input_o ),
+	.dataf(!\m|third|fa1|cout~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\m|third|fa3|cout~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \m|third|fa3|cout .extended_lut = "off";
+defparam \m|third|fa3|cout .lut_mask = 64'hCCCFC8CE888E808C;
+defparam \m|third|fa3|cout .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N48
+cyclonev_lcell_comb \mux1|m_high_out|out[3]~3 (
+// Equation(s):
+// \mux1|m_high_out|out[3]~3_combout  = ( \d|r[4]~0_combout  & ( \m|third|fa3|cout~combout  & ( (!\sel[1]~input_o  & (((\sel[0]~input_o )))) # (\sel[1]~input_o  & ((!\sel[0]~input_o  & (\add|fa4|sum~0_combout )) # (\sel[0]~input_o  & ((!\s|fa4|sum~0_combout 
+// ))))) ) ) ) # ( !\d|r[4]~0_combout  & ( \m|third|fa3|cout~combout  & ( (\sel[1]~input_o  & ((!\sel[0]~input_o  & (\add|fa4|sum~0_combout )) # (\sel[0]~input_o  & ((!\s|fa4|sum~0_combout ))))) ) ) ) # ( \d|r[4]~0_combout  & ( !\m|third|fa3|cout~combout  & 
+// ( (!\sel[1]~input_o ) # ((!\sel[0]~input_o  & (\add|fa4|sum~0_combout )) # (\sel[0]~input_o  & ((!\s|fa4|sum~0_combout )))) ) ) ) # ( !\d|r[4]~0_combout  & ( !\m|third|fa3|cout~combout  & ( (!\sel[1]~input_o  & (((!\sel[0]~input_o )))) # (\sel[1]~input_o  
+// & ((!\sel[0]~input_o  & (\add|fa4|sum~0_combout )) # (\sel[0]~input_o  & ((!\s|fa4|sum~0_combout ))))) ) ) )
+
+	.dataa(!\sel[1]~input_o ),
+	.datab(!\add|fa4|sum~0_combout ),
+	.datac(!\sel[0]~input_o ),
+	.datad(!\s|fa4|sum~0_combout ),
+	.datae(!\d|r[4]~0_combout ),
+	.dataf(!\m|third|fa3|cout~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\mux1|m_high_out|out[3]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \mux1|m_high_out|out[3]~3 .extended_lut = "off";
+defparam \mux1|m_high_out|out[3]~3 .lut_mask = 64'hB5B0BFBA15101F1A;
+defparam \mux1|m_high_out|out[3]~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N12
+cyclonev_lcell_comb \abs4|fa0|sum~0 (
+// Equation(s):
+// \abs4|fa0|sum~0_combout  = ( \d|rem [0] & ( \s_rem~0_combout  ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\s_rem~0_combout ),
+	.datad(gnd),
+	.datae(!\d|rem [0]),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs4|fa0|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs4|fa0|sum~0 .extended_lut = "off";
+defparam \abs4|fa0|sum~0 .lut_mask = 64'h00000F0F00000F0F;
+defparam \abs4|fa0|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N21
+cyclonev_lcell_comb \abs4|fa1|sum (
+// Equation(s):
+// \abs4|fa1|sum~combout  = ( \d|rem [3] & ( (!\s_rem~0_combout ) # (!\d|rem [1] $ (\d|rem [0])) ) ) # ( !\d|rem [3] & ( (!\s_rem~0_combout ) # (!\d|rem [1]) ) )
+
+	.dataa(!\s_rem~0_combout ),
+	.datab(gnd),
+	.datac(!\d|rem [1]),
+	.datad(!\d|rem [0]),
+	.datae(gnd),
+	.dataf(!\d|rem [3]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs4|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs4|fa1|sum .extended_lut = "off";
+defparam \abs4|fa1|sum .lut_mask = 64'hFAFAFAFAFAAFFAAF;
+defparam \abs4|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N15
+cyclonev_lcell_comb \d|fn|fa|fa1|sum (
+// Equation(s):
+// \d|fn|fa|fa1|sum~combout  = ( \d|st3|p_mux|out[0]~0_combout  & ( \a[3]~input_o  & ( !\d|st3|p_mux|out[1]~1_combout  ) ) ) # ( !\d|st3|p_mux|out[0]~0_combout  & ( \a[3]~input_o  & ( \d|st3|p_mux|out[1]~1_combout  ) ) ) # ( \d|st3|p_mux|out[0]~0_combout  & 
+// ( !\a[3]~input_o  & ( \d|st3|p_mux|out[1]~1_combout  ) ) ) # ( !\d|st3|p_mux|out[0]~0_combout  & ( !\a[3]~input_o  & ( \d|st3|p_mux|out[1]~1_combout  ) ) )
+
+	.dataa(!\d|st3|p_mux|out[1]~1_combout ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(!\d|st3|p_mux|out[0]~0_combout ),
+	.dataf(!\a[3]~input_o ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\d|fn|fa|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \d|fn|fa|fa1|sum .extended_lut = "off";
+defparam \d|fn|fa|fa1|sum .lut_mask = 64'h555555555555AAAA;
+defparam \d|fn|fa|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N18
+cyclonev_lcell_comb \abs4|fa2|sum (
+// Equation(s):
+// \abs4|fa2|sum~combout  = ( \d|rem [3] & ( \dzf~0_combout  & ( (!\d|rem [2]) # (!\s_rem~0_combout ) ) ) ) # ( !\d|rem [3] & ( \dzf~0_combout  & ( (!\d|rem [2]) # (!\s_rem~0_combout ) ) ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( (!\s_rem~0_combout ) # 
+// (!\d|rem [2] $ (((\d|fn|fa|fa1|sum~combout ) # (\d|st3|p_mux|out[0]~0_combout )))) ) ) ) # ( !\d|rem [3] & ( !\dzf~0_combout  & ( (!\d|rem [2]) # (!\s_rem~0_combout ) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs4|fa2|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs4|fa2|sum .extended_lut = "off";
+defparam \abs4|fa2|sum .lut_mask = 64'hFFF0FF87FFF0FFF0;
+defparam \abs4|fa2|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N54
+cyclonev_lcell_comb \abs4|fa2|cout~0 (
+// Equation(s):
+// \abs4|fa2|cout~0_combout  = ( \d|rem [3] & ( \dzf~0_combout  & ( (!\s_rem~0_combout ) # (\d|rem [2]) ) ) ) # ( !\d|rem [3] & ( \dzf~0_combout  ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( (((!\s_rem~0_combout ) # (\d|rem [2])) # (\d|fn|fa|fa1|sum~combout 
+// )) # (\d|st3|p_mux|out[0]~0_combout ) ) ) ) # ( !\d|rem [3] & ( !\dzf~0_combout  ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs4|fa2|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs4|fa2|cout~0 .extended_lut = "off";
+defparam \abs4|fa2|cout~0 .lut_mask = 64'hFFFFFF7FFFFFFF0F;
+defparam \abs4|fa2|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N30
+cyclonev_lcell_comb \abs8|fa1|sum (
+// Equation(s):
+// \abs8|fa1|sum~combout  = ( \mux1|m_low_out|out[1]~2_combout  & ( (!\mux1|m_low_out|out[0]~1_combout ) # (!\mux1|m_high_out|out[3]~3_combout ) ) ) # ( !\mux1|m_low_out|out[1]~2_combout  & ( (\mux1|m_low_out|out[0]~1_combout  & 
+// \mux1|m_high_out|out[3]~3_combout ) ) )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(!\mux1|m_low_out|out[0]~1_combout ),
+	.datad(!\mux1|m_high_out|out[3]~3_combout ),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[1]~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa1|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa1|sum .extended_lut = "off";
+defparam \abs8|fa1|sum .lut_mask = 64'h000F000FFFF0FFF0;
+defparam \abs8|fa1|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N39
+cyclonev_lcell_comb \abs8|fa2|sum (
+// Equation(s):
+// \abs8|fa2|sum~combout  = ( \mux1|m_low_out|out[1]~2_combout  & ( !\mux1|m_low_out|out[2]~3_combout  $ (\mux1|m_high_out|out[3]~3_combout ) ) ) # ( !\mux1|m_low_out|out[1]~2_combout  & ( !\mux1|m_low_out|out[2]~3_combout  $ 
+// (((\mux1|m_low_out|out[0]~1_combout  & \mux1|m_high_out|out[3]~3_combout ))) ) )
+
+	.dataa(!\mux1|m_low_out|out[0]~1_combout ),
+	.datab(!\mux1|m_low_out|out[2]~3_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[1]~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa2|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa2|sum .extended_lut = "off";
+defparam \abs8|fa2|sum .lut_mask = 64'hC9C9C9C9C3C3C3C3;
+defparam \abs8|fa2|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N15
+cyclonev_lcell_comb \abs8|fa3|sum (
+// Equation(s):
+// \abs8|fa3|sum~combout  = ( \mux1|m_low_out|out[0]~1_combout  & ( !\mux1|m_low_out|out[3]~4_combout  $ (\mux1|m_high_out|out[3]~3_combout ) ) ) # ( !\mux1|m_low_out|out[0]~1_combout  & ( !\mux1|m_low_out|out[3]~4_combout  $ 
+// (((\mux1|m_high_out|out[3]~3_combout  & ((\mux1|m_low_out|out[2]~3_combout ) # (\mux1|m_low_out|out[1]~2_combout ))))) ) )
+
+	.dataa(!\mux1|m_low_out|out[1]~2_combout ),
+	.datab(!\mux1|m_low_out|out[3]~4_combout ),
+	.datac(!\mux1|m_low_out|out[2]~3_combout ),
+	.datad(!\mux1|m_high_out|out[3]~3_combout ),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa3|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa3|sum .extended_lut = "off";
+defparam \abs8|fa3|sum .lut_mask = 64'hCC93CC93CC33CC33;
+defparam \abs8|fa3|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X75_Y4_N24
+cyclonev_lcell_comb \abs8|fa4|sum (
+// Equation(s):
+// \abs8|fa4|sum~combout  = ( \mux1|m_low_out|out[3]~4_combout  & ( \mux1|m_high_out|out[0]~0_combout  & ( !\mux1|m_high_out|out[3]~3_combout  ) ) ) # ( !\mux1|m_low_out|out[3]~4_combout  & ( \mux1|m_high_out|out[0]~0_combout  & ( 
+// (!\mux1|m_high_out|out[3]~3_combout ) # ((!\mux1|m_low_out|out[2]~3_combout  & (!\mux1|m_low_out|out[1]~2_combout  & !\mux1|m_low_out|out[0]~1_combout ))) ) ) ) # ( \mux1|m_low_out|out[3]~4_combout  & ( !\mux1|m_high_out|out[0]~0_combout  & ( 
+// \mux1|m_high_out|out[3]~3_combout  ) ) ) # ( !\mux1|m_low_out|out[3]~4_combout  & ( !\mux1|m_high_out|out[0]~0_combout  & ( (\mux1|m_high_out|out[3]~3_combout  & (((\mux1|m_low_out|out[0]~1_combout ) # (\mux1|m_low_out|out[1]~2_combout )) # 
+// (\mux1|m_low_out|out[2]~3_combout ))) ) ) )
+
+	.dataa(!\mux1|m_low_out|out[2]~3_combout ),
+	.datab(!\mux1|m_low_out|out[1]~2_combout ),
+	.datac(!\mux1|m_low_out|out[0]~1_combout ),
+	.datad(!\mux1|m_high_out|out[3]~3_combout ),
+	.datae(!\mux1|m_low_out|out[3]~4_combout ),
+	.dataf(!\mux1|m_high_out|out[0]~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa4|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa4|sum .extended_lut = "off";
+defparam \abs8|fa4|sum .lut_mask = 64'h007F00FFFF80FF00;
+defparam \abs8|fa4|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N12
+cyclonev_lcell_comb \abs8|fa3|cout~0 (
+// Equation(s):
+// \abs8|fa3|cout~0_combout  = ( \mux1|m_high_out|out[3]~3_combout  & ( (!\mux1|m_low_out|out[1]~2_combout  & (!\mux1|m_low_out|out[3]~4_combout  & (!\mux1|m_low_out|out[0]~1_combout  & !\mux1|m_low_out|out[2]~3_combout ))) ) )
+
+	.dataa(!\mux1|m_low_out|out[1]~2_combout ),
+	.datab(!\mux1|m_low_out|out[3]~4_combout ),
+	.datac(!\mux1|m_low_out|out[0]~1_combout ),
+	.datad(!\mux1|m_low_out|out[2]~3_combout ),
+	.datae(gnd),
+	.dataf(!\mux1|m_high_out|out[3]~3_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa3|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa3|cout~0 .extended_lut = "off";
+defparam \abs8|fa3|cout~0 .lut_mask = 64'h0000000080008000;
+defparam \abs8|fa3|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N51
+cyclonev_lcell_comb \abs8|fa5|sum (
+// Equation(s):
+// \abs8|fa5|sum~combout  = ( \abs8|fa3|cout~0_combout  & ( !\mux1|m_high_out|out[0]~0_combout  $ (!\mux1|m_high_out|out[1]~1_combout ) ) ) # ( !\abs8|fa3|cout~0_combout  & ( !\mux1|m_high_out|out[3]~3_combout  $ (!\mux1|m_high_out|out[1]~1_combout ) ) )
+
+	.dataa(!\mux1|m_high_out|out[3]~3_combout ),
+	.datab(!\mux1|m_high_out|out[0]~0_combout ),
+	.datac(gnd),
+	.datad(!\mux1|m_high_out|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa3|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa5|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa5|sum .extended_lut = "off";
+defparam \abs8|fa5|sum .lut_mask = 64'h55AA55AA33CC33CC;
+defparam \abs8|fa5|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N24
+cyclonev_lcell_comb \abs8|fa6|sum (
+// Equation(s):
+// \abs8|fa6|sum~combout  = ( \abs8|fa3|cout~0_combout  & ( !\mux1|m_high_out|out[2]~2_combout  $ (((!\mux1|m_high_out|out[0]~0_combout  & ((!\mux1|m_high_out|out[3]~3_combout ) # (!\mux1|m_high_out|out[1]~1_combout ))) # (\mux1|m_high_out|out[0]~0_combout  
+// & (!\mux1|m_high_out|out[3]~3_combout  & !\mux1|m_high_out|out[1]~1_combout )))) ) ) # ( !\abs8|fa3|cout~0_combout  & ( !\mux1|m_high_out|out[2]~2_combout  $ (!\mux1|m_high_out|out[3]~3_combout ) ) )
+
+	.dataa(!\mux1|m_high_out|out[2]~2_combout ),
+	.datab(!\mux1|m_high_out|out[0]~0_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(!\mux1|m_high_out|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa3|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa6|sum~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa6|sum .extended_lut = "off";
+defparam \abs8|fa6|sum .lut_mask = 64'h5A5A5A5A566A566A;
+defparam \abs8|fa6|sum .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N27
+cyclonev_lcell_comb \abs8|fa6|cout~0 (
+// Equation(s):
+// \abs8|fa6|cout~0_combout  = ( \abs8|fa3|cout~0_combout  & ( (!\mux1|m_high_out|out[2]~2_combout  & (!\mux1|m_high_out|out[0]~0_combout  & (\mux1|m_high_out|out[3]~3_combout  & !\mux1|m_high_out|out[1]~1_combout ))) # (\mux1|m_high_out|out[2]~2_combout  & 
+// (\mux1|m_high_out|out[0]~0_combout  & (!\mux1|m_high_out|out[3]~3_combout  & \mux1|m_high_out|out[1]~1_combout ))) ) )
+
+	.dataa(!\mux1|m_high_out|out[2]~2_combout ),
+	.datab(!\mux1|m_high_out|out[0]~0_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(!\mux1|m_high_out|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa3|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\abs8|fa6|cout~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \abs8|fa6|cout~0 .extended_lut = "off";
+defparam \abs8|fa6|cout~0 .lut_mask = 64'h0000000008100810;
+defparam \abs8|fa6|cout~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N42
+cyclonev_lcell_comb \to_bcd|bcd6|mux2|out[2]~2 (
+// Equation(s):
+// \to_bcd|bcd6|mux2|out[2]~2_combout  = ( \mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\abs8|fa3|cout~0_combout  & (!\mux1|m_high_out|out[3]~3_combout  & (!\mux1|m_high_out|out[2]~2_combout  $ (\mux1|m_high_out|out[0]~0_combout )))) # 
+// (\abs8|fa3|cout~0_combout  & (\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[0]~0_combout )))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\abs8|fa3|cout~0_combout  & (\mux1|m_high_out|out[3]~3_combout  & 
+// (!\mux1|m_high_out|out[2]~2_combout  $ (\mux1|m_high_out|out[0]~0_combout )))) # (\abs8|fa3|cout~0_combout  & (!\mux1|m_high_out|out[2]~2_combout  & ((\mux1|m_high_out|out[0]~0_combout )))) ) ) ) # ( \mux1|m_high_out|out[1]~1_combout  & ( 
+// !\abs8|fa3|sum~combout  & ( (!\mux1|m_high_out|out[2]~2_combout  & (\mux1|m_high_out|out[0]~0_combout  & (!\abs8|fa3|cout~0_combout  $ (!\mux1|m_high_out|out[3]~3_combout )))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( 
+// (\mux1|m_high_out|out[2]~2_combout  & (!\mux1|m_high_out|out[0]~0_combout  & (!\abs8|fa3|cout~0_combout  $ (\mux1|m_high_out|out[3]~3_combout )))) ) ) )
+
+	.dataa(!\mux1|m_high_out|out[2]~2_combout ),
+	.datab(!\abs8|fa3|cout~0_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(!\mux1|m_high_out|out[0]~0_combout ),
+	.datae(!\mux1|m_high_out|out[1]~1_combout ),
+	.dataf(!\abs8|fa3|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd6|mux2|out[2]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd6|mux2|out[2]~2 .extended_lut = "off";
+defparam \to_bcd|bcd6|mux2|out[2]~2 .lut_mask = 64'h4100002808269140;
+defparam \to_bcd|bcd6|mux2|out[2]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N36
+cyclonev_lcell_comb \to_bcd|bcd8|fa2|fa1|sum~0 (
+// Equation(s):
+// \to_bcd|bcd8|fa2|fa1|sum~0_combout  = ( \mux1|m_high_out|out[3]~3_combout  & ( !\mux1|m_low_out|out[2]~3_combout  $ (((\mux1|m_low_out|out[0]~1_combout  & \mux1|m_low_out|out[1]~2_combout ))) ) ) # ( !\mux1|m_high_out|out[3]~3_combout  & ( 
+// !\mux1|m_low_out|out[2]~3_combout  $ (\mux1|m_low_out|out[1]~2_combout ) ) )
+
+	.dataa(!\mux1|m_low_out|out[0]~1_combout ),
+	.datab(!\mux1|m_low_out|out[2]~3_combout ),
+	.datac(!\mux1|m_low_out|out[1]~2_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_high_out|out[3]~3_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd8|fa2|fa1|sum~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd8|fa2|fa1|sum~0 .extended_lut = "off";
+defparam \to_bcd|bcd8|fa2|fa1|sum~0 .lut_mask = 64'hC3C3C3C3C9C9C9C9;
+defparam \to_bcd|bcd8|fa2|fa1|sum~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N6
+cyclonev_lcell_comb \to_bcd|bcd6|mux2|out[1]~1 (
+// Equation(s):
+// \to_bcd|bcd6|mux2|out[1]~1_combout  = ( \mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[2]~2_combout  & (\abs8|fa3|cout~0_combout  & \mux1|m_high_out|out[0]~0_combout )) # 
+// (\mux1|m_high_out|out[2]~2_combout  & (!\abs8|fa3|cout~0_combout  & !\mux1|m_high_out|out[0]~0_combout )))) # (\mux1|m_high_out|out[3]~3_combout  & (!\mux1|m_high_out|out[2]~2_combout  $ (!\abs8|fa3|cout~0_combout  $ (\mux1|m_high_out|out[0]~0_combout 
+// )))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\mux1|m_high_out|out[3]~3_combout  & (!\mux1|m_high_out|out[2]~2_combout  $ (!\abs8|fa3|cout~0_combout  $ (\mux1|m_high_out|out[0]~0_combout )))) # 
+// (\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[2]~2_combout  & (!\abs8|fa3|cout~0_combout  & \mux1|m_high_out|out[0]~0_combout )) # (\mux1|m_high_out|out[2]~2_combout  & (\abs8|fa3|cout~0_combout  & !\mux1|m_high_out|out[0]~0_combout )))) ) 
+// ) ) # ( \mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( (!\mux1|m_high_out|out[2]~2_combout  & ((!\abs8|fa3|cout~0_combout  & (!\mux1|m_high_out|out[3]~3_combout  & \mux1|m_high_out|out[0]~0_combout )) # (\abs8|fa3|cout~0_combout  & 
+// ((!\mux1|m_high_out|out[0]~0_combout ))))) # (\mux1|m_high_out|out[2]~2_combout  & (!\abs8|fa3|cout~0_combout  $ (((\mux1|m_high_out|out[0]~0_combout ))))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( 
+// (!\mux1|m_high_out|out[2]~2_combout  & (!\abs8|fa3|cout~0_combout  $ (((!\mux1|m_high_out|out[0]~0_combout ))))) # (\mux1|m_high_out|out[2]~2_combout  & ((!\abs8|fa3|cout~0_combout  & (\mux1|m_high_out|out[3]~3_combout  & 
+// !\mux1|m_high_out|out[0]~0_combout )) # (\abs8|fa3|cout~0_combout  & ((\mux1|m_high_out|out[0]~0_combout ))))) ) ) )
+
+	.dataa(!\mux1|m_high_out|out[2]~2_combout ),
+	.datab(!\abs8|fa3|cout~0_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(!\mux1|m_high_out|out[0]~0_combout ),
+	.datae(!\mux1|m_high_out|out[1]~1_combout ),
+	.dataf(!\abs8|fa3|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd6|mux2|out[1]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd6|mux2|out[1]~1 .extended_lut = "off";
+defparam \to_bcd|bcd6|mux2|out[1]~1 .lut_mask = 64'h2699669161984629;
+defparam \to_bcd|bcd6|mux2|out[1]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N0
+cyclonev_lcell_comb \to_bcd|bcd6|mux2|out[0]~0 (
+// Equation(s):
+// \to_bcd|bcd6|mux2|out[0]~0_combout  = ( \mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\abs8|fa3|cout~0_combout  & (!\mux1|m_high_out|out[2]~2_combout  & ((\mux1|m_high_out|out[0]~0_combout )))) # (\abs8|fa3|cout~0_combout  & 
+// (!\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[2]~2_combout ) # (\mux1|m_high_out|out[0]~0_combout )))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\abs8|fa3|cout~0_combout  & 
+// (\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[0]~0_combout )))) # (\abs8|fa3|cout~0_combout  & (\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[0]~0_combout ) # (\mux1|m_high_out|out[2]~2_combout )))) ) ) ) # ( 
+// \mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( (!\mux1|m_high_out|out[2]~2_combout  & (\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[0]~0_combout ) # (\abs8|fa3|cout~0_combout )))) # (\mux1|m_high_out|out[2]~2_combout  & 
+// ((!\mux1|m_high_out|out[0]~0_combout  & (!\abs8|fa3|cout~0_combout )) # (\mux1|m_high_out|out[0]~0_combout  & ((\mux1|m_high_out|out[3]~3_combout ))))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( 
+// (!\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[0]~0_combout  & ((!\mux1|m_high_out|out[3]~3_combout ))) # (\mux1|m_high_out|out[0]~0_combout  & (!\abs8|fa3|cout~0_combout )))) # (\mux1|m_high_out|out[2]~2_combout  & 
+// (!\mux1|m_high_out|out[3]~3_combout  & ((\mux1|m_high_out|out[0]~0_combout ) # (\abs8|fa3|cout~0_combout )))) ) ) )
+
+	.dataa(!\mux1|m_high_out|out[2]~2_combout ),
+	.datab(!\abs8|fa3|cout~0_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(!\mux1|m_high_out|out[0]~0_combout ),
+	.datae(!\mux1|m_high_out|out[1]~1_combout ),
+	.dataf(!\abs8|fa3|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd6|mux2|out[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd6|mux2|out[0]~0 .extended_lut = "off";
+defparam \to_bcd|bcd6|mux2|out[0]~0 .lut_mask = 64'hB0D84E07470120B8;
+defparam \to_bcd|bcd6|mux2|out[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N36
+cyclonev_lcell_comb \to_bcd|bcd8|mux2|out[1]~1 (
+// Equation(s):
+// \to_bcd|bcd8|mux2|out[1]~1_combout  = ( \abs8|fa2|sum~combout  & ( \abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[1]~1_combout  & ((!\to_bcd|bcd6|mux2|out[2]~2_combout  & (\to_bcd|bcd8|fa2|fa1|sum~0_combout  & \to_bcd|bcd6|mux2|out[0]~0_combout )) # 
+// (\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd8|fa2|fa1|sum~0_combout )))) # (\to_bcd|bcd6|mux2|out[1]~1_combout  & ((!\to_bcd|bcd6|mux2|out[2]~2_combout  $ (!\to_bcd|bcd8|fa2|fa1|sum~0_combout )) # (\to_bcd|bcd6|mux2|out[0]~0_combout ))) ) ) ) # ( 
+// !\abs8|fa2|sum~combout  & ( \abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd6|mux2|out[1]~1_combout  $ (((!\to_bcd|bcd8|fa2|fa1|sum~0_combout  & \to_bcd|bcd6|mux2|out[0]~0_combout ))))) # (\to_bcd|bcd6|mux2|out[2]~2_combout 
+//  & (!\to_bcd|bcd8|fa2|fa1|sum~0_combout  & ((!\to_bcd|bcd6|mux2|out[1]~1_combout ) # (\to_bcd|bcd6|mux2|out[0]~0_combout )))) ) ) ) # ( \abs8|fa2|sum~combout  & ( !\abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[1]~1_combout  & 
+// (\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd8|fa2|fa1|sum~0_combout ))) # (\to_bcd|bcd6|mux2|out[1]~1_combout  & ((!\to_bcd|bcd6|mux2|out[2]~2_combout  $ (!\to_bcd|bcd8|fa2|fa1|sum~0_combout )) # (\to_bcd|bcd6|mux2|out[0]~0_combout ))) ) ) ) # ( 
+// !\abs8|fa2|sum~combout  & ( !\abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[1]~1_combout  & ((!\to_bcd|bcd6|mux2|out[2]~2_combout  & ((!\to_bcd|bcd6|mux2|out[0]~0_combout ) # (\to_bcd|bcd8|fa2|fa1|sum~0_combout ))) # 
+// (\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd8|fa2|fa1|sum~0_combout )))) ) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[2]~2_combout ),
+	.datab(!\to_bcd|bcd8|fa2|fa1|sum~0_combout ),
+	.datac(!\to_bcd|bcd6|mux2|out[1]~1_combout ),
+	.datad(!\to_bcd|bcd6|mux2|out[0]~0_combout ),
+	.datae(!\abs8|fa2|sum~combout ),
+	.dataf(!\abs8|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd8|mux2|out[1]~1 .extended_lut = "off";
+defparam \to_bcd|bcd8|mux2|out[1]~1 .lut_mask = 64'hE060464FE06C466F;
+defparam \to_bcd|bcd8|mux2|out[1]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N30
+cyclonev_lcell_comb \to_bcd|bcd8|mux2|out[0]~0 (
+// Equation(s):
+// \to_bcd|bcd8|mux2|out[0]~0_combout  = ( \abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[1]~1_combout  & (!\to_bcd|bcd6|mux2|out[0]~0_combout  & (!\to_bcd|bcd6|mux2|out[2]~2_combout ))) # (\to_bcd|bcd6|mux2|out[1]~1_combout  & 
+// (!\to_bcd|bcd6|mux2|out[0]~0_combout  $ (((\abs8|fa2|sum~combout ))))) ) ) # ( !\abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[1]~1_combout  & (((\to_bcd|bcd6|mux2|out[0]~0_combout  & !\abs8|fa2|sum~combout )) # (\to_bcd|bcd6|mux2|out[2]~2_combout ))) 
+// # (\to_bcd|bcd6|mux2|out[1]~1_combout  & (!\to_bcd|bcd6|mux2|out[0]~0_combout  & ((\abs8|fa2|sum~combout )))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[1]~1_combout ),
+	.datab(!\to_bcd|bcd6|mux2|out[0]~0_combout ),
+	.datac(!\to_bcd|bcd6|mux2|out[2]~2_combout ),
+	.datad(!\abs8|fa2|sum~combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd8|mux2|out[0]~0 .extended_lut = "off";
+defparam \to_bcd|bcd8|mux2|out[0]~0 .lut_mask = 64'h2A4E2A4EC491C491;
+defparam \to_bcd|bcd8|mux2|out[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N33
+cyclonev_lcell_comb \to_bcd|bcd8|mux2|out[2]~2 (
+// Equation(s):
+// \to_bcd|bcd8|mux2|out[2]~2_combout  = ( \abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[1]~1_combout  & (\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd6|mux2|out[0]~0_combout  $ (\abs8|fa2|sum~combout )))) # (\to_bcd|bcd6|mux2|out[1]~1_combout  & 
+// (!\to_bcd|bcd6|mux2|out[0]~0_combout  & (\abs8|fa2|sum~combout  & !\to_bcd|bcd6|mux2|out[2]~2_combout ))) ) ) # ( !\abs8|fa1|sum~combout  & ( (\to_bcd|bcd6|mux2|out[0]~0_combout  & ((!\to_bcd|bcd6|mux2|out[1]~1_combout  & 
+// ((\to_bcd|bcd6|mux2|out[2]~2_combout ) # (\abs8|fa2|sum~combout ))) # (\to_bcd|bcd6|mux2|out[1]~1_combout  & (!\abs8|fa2|sum~combout )))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[1]~1_combout ),
+	.datab(!\to_bcd|bcd6|mux2|out[0]~0_combout ),
+	.datac(!\abs8|fa2|sum~combout ),
+	.datad(!\to_bcd|bcd6|mux2|out[2]~2_combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd8|mux2|out[2]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd8|mux2|out[2]~2 .extended_lut = "off";
+defparam \to_bcd|bcd8|mux2|out[2]~2 .lut_mask = 64'h1232123204820482;
+defparam \to_bcd|bcd8|mux2|out[2]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N45
+cyclonev_lcell_comb \seg1|segment[0] (
+// Equation(s):
+// \seg1|segment [0] = ( \to_bcd|bcd8|mux2|out[2]~2_combout  ) # ( !\to_bcd|bcd8|mux2|out[2]~2_combout  & ( (!\to_bcd|bcd8|mux2|out[1]~1_combout  & ((\to_bcd|bcd8|mux2|out[0]~0_combout ))) # (\to_bcd|bcd8|mux2|out[1]~1_combout  & 
+// ((!\mux1|m_low_out|out[0]~1_combout ) # (!\to_bcd|bcd8|mux2|out[0]~0_combout ))) ) )
+
+	.dataa(!\mux1|m_low_out|out[0]~1_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datac(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd8|mux2|out[2]~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment [0]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[0] .extended_lut = "off";
+defparam \seg1|segment[0] .lut_mask = 64'h3E3E3E3EFFFFFFFF;
+defparam \seg1|segment[0] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N18
+cyclonev_lcell_comb \seg1|segment[1]~0 (
+// Equation(s):
+// \seg1|segment[1]~0_combout  = ( \mux1|m_low_out|out[0]~1_combout  & ( ((!\to_bcd|bcd8|mux2|out[0]~0_combout  & \to_bcd|bcd8|mux2|out[1]~1_combout )) # (\to_bcd|bcd8|mux2|out[2]~2_combout ) ) ) # ( !\mux1|m_low_out|out[0]~1_combout  & ( 
+// ((!\to_bcd|bcd8|mux2|out[0]~0_combout ) # (\to_bcd|bcd8|mux2|out[1]~1_combout )) # (\to_bcd|bcd8|mux2|out[2]~2_combout ) ) )
+
+	.dataa(!\to_bcd|bcd8|mux2|out[2]~2_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datac(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment[1]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[1]~0 .extended_lut = "off";
+defparam \seg1|segment[1]~0 .lut_mask = 64'hDFDFDFDF5D5D5D5D;
+defparam \seg1|segment[1]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N27
+cyclonev_lcell_comb \seg1|segment[2]~1 (
+// Equation(s):
+// \seg1|segment[2]~1_combout  = ( !\mux1|m_low_out|out[0]~1_combout  & ( (!\to_bcd|bcd8|mux2|out[1]~1_combout ) # (\to_bcd|bcd8|mux2|out[0]~0_combout ) ) )
+
+	.dataa(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment[2]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[2]~1 .extended_lut = "off";
+defparam \seg1|segment[2]~1 .lut_mask = 64'hBBBBBBBB00000000;
+defparam \seg1|segment[2]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N21
+cyclonev_lcell_comb \seg1|segment[3]~2 (
+// Equation(s):
+// \seg1|segment[3]~2_combout  = ( \mux1|m_low_out|out[0]~1_combout  & ( (!\to_bcd|bcd8|mux2|out[0]~0_combout  $ (!\to_bcd|bcd8|mux2|out[1]~1_combout )) # (\to_bcd|bcd8|mux2|out[2]~2_combout ) ) ) # ( !\mux1|m_low_out|out[0]~1_combout  & ( 
+// ((!\to_bcd|bcd8|mux2|out[1]~1_combout ) # (\to_bcd|bcd8|mux2|out[0]~0_combout )) # (\to_bcd|bcd8|mux2|out[2]~2_combout ) ) )
+
+	.dataa(!\to_bcd|bcd8|mux2|out[2]~2_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datac(gnd),
+	.datad(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment[3]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[3]~2 .extended_lut = "off";
+defparam \seg1|segment[3]~2 .lut_mask = 64'hFF77FF7777DD77DD;
+defparam \seg1|segment[3]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N0
+cyclonev_lcell_comb \seg1|segment[4] (
+// Equation(s):
+// \seg1|segment [4] = ( \mux1|m_low_out|out[0]~1_combout  ) # ( !\mux1|m_low_out|out[0]~1_combout  & ( (!\to_bcd|bcd8|mux2|out[0]~0_combout ) # (\to_bcd|bcd8|mux2|out[1]~1_combout ) ) )
+
+	.dataa(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment [4]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[4] .extended_lut = "off";
+defparam \seg1|segment[4] .lut_mask = 64'hDDDDDDDDFFFFFFFF;
+defparam \seg1|segment[4] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N3
+cyclonev_lcell_comb \seg1|segment[5] (
+// Equation(s):
+// \seg1|segment [5] = ( \mux1|m_low_out|out[0]~1_combout  & ( (!\to_bcd|bcd8|mux2|out[1]~1_combout ) # (\to_bcd|bcd8|mux2|out[0]~0_combout ) ) ) # ( !\mux1|m_low_out|out[0]~1_combout  & ( (!\to_bcd|bcd8|mux2|out[1]~1_combout ) # 
+// (!\to_bcd|bcd8|mux2|out[0]~0_combout ) ) )
+
+	.dataa(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment [5]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[5] .extended_lut = "off";
+defparam \seg1|segment[5] .lut_mask = 64'hEEEEEEEEBBBBBBBB;
+defparam \seg1|segment[5] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N24
+cyclonev_lcell_comb \seg1|segment[6] (
+// Equation(s):
+// \seg1|segment [6] = ( \mux1|m_low_out|out[0]~1_combout  & ( ((\to_bcd|bcd8|mux2|out[2]~2_combout ) # (\to_bcd|bcd8|mux2|out[0]~0_combout )) # (\to_bcd|bcd8|mux2|out[1]~1_combout ) ) ) # ( !\mux1|m_low_out|out[0]~1_combout  & ( 
+// (!\to_bcd|bcd8|mux2|out[1]~1_combout ) # ((\to_bcd|bcd8|mux2|out[2]~2_combout ) # (\to_bcd|bcd8|mux2|out[0]~0_combout )) ) )
+
+	.dataa(!\to_bcd|bcd8|mux2|out[1]~1_combout ),
+	.datab(!\to_bcd|bcd8|mux2|out[0]~0_combout ),
+	.datac(!\to_bcd|bcd8|mux2|out[2]~2_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[0]~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg1|segment [6]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg1|segment[6] .extended_lut = "off";
+defparam \seg1|segment[6] .lut_mask = 64'hBFBFBFBF7F7F7F7F;
+defparam \seg1|segment[6] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N18
+cyclonev_lcell_comb \to_bcd|bcd6|mux2|out[3]~3 (
+// Equation(s):
+// \to_bcd|bcd6|mux2|out[3]~3_combout  = ( \mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\abs8|fa3|cout~0_combout  & (!\mux1|m_high_out|out[2]~2_combout  & ((\mux1|m_high_out|out[0]~0_combout )))) # (\abs8|fa3|cout~0_combout  & 
+// (!\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[2]~2_combout ) # (\mux1|m_high_out|out[0]~0_combout )))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( \abs8|fa3|sum~combout  & ( (!\abs8|fa3|cout~0_combout  & 
+// (\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[0]~0_combout )))) # (\abs8|fa3|cout~0_combout  & (\mux1|m_high_out|out[3]~3_combout  & ((!\mux1|m_high_out|out[0]~0_combout ) # (\mux1|m_high_out|out[2]~2_combout )))) ) ) ) # ( 
+// \mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( (!\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[3]~3_combout ) # ((!\abs8|fa3|cout~0_combout  & \mux1|m_high_out|out[0]~0_combout )))) # (\mux1|m_high_out|out[2]~2_combout  
+// & ((!\mux1|m_high_out|out[0]~0_combout  & (\abs8|fa3|cout~0_combout )) # (\mux1|m_high_out|out[0]~0_combout  & ((!\mux1|m_high_out|out[3]~3_combout ))))) ) ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( !\abs8|fa3|sum~combout  & ( 
+// (!\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[0]~0_combout  & ((\mux1|m_high_out|out[3]~3_combout ))) # (\mux1|m_high_out|out[0]~0_combout  & (\abs8|fa3|cout~0_combout )))) # (\mux1|m_high_out|out[2]~2_combout  & 
+// (((!\abs8|fa3|cout~0_combout  & !\mux1|m_high_out|out[0]~0_combout )) # (\mux1|m_high_out|out[3]~3_combout ))) ) ) )
+
+	.dataa(!\mux1|m_high_out|out[2]~2_combout ),
+	.datab(!\abs8|fa3|cout~0_combout ),
+	.datac(!\mux1|m_high_out|out[3]~3_combout ),
+	.datad(!\mux1|m_high_out|out[0]~0_combout ),
+	.datae(!\mux1|m_high_out|out[1]~1_combout ),
+	.dataf(!\abs8|fa3|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd6|mux2|out[3]~3 .extended_lut = "off";
+defparam \to_bcd|bcd6|mux2|out[3]~3 .lut_mask = 64'h4F27B1F8470120B8;
+defparam \to_bcd|bcd6|mux2|out[3]~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N6
+cyclonev_lcell_comb \to_bcd|bcd7|mux2|out[3]~0 (
+// Equation(s):
+// \to_bcd|bcd7|mux2|out[3]~0_combout  = ( \to_bcd|bcd6|mux2|out[2]~2_combout  & ( (\to_bcd|bcd6|mux2|out[1]~1_combout  & ((!\abs8|fa2|sum~combout ) # (\to_bcd|bcd6|mux2|out[0]~0_combout ))) ) ) # ( !\to_bcd|bcd6|mux2|out[2]~2_combout  & ( 
+// (!\to_bcd|bcd6|mux2|out[1]~1_combout ) # ((!\to_bcd|bcd6|mux2|out[0]~0_combout  & \abs8|fa2|sum~combout )) ) )
+
+	.dataa(gnd),
+	.datab(!\to_bcd|bcd6|mux2|out[0]~0_combout ),
+	.datac(!\to_bcd|bcd6|mux2|out[1]~1_combout ),
+	.datad(!\abs8|fa2|sum~combout ),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd6|mux2|out[2]~2_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd7|mux2|out[3]~0 .extended_lut = "off";
+defparam \to_bcd|bcd7|mux2|out[3]~0 .lut_mask = 64'hF0FCF0FC0F030F03;
+defparam \to_bcd|bcd7|mux2|out[3]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N33
+cyclonev_lcell_comb \to_bcd|bcd8|mux2|out[3]~3 (
+// Equation(s):
+// \to_bcd|bcd8|mux2|out[3]~3_combout  = ( \abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd6|mux2|out[0]~0_combout  $ (((!\abs8|fa2|sum~combout ) # (!\to_bcd|bcd6|mux2|out[1]~1_combout ))))) # 
+// (\to_bcd|bcd6|mux2|out[2]~2_combout  & (!\to_bcd|bcd6|mux2|out[1]~1_combout  $ (((\to_bcd|bcd6|mux2|out[0]~0_combout  & !\abs8|fa2|sum~combout ))))) ) ) # ( !\abs8|fa1|sum~combout  & ( (!\to_bcd|bcd6|mux2|out[2]~2_combout  & 
+// ((!\to_bcd|bcd6|mux2|out[0]~0_combout  & (\abs8|fa2|sum~combout  & \to_bcd|bcd6|mux2|out[1]~1_combout )) # (\to_bcd|bcd6|mux2|out[0]~0_combout  & (!\abs8|fa2|sum~combout  & !\to_bcd|bcd6|mux2|out[1]~1_combout )))) # (\to_bcd|bcd6|mux2|out[2]~2_combout  & 
+// (((!\to_bcd|bcd6|mux2|out[1]~1_combout )))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[0]~0_combout ),
+	.datab(!\to_bcd|bcd6|mux2|out[2]~2_combout ),
+	.datac(!\abs8|fa2|sum~combout ),
+	.datad(!\to_bcd|bcd6|mux2|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd8|mux2|out[3]~3 .extended_lut = "off";
+defparam \to_bcd|bcd8|mux2|out[3]~3 .lut_mask = 64'h7308730867586758;
+defparam \to_bcd|bcd8|mux2|out[3]~3 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N48
+cyclonev_lcell_comb \to_bcd|bcd5|res2~0 (
+// Equation(s):
+// \to_bcd|bcd5|res2~0_combout  = ( \abs8|fa3|cout~0_combout  & ( !\mux1|m_high_out|out[3]~3_combout  $ (!\mux1|m_high_out|out[2]~2_combout ) ) ) # ( !\abs8|fa3|cout~0_combout  & ( (!\mux1|m_high_out|out[3]~3_combout  & (\mux1|m_high_out|out[2]~2_combout  & 
+// ((\mux1|m_high_out|out[1]~1_combout ) # (\mux1|m_high_out|out[0]~0_combout )))) # (\mux1|m_high_out|out[3]~3_combout  & (!\mux1|m_high_out|out[2]~2_combout  & ((!\mux1|m_high_out|out[0]~0_combout ) # (!\mux1|m_high_out|out[1]~1_combout )))) ) )
+
+	.dataa(!\mux1|m_high_out|out[3]~3_combout ),
+	.datab(!\mux1|m_high_out|out[0]~0_combout ),
+	.datac(!\mux1|m_high_out|out[2]~2_combout ),
+	.datad(!\mux1|m_high_out|out[1]~1_combout ),
+	.datae(gnd),
+	.dataf(!\abs8|fa3|cout~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\to_bcd|bcd5|res2~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \to_bcd|bcd5|res2~0 .extended_lut = "off";
+defparam \to_bcd|bcd5|res2~0 .lut_mask = 64'h524A524A5A5A5A5A;
+defparam \to_bcd|bcd5|res2~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N9
+cyclonev_lcell_comb \seg2|segment[0] (
+// Equation(s):
+// \seg2|segment [0] = ( \to_bcd|bcd5|res2~0_combout  & ( (\to_bcd|bcd7|mux2|out[3]~0_combout ) # (\to_bcd|bcd6|mux2|out[3]~3_combout ) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout  & (!\to_bcd|bcd7|mux2|out[3]~0_combout )) 
+// # (\to_bcd|bcd6|mux2|out[3]~3_combout  & ((!\to_bcd|bcd8|mux2|out[3]~3_combout ) # (\to_bcd|bcd7|mux2|out[3]~0_combout ))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datab(gnd),
+	.datac(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datad(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment [0]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[0] .extended_lut = "off";
+defparam \seg2|segment[0] .lut_mask = 64'hF5A5F5A55F5F5F5F;
+defparam \seg2|segment[0] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N12
+cyclonev_lcell_comb \seg2|segment[1]~0 (
+// Equation(s):
+// \seg2|segment[1]~0_combout  = ( \to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout  & ((!\to_bcd|bcd8|mux2|out[3]~3_combout ) # (\to_bcd|bcd7|mux2|out[3]~0_combout ))) # (\to_bcd|bcd6|mux2|out[3]~3_combout  & 
+// (!\to_bcd|bcd7|mux2|out[3]~0_combout )) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout  & (\to_bcd|bcd7|mux2|out[3]~0_combout  & !\to_bcd|bcd8|mux2|out[3]~3_combout )) # (\to_bcd|bcd6|mux2|out[3]~3_combout  & 
+// ((!\to_bcd|bcd8|mux2|out[3]~3_combout ) # (\to_bcd|bcd7|mux2|out[3]~0_combout ))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datab(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datac(gnd),
+	.datad(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment[1]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[1]~0 .extended_lut = "off";
+defparam \seg2|segment[1]~0 .lut_mask = 64'h77117711EE66EE66;
+defparam \seg2|segment[1]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N15
+cyclonev_lcell_comb \seg2|segment[2]~1 (
+// Equation(s):
+// \seg2|segment[2]~1_combout  = ( \to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd8|mux2|out[3]~3_combout  & ((!\to_bcd|bcd6|mux2|out[3]~3_combout ) # (\to_bcd|bcd7|mux2|out[3]~0_combout ))) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( 
+// (!\to_bcd|bcd8|mux2|out[3]~3_combout  & ((!\to_bcd|bcd6|mux2|out[3]~3_combout ) # (!\to_bcd|bcd7|mux2|out[3]~0_combout ))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datab(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datac(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment[2]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[2]~1 .extended_lut = "off";
+defparam \seg2|segment[2]~1 .lut_mask = 64'hE0E0E0E0B0B0B0B0;
+defparam \seg2|segment[2]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N48
+cyclonev_lcell_comb \seg2|segment[3]~2 (
+// Equation(s):
+// \seg2|segment[3]~2_combout  = ( \to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout  $ (\to_bcd|bcd8|mux2|out[3]~3_combout )) # (\to_bcd|bcd7|mux2|out[3]~0_combout ) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( 
+// (!\to_bcd|bcd6|mux2|out[3]~3_combout  & ((!\to_bcd|bcd7|mux2|out[3]~0_combout ) # (!\to_bcd|bcd8|mux2|out[3]~3_combout ))) # (\to_bcd|bcd6|mux2|out[3]~3_combout  & (!\to_bcd|bcd7|mux2|out[3]~0_combout  $ (\to_bcd|bcd8|mux2|out[3]~3_combout ))) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datab(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datac(gnd),
+	.datad(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment[3]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[3]~2 .extended_lut = "off";
+defparam \seg2|segment[3]~2 .lut_mask = 64'hEE99EE99BB77BB77;
+defparam \seg2|segment[3]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N51
+cyclonev_lcell_comb \seg2|segment[4] (
+// Equation(s):
+// \seg2|segment [4] = ( \to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout ) # ((!\to_bcd|bcd7|mux2|out[3]~0_combout ) # (\to_bcd|bcd8|mux2|out[3]~3_combout )) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( ((\to_bcd|bcd8|mux2|out[3]~3_combout 
+// ) # (\to_bcd|bcd7|mux2|out[3]~0_combout )) # (\to_bcd|bcd6|mux2|out[3]~3_combout ) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datab(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datac(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment [4]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[4] .extended_lut = "off";
+defparam \seg2|segment[4] .lut_mask = 64'h7F7F7F7FEFEFEFEF;
+defparam \seg2|segment[4] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N54
+cyclonev_lcell_comb \seg2|segment[5] (
+// Equation(s):
+// \seg2|segment [5] = ( \to_bcd|bcd5|res2~0_combout  & ( ((!\to_bcd|bcd6|mux2|out[3]~3_combout ) # (!\to_bcd|bcd8|mux2|out[3]~3_combout )) # (\to_bcd|bcd7|mux2|out[3]~0_combout ) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout 
+// ) # (!\to_bcd|bcd7|mux2|out[3]~0_combout  $ (!\to_bcd|bcd8|mux2|out[3]~3_combout )) ) )
+
+	.dataa(gnd),
+	.datab(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datac(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datad(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment [5]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[5] .extended_lut = "off";
+defparam \seg2|segment[5] .lut_mask = 64'hF3FCF3FCFFF3FFF3;
+defparam \seg2|segment[5] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N57
+cyclonev_lcell_comb \seg2|segment[6] (
+// Equation(s):
+// \seg2|segment [6] = ( \to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd6|mux2|out[3]~3_combout  $ (\to_bcd|bcd8|mux2|out[3]~3_combout )) # (\to_bcd|bcd7|mux2|out[3]~0_combout ) ) ) # ( !\to_bcd|bcd5|res2~0_combout  & ( (!\to_bcd|bcd7|mux2|out[3]~0_combout ) 
+// # (!\to_bcd|bcd6|mux2|out[3]~3_combout  $ (\to_bcd|bcd8|mux2|out[3]~3_combout )) ) )
+
+	.dataa(!\to_bcd|bcd6|mux2|out[3]~3_combout ),
+	.datab(!\to_bcd|bcd7|mux2|out[3]~0_combout ),
+	.datac(!\to_bcd|bcd8|mux2|out[3]~3_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\to_bcd|bcd5|res2~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg2|segment [6]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg2|segment[6] .extended_lut = "off";
+defparam \seg2|segment[6] .lut_mask = 64'hEDEDEDEDB7B7B7B7;
+defparam \seg2|segment[6] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N30
+cyclonev_lcell_comb \seg3|segment[0] (
+// Equation(s):
+// \seg3|segment [0] = ( \d|rem [3] & ( \dzf~0_combout  & ( \s_rem~0_combout  ) ) ) # ( !\d|rem [3] & ( \dzf~0_combout  & ( (\d|rem [2] & \s_rem~0_combout ) ) ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( (\s_rem~0_combout  & ((!\d|st3|p_mux|out[0]~0_combout ) 
+// # (!\d|fn|fa|fa1|sum~combout  $ (!\d|rem [2])))) ) ) ) # ( !\d|rem [3] & ( !\dzf~0_combout  & ( (\s_rem~0_combout  & ((!\d|fn|fa|fa1|sum~combout  & ((\d|rem [2]))) # (\d|fn|fa|fa1|sum~combout  & ((!\d|st3|p_mux|out[0]~0_combout ) # (!\d|rem [2]))))) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment [0]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[0] .extended_lut = "off";
+defparam \seg3|segment[0] .lut_mask = 64'h003E00BE000F00FF;
+defparam \seg3|segment[0] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N6
+cyclonev_lcell_comb \seg3|segment[1]~0 (
+// Equation(s):
+// \seg3|segment[1]~0_combout  = ( \d|rem [3] & ( \dzf~0_combout  ) ) # ( !\d|rem [3] & ( \dzf~0_combout  ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( (!\s_rem~0_combout ) # ((!\d|fn|fa|fa1|sum~combout  & (!\d|st3|p_mux|out[0]~0_combout )) # 
+// (\d|fn|fa|fa1|sum~combout  & ((!\d|rem [2])))) ) ) ) # ( !\d|rem [3] & ( !\dzf~0_combout  & ( (!\s_rem~0_combout ) # ((!\d|st3|p_mux|out[0]~0_combout  & ((!\d|fn|fa|fa1|sum~combout ) # (\d|rem [2]))) # (\d|st3|p_mux|out[0]~0_combout  & 
+// (!\d|fn|fa|fa1|sum~combout  & \d|rem [2]))) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment[1]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[1]~0 .extended_lut = "off";
+defparam \seg3|segment[1]~0 .lut_mask = 64'hFF8EFFB8FFFFFFFF;
+defparam \seg3|segment[1]~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N18
+cyclonev_lcell_comb \seg3|segment[2]~1 (
+// Equation(s):
+// \seg3|segment[2]~1_combout  = ( \d|rem [2] & ( (!\s_rem~0_combout ) # ((\d|rem [1] & !\d|rem [0])) ) ) # ( !\d|rem [2] & ( (!\s_rem~0_combout ) # (!\d|rem [0]) ) )
+
+	.dataa(!\s_rem~0_combout ),
+	.datab(!\d|rem [1]),
+	.datac(gnd),
+	.datad(!\d|rem [0]),
+	.datae(gnd),
+	.dataf(!\d|rem [2]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment[2]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[2]~1 .extended_lut = "off";
+defparam \seg3|segment[2]~1 .lut_mask = 64'hFFAAFFAABBAABBAA;
+defparam \seg3|segment[2]~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N57
+cyclonev_lcell_comb \seg3|segment[3]~2 (
+// Equation(s):
+// \seg3|segment[3]~2_combout  = ( \d|fn|fa|fa1|sum~combout  & ( (!\d|st3|p_mux|out[0]~0_combout ) # ((!\d|rem [2]) # (!\s_rem~0_combout )) ) ) # ( !\d|fn|fa|fa1|sum~combout  & ( (!\s_rem~0_combout ) # ((!\d|st3|p_mux|out[0]~0_combout  & ((!\d|rem [2]))) # 
+// (\d|st3|p_mux|out[0]~0_combout  & ((\d|rem [2]) # (\dzf~0_combout )))) ) )
+
+	.dataa(!\dzf~0_combout ),
+	.datab(!\d|st3|p_mux|out[0]~0_combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(gnd),
+	.dataf(!\d|fn|fa|fa1|sum~combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment[3]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[3]~2 .extended_lut = "off";
+defparam \seg3|segment[3]~2 .lut_mask = 64'hFFD3FFD3FFFCFFFC;
+defparam \seg3|segment[3]~2 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N42
+cyclonev_lcell_comb \seg3|segment[4] (
+// Equation(s):
+// \seg3|segment [4] = ( \d|rem [3] & ( \dzf~0_combout  ) ) # ( !\d|rem [3] & ( \dzf~0_combout  ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( ((!\d|fn|fa|fa1|sum~combout ) # ((!\d|rem [2]) # (!\s_rem~0_combout ))) # (\d|st3|p_mux|out[0]~0_combout ) ) ) ) # ( 
+// !\d|rem [3] & ( !\dzf~0_combout  & ( ((!\d|fn|fa|fa1|sum~combout ) # ((!\s_rem~0_combout ) # (\d|rem [2]))) # (\d|st3|p_mux|out[0]~0_combout ) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment [4]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[4] .extended_lut = "off";
+defparam \seg3|segment[4] .lut_mask = 64'hFFDFFFFDFFFFFFFF;
+defparam \seg3|segment[4] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N48
+cyclonev_lcell_comb \seg3|segment[5] (
+// Equation(s):
+// \seg3|segment [5] = ( \d|rem [3] & ( \dzf~0_combout  ) ) # ( !\d|rem [3] & ( \dzf~0_combout  ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( (!\d|fn|fa|fa1|sum~combout ) # ((!\s_rem~0_combout ) # (\d|rem [2])) ) ) ) # ( !\d|rem [3] & ( !\dzf~0_combout  & ( 
+// (!\d|rem [2]) # ((!\s_rem~0_combout ) # (!\d|st3|p_mux|out[0]~0_combout  $ (\d|fn|fa|fa1|sum~combout ))) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment [5]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[5] .extended_lut = "off";
+defparam \seg3|segment[5] .lut_mask = 64'hFFF9FFCFFFFFFFFF;
+defparam \seg3|segment[5] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X71_Y3_N24
+cyclonev_lcell_comb \seg3|segment[6] (
+// Equation(s):
+// \seg3|segment [6] = ( \d|rem [3] & ( \dzf~0_combout  & ( (!\d|rem [2]) # (!\s_rem~0_combout ) ) ) ) # ( !\d|rem [3] & ( \dzf~0_combout  & ( (!\d|rem [2]) # (!\s_rem~0_combout ) ) ) ) # ( \d|rem [3] & ( !\dzf~0_combout  & ( (!\d|rem [2]) # 
+// ((!\s_rem~0_combout ) # (!\d|st3|p_mux|out[0]~0_combout  $ (!\d|fn|fa|fa1|sum~combout ))) ) ) ) # ( !\d|rem [3] & ( !\dzf~0_combout  & ( ((!\s_rem~0_combout ) # (!\d|st3|p_mux|out[0]~0_combout  $ (\d|rem [2]))) # (\d|fn|fa|fa1|sum~combout ) ) ) )
+
+	.dataa(!\d|st3|p_mux|out[0]~0_combout ),
+	.datab(!\d|fn|fa|fa1|sum~combout ),
+	.datac(!\d|rem [2]),
+	.datad(!\s_rem~0_combout ),
+	.datae(!\d|rem [3]),
+	.dataf(!\dzf~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\seg3|segment [6]),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \seg3|segment[6] .extended_lut = "off";
+defparam \seg3|segment[6] .lut_mask = 64'hFFB7FFF6FFF0FFF0;
+defparam \seg3|segment[6] .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X72_Y3_N54
+cyclonev_lcell_comb \dzf~1 (
+// Equation(s):
+// \dzf~1_combout  = (\dzf~0_combout  & \s_rem~0_combout )
+
+	.dataa(!\dzf~0_combout ),
+	.datab(gnd),
+	.datac(!\s_rem~0_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\dzf~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \dzf~1 .extended_lut = "off";
+defparam \dzf~1 .lut_mask = 64'h0505050505050505;
+defparam \dzf~1 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X59_Y2_N42
+cyclonev_lcell_comb \WideOr0~0 (
+// Equation(s):
+// \WideOr0~0_combout  = ( !\mux1|m_low_out|out[2]~3_combout  & ( (!\mux1|m_low_out|out[0]~1_combout  & !\mux1|m_low_out|out[1]~2_combout ) ) )
+
+	.dataa(!\mux1|m_low_out|out[0]~1_combout ),
+	.datab(gnd),
+	.datac(!\mux1|m_low_out|out[1]~2_combout ),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(!\mux1|m_low_out|out[2]~3_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\WideOr0~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \WideOr0~0 .extended_lut = "off";
+defparam \WideOr0~0 .lut_mask = 64'hA0A0A0A000000000;
+defparam \WideOr0~0 .shared_arith = "off";
+// synopsys translate_on
+
+// Location: LABCELL_X61_Y2_N54
+cyclonev_lcell_comb WideOr0(
+// Equation(s):
+// \WideOr0~combout  = ( \mux1|m_high_out|out[1]~1_combout  & ( \WideOr0~0_combout  ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( \WideOr0~0_combout  & ( (((\mux1|m_high_out|out[0]~0_combout ) # (\mux1|m_high_out|out[2]~2_combout )) # 
+// (\mux1|m_low_out|out[3]~4_combout )) # (\mux1|m_high_out|out[3]~3_combout ) ) ) ) # ( \mux1|m_high_out|out[1]~1_combout  & ( !\WideOr0~0_combout  ) ) # ( !\mux1|m_high_out|out[1]~1_combout  & ( !\WideOr0~0_combout  ) )
+
+	.dataa(!\mux1|m_high_out|out[3]~3_combout ),
+	.datab(!\mux1|m_low_out|out[3]~4_combout ),
+	.datac(!\mux1|m_high_out|out[2]~2_combout ),
+	.datad(!\mux1|m_high_out|out[0]~0_combout ),
+	.datae(!\mux1|m_high_out|out[1]~1_combout ),
+	.dataf(!\WideOr0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\WideOr0~combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam WideOr0.extended_lut = "off";
+defparam WideOr0.lut_mask = 64'hFFFFFFFF7FFFFFFF;
+defparam WideOr0.shared_arith = "off";
+// synopsys translate_on
+
+// Location: MLABCELL_X84_Y60_N0
 cyclonev_lcell_comb \~QUARTUS_CREATED_GND~I (
 // Equation(s):
 

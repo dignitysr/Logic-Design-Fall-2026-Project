@@ -1,5 +1,5 @@
 Analysis & Synthesis report for ALU
-Sat Dec  5 15:26:58 2026
+Sat Dec  5 17:02:16 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -15,9 +15,43 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   7. Analysis & Synthesis Resource Utilization by Entity
   8. General Register Statistics
   9. Multiplexer Restructuring Statistics (Restructuring Performed)
- 10. Post-Synthesis Netlist Statistics for Top Partition
- 11. Elapsed Time Per Partition
- 12. Analysis & Synthesis Messages
+ 10. Port Connectivity Checks: "SEGMENTDEC:seg2"
+ 11. Port Connectivity Checks: "SEGMENTDEC:seg1"
+ 12. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8"
+ 13. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2"
+ 14. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc2"
+ 15. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|mux2to1_fourbit:mux1"
+ 16. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1"
+ 17. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc1"
+ 18. Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1"
+ 19. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa7"
+ 20. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa6"
+ 21. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa5"
+ 22. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa4"
+ 23. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa3"
+ 24. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa2"
+ 25. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa1"
+ 26. Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa0"
+ 27. Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa3"
+ 28. Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa2"
+ 29. Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa1"
+ 30. Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa0"
+ 31. Port Connectivity Checks: "mux2to1_fourbit:mux2"
+ 32. Port Connectivity Checks: "div:d|eightbit_negator:en|fourbit_adder:fa_high"
+ 33. Port Connectivity Checks: "div:d|eightbit_negator:en|fourbit_adder:fa_low"
+ 34. Port Connectivity Checks: "div:d|restore_stage_div:st0|fourbit_adder:sub"
+ 35. Port Connectivity Checks: "div:d|restore_stage_div:st0"
+ 36. Port Connectivity Checks: "div:d|fourbit_negator:absA|fourbit_adder:fa"
+ 37. Port Connectivity Checks: "Multiplier:m|fourbit_adder:third"
+ 38. Port Connectivity Checks: "Multiplier:m|fourbit_adder:second"
+ 39. Port Connectivity Checks: "Multiplier:m|fourbit_adder:first"
+ 40. Port Connectivity Checks: "subtractor:s|full_adder:fa4"
+ 41. Port Connectivity Checks: "subtractor:s|full_adder:fa0"
+ 42. Port Connectivity Checks: "adder:add|full_adder:fa4"
+ 43. Port Connectivity Checks: "adder:add|full_adder:fa0"
+ 44. Post-Synthesis Netlist Statistics for Top Partition
+ 45. Elapsed Time Per Partition
+ 46. Analysis & Synthesis Messages
 
 
 
@@ -44,14 +78,14 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Sat Dec  5 15:26:58 2026           ;
+; Analysis & Synthesis Status     ; Successful - Sat Dec  5 17:02:16 2026           ;
 ; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; ALU                                             ;
-; Top-level Entity Name           ; mux4to1_8bit                                    ;
+; Top-level Entity Name           ; ALU                                             ;
 ; Family                          ; Cyclone V                                       ;
 ; Logic utilization (in ALMs)     ; N/A                                             ;
 ; Total registers                 ; 0                                               ;
-; Total pins                      ; 42                                              ;
+; Total pins                      ; 35                                              ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 0                                               ;
 ; Total DSP Blocks                ; 0                                               ;
@@ -70,7 +104,7 @@ on the Quartus Prime software download page.
 ; Option                                                                          ; Setting            ; Default Value      ;
 +---------------------------------------------------------------------------------+--------------------+--------------------+
 ; Device                                                                          ; 5CGXFC7C7F23C8     ;                    ;
-; Top-level entity name                                                           ; mux4to1_8bit       ; ALU                ;
+; Top-level entity name                                                           ; ALU                ; ALU                ;
 ; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
 ; Use smart compilation                                                           ; Off                ; Off                ;
 ; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
@@ -156,8 +190,8 @@ on the Quartus Prime software download page.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 12          ;
-; Maximum allowed            ; 6           ;
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
 ;                            ;             ;
 ; Average used               ; 1.00        ;
 ; Maximum used               ; 1           ;
@@ -167,52 +201,140 @@ on the Quartus Prime software download page.
 +----------------------------+-------------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                   ;
-+----------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                                                     ; Library ;
-+----------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------------------+---------+
-; common_modules/mux2to1_fourbit.v ; yes             ; User Verilog HDL File  ; C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/mux2to1_fourbit.v ;         ;
-; mux4to1_8bit.v                   ; yes             ; User Verilog HDL File  ; C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v                   ;         ;
-+----------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------------------+---------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                          ;
++-------------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path    ; Used in Netlist ; File Type              ; File Name with Absolute Path                                                         ; Library ;
++-------------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------+---------+
+; common_modules/fourbit_comparator.v ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v ;         ;
+; common_modules/binary_to_bcd_step.v ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v ;         ;
+; Multiplier.v                        ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v                        ;         ;
+; eightbit_binary_to_bcd.v            ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v            ;         ;
+; 4bit_SEGMENT_DECODER.v              ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v              ;         ;
+; ALU.v                               ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v                               ;         ;
+; common_modules/full_adder.v         ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v         ;         ;
+; common_modules/fourbit_adder.v      ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v      ;         ;
+; common_modules/fourbit_inverter.v   ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v   ;         ;
+; common_modules/mux2to1_fourbit.v    ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v    ;         ;
+; common_modules/fourbit_negator.v    ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v    ;         ;
+; common_modules/eightbit_negator.v   ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v   ;         ;
+; common_modules/restore_stage_div.v  ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v  ;         ;
+; div.v                               ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/div.v                               ;         ;
+; subtractor.v                        ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v                        ;         ;
+; mux4to1_8bit.v                      ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v                      ;         ;
+; adder.v                             ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v                             ;         ;
+; abs_4bit.v                          ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v                          ;         ;
+; abs_8bit.v                          ; yes             ; User Verilog HDL File  ; C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v                          ;         ;
++-------------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------+---------+
 
 
-+------------------------------------------------------------+
-; Analysis & Synthesis Resource Usage Summary                ;
-+---------------------------------------------+--------------+
-; Resource                                    ; Usage        ;
-+---------------------------------------------+--------------+
-; Estimate of Logic utilization (ALMs needed) ; 8            ;
-;                                             ;              ;
-; Combinational ALUT usage for logic          ; 8            ;
-;     -- 7 input functions                    ; 0            ;
-;     -- 6 input functions                    ; 8            ;
-;     -- 5 input functions                    ; 0            ;
-;     -- 4 input functions                    ; 0            ;
-;     -- <=3 input functions                  ; 0            ;
-;                                             ;              ;
-; Dedicated logic registers                   ; 0            ;
-;                                             ;              ;
-; I/O pins                                    ; 42           ;
-;                                             ;              ;
-; Total DSP Blocks                            ; 0            ;
-;                                             ;              ;
-; Maximum fan-out node                        ; sel[0]~input ;
-; Maximum fan-out                             ; 8            ;
-; Total fan-out                               ; 98           ;
-; Average fan-out                             ; 1.07         ;
-+---------------------------------------------+--------------+
++----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary              ;
++---------------------------------------------+------------+
+; Resource                                    ; Usage      ;
++---------------------------------------------+------------+
+; Estimate of Logic utilization (ALMs needed) ; 72         ;
+;                                             ;            ;
+; Combinational ALUT usage for logic          ; 111        ;
+;     -- 7 input functions                    ; 0          ;
+;     -- 6 input functions                    ; 33         ;
+;     -- 5 input functions                    ; 20         ;
+;     -- 4 input functions                    ; 39         ;
+;     -- <=3 input functions                  ; 19         ;
+;                                             ;            ;
+; Dedicated logic registers                   ; 0          ;
+;                                             ;            ;
+; I/O pins                                    ; 35         ;
+;                                             ;            ;
+; Total DSP Blocks                            ; 0          ;
+;                                             ;            ;
+; Maximum fan-out node                        ; b[0]~input ;
+; Maximum fan-out                             ; 24         ;
+; Total fan-out                               ; 567        ;
+; Average fan-out                             ; 3.13       ;
++---------------------------------------------+------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                  ;
-+---------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------+-----------------+--------------+
-; Compilation Hierarchy Node      ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                      ; Entity Name     ; Library Name ;
-+---------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------+-----------------+--------------+
-; |mux4to1_8bit                   ; 8 (0)               ; 0 (0)                     ; 0                 ; 0          ; 42   ; 0            ; |mux4to1_8bit                            ; mux4to1_8bit    ; work         ;
-;    |mux2to1_fourbit:m_high_out| ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |mux4to1_8bit|mux2to1_fourbit:m_high_out ; mux2to1_fourbit ; work         ;
-;    |mux2to1_fourbit:m_low_out|  ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |mux4to1_8bit|mux2to1_fourbit:m_low_out  ; mux2to1_fourbit ; work         ;
-+---------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------+-----------------+--------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                               ;
++------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------+------------------------+--------------+
+; Compilation Hierarchy Node         ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                         ; Entity Name            ; Library Name ;
++------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------+------------------------+--------------+
+; |ALU                               ; 111 (4)             ; 0 (0)                     ; 0                 ; 0          ; 35   ; 0            ; |ALU                                                                                        ; ALU                    ; work         ;
+;    |Multiplier:m|                  ; 17 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m                                                                           ; Multiplier             ; work         ;
+;       |fourbit_adder:first|        ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:first                                                       ; fourbit_adder          ; work         ;
+;          |full_adder:fa0|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:first|full_adder:fa0                                        ; full_adder             ; work         ;
+;          |full_adder:fa2|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:first|full_adder:fa2                                        ; full_adder             ; work         ;
+;          |full_adder:fa3|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:first|full_adder:fa3                                        ; full_adder             ; work         ;
+;       |fourbit_adder:second|       ; 7 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:second                                                      ; fourbit_adder          ; work         ;
+;          |full_adder:fa0|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:second|full_adder:fa0                                       ; full_adder             ; work         ;
+;          |full_adder:fa1|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:second|full_adder:fa1                                       ; full_adder             ; work         ;
+;          |full_adder:fa2|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:second|full_adder:fa2                                       ; full_adder             ; work         ;
+;          |full_adder:fa3|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:second|full_adder:fa3                                       ; full_adder             ; work         ;
+;       |fourbit_adder:third|        ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:third                                                       ; fourbit_adder          ; work         ;
+;          |full_adder:fa0|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:third|full_adder:fa0                                        ; full_adder             ; work         ;
+;          |full_adder:fa1|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:third|full_adder:fa1                                        ; full_adder             ; work         ;
+;          |full_adder:fa2|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:third|full_adder:fa2                                        ; full_adder             ; work         ;
+;          |full_adder:fa3|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|Multiplier:m|fourbit_adder:third|full_adder:fa3                                        ; full_adder             ; work         ;
+;    |SEGMENTDEC:seg1|               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|SEGMENTDEC:seg1                                                                        ; SEGMENTDEC             ; work         ;
+;    |SEGMENTDEC:seg2|               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|SEGMENTDEC:seg2                                                                        ; SEGMENTDEC             ; work         ;
+;    |SEGMENTDEC:seg3|               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|SEGMENTDEC:seg3                                                                        ; SEGMENTDEC             ; work         ;
+;    |abs_8bit:abs8|                 ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|abs_8bit:abs8                                                                          ; abs_8bit               ; work         ;
+;       |full_adder:fa1|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|abs_8bit:abs8|full_adder:fa1                                                           ; full_adder             ; work         ;
+;       |full_adder:fa2|             ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|abs_8bit:abs8|full_adder:fa2                                                           ; full_adder             ; work         ;
+;    |adder:add|                     ; 5 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|adder:add                                                                              ; adder                  ; work         ;
+;       |full_adder:fa1|             ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|adder:add|full_adder:fa1                                                               ; full_adder             ; work         ;
+;       |full_adder:fa2|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|adder:add|full_adder:fa2                                                               ; full_adder             ; work         ;
+;       |full_adder:fa3|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|adder:add|full_adder:fa3                                                               ; full_adder             ; work         ;
+;       |full_adder:fa4|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|adder:add|full_adder:fa4                                                               ; full_adder             ; work         ;
+;    |div:d|                         ; 33 (5)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d                                                                                  ; div                    ; work         ;
+;       |fourbit_negator:absA|       ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absA                                                             ; fourbit_negator        ; work         ;
+;          |fourbit_adder:fa|        ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absA|fourbit_adder:fa                                            ; fourbit_adder          ; work         ;
+;             |full_adder:fa1|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absA|fourbit_adder:fa|full_adder:fa1                             ; full_adder             ; work         ;
+;             |full_adder:fa2|       ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absA|fourbit_adder:fa|full_adder:fa2                             ; full_adder             ; work         ;
+;       |fourbit_negator:absB|       ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absB                                                             ; fourbit_negator        ; work         ;
+;          |fourbit_adder:fa|        ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absB|fourbit_adder:fa                                            ; fourbit_adder          ; work         ;
+;             |full_adder:fa1|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absB|fourbit_adder:fa|full_adder:fa1                             ; full_adder             ; work         ;
+;             |full_adder:fa2|       ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:absB|fourbit_adder:fa|full_adder:fa2                             ; full_adder             ; work         ;
+;       |fourbit_negator:fn|         ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:fn                                                               ; fourbit_negator        ; work         ;
+;          |fourbit_adder:fa|        ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:fn|fourbit_adder:fa                                              ; fourbit_adder          ; work         ;
+;             |full_adder:fa1|       ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|fourbit_negator:fn|fourbit_adder:fa|full_adder:fa1                               ; full_adder             ; work         ;
+;       |restore_stage_div:st0|      ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st0                                                            ; restore_stage_div      ; work         ;
+;          |fourbit_adder:sub|       ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st0|fourbit_adder:sub                                          ; fourbit_adder          ; work         ;
+;             |full_adder:fa3|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st0|fourbit_adder:sub|full_adder:fa3                           ; full_adder             ; work         ;
+;       |restore_stage_div:st1|      ; 4 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st1                                                            ; restore_stage_div      ; work         ;
+;          |mux2to1_fourbit:p_mux|   ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st1|mux2to1_fourbit:p_mux                                      ; mux2to1_fourbit        ; work         ;
+;       |restore_stage_div:st2|      ; 5 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st2                                                            ; restore_stage_div      ; work         ;
+;          |fourbit_adder:sub|       ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st2|fourbit_adder:sub                                          ; fourbit_adder          ; work         ;
+;             |full_adder:fa0|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st2|fourbit_adder:sub|full_adder:fa0                           ; full_adder             ; work         ;
+;             |full_adder:fa1|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st2|fourbit_adder:sub|full_adder:fa1                           ; full_adder             ; work         ;
+;          |mux2to1_fourbit:p_mux|   ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st2|mux2to1_fourbit:p_mux                                      ; mux2to1_fourbit        ; work         ;
+;       |restore_stage_div:st3|      ; 10 (1)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st3                                                            ; restore_stage_div      ; work         ;
+;          |fourbit_adder:sub|       ; 5 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st3|fourbit_adder:sub                                          ; fourbit_adder          ; work         ;
+;             |full_adder:fa0|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa0                           ; full_adder             ; work         ;
+;             |full_adder:fa2|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa2                           ; full_adder             ; work         ;
+;             |full_adder:fa3|       ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st3|fourbit_adder:sub|full_adder:fa3                           ; full_adder             ; work         ;
+;          |mux2to1_fourbit:p_mux|   ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|div:d|restore_stage_div:st3|mux2to1_fourbit:p_mux                                      ; mux2to1_fourbit        ; work         ;
+;    |eightbit_binary_to_bcd:to_bcd| ; 11 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd                                                          ; eightbit_binary_to_bcd ; work         ;
+;       |binary_to_bcd_step:bcd5|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd5                                  ; binary_to_bcd_step     ; work         ;
+;       |binary_to_bcd_step:bcd6|    ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6                                  ; binary_to_bcd_step     ; work         ;
+;          |mux2to1_fourbit:mux2|    ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd6|mux2to1_fourbit:mux2             ; mux2to1_fourbit        ; work         ;
+;       |binary_to_bcd_step:bcd7|    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7                                  ; binary_to_bcd_step     ; work         ;
+;          |mux2to1_fourbit:mux2|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd7|mux2to1_fourbit:mux2             ; mux2to1_fourbit        ; work         ;
+;       |binary_to_bcd_step:bcd8|    ; 5 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8                                  ; binary_to_bcd_step     ; work         ;
+;          |fourbit_adder:fa2|       ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2                ; fourbit_adder          ; work         ;
+;             |full_adder:fa1|       ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|fourbit_adder:fa2|full_adder:fa1 ; full_adder             ; work         ;
+;          |mux2to1_fourbit:mux2|    ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8|mux2to1_fourbit:mux2             ; mux2to1_fourbit        ; work         ;
+;    |mux2to1_fourbit:mux2|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|mux2to1_fourbit:mux2                                                                   ; mux2to1_fourbit        ; work         ;
+;    |mux4to1_8bit:mux1|             ; 10 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|mux4to1_8bit:mux1                                                                      ; mux4to1_8bit           ; work         ;
+;       |mux2to1_fourbit:m_high_out| ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_high_out                                           ; mux2to1_fourbit        ; work         ;
+;       |mux2to1_fourbit:m_low_out|  ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_low_out                                            ; mux2to1_fourbit        ; work         ;
+;    |subtractor:s|                  ; 5 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|subtractor:s                                                                           ; subtractor             ; work         ;
+;       |full_adder:fa1|             ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|subtractor:s|full_adder:fa1                                                            ; full_adder             ; work         ;
+;       |full_adder:fa2|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|subtractor:s|full_adder:fa2                                                            ; full_adder             ; work         ;
+;       |full_adder:fa3|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|subtractor:s|full_adder:fa3                                                            ; full_adder             ; work         ;
+;       |full_adder:fa4|             ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |ALU|subtractor:s|full_adder:fa4                                                            ; full_adder             ; work         ;
++------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------+------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
@@ -231,13 +353,340 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                               ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                     ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |mux4to1_8bit|mux2to1_fourbit:m_low_out|out[0] ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+; 4:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |ALU|mux4to1_8bit:mux1|mux2to1_fourbit:m_high_out|out[0] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "SEGMENTDEC:seg2"                                                                                                              ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                                    ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; segment ; Output ; Warning  ; Output or bidir port (8 bits) is wider than the port expression (7 bits) it drives; bit(s) "segment[7..7]" have no fanouts ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "SEGMENTDEC:seg1"                                                                                                              ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                                    ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; segment ; Output ; Warning  ; Output or bidir port (8 bits) is wider than the port expression (7 bits) it drives; bit(s) "segment[7..7]" have no fanouts ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd8"                                   ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; out[7..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa2"               ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[1..0] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[3..2] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc2"       ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; b[3] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[2] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[1] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; lt   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|mux2to1_fourbit:mux1"           ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; out[3] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_adder:fa1"               ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[1..0] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[3..2] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc1"       ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; b[3] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[2] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[1] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; lt   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------+
+; Port Connectivity Checks: "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1" ;
++-----------+-------+----------+----------------------------------------------------+
+; Port      ; Type  ; Severity ; Details                                            ;
++-----------+-------+----------+----------------------------------------------------+
+; in[15..8] ; Input ; Info     ; Stuck at GND                                       ;
++-----------+-------+----------+----------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa7"                                                       ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; a    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa6" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa5" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa4" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa3" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa2" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa1" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_8bit:abs8|full_adder:fa0" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa3"                                                       ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; a    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa2" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa1" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "abs_4bit:abs4|full_adder:fa0" ;
++------+-------+----------+--------------------------------+
+; Port ; Type  ; Severity ; Details                        ;
++------+-------+----------+--------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                   ;
++------+-------+----------+--------------------------------+
+
+
++--------------------------------------------------+
+; Port Connectivity Checks: "mux2to1_fourbit:mux2" ;
++------+-------+----------+------------------------+
+; Port ; Type  ; Severity ; Details                ;
++------+-------+----------+------------------------+
+; b    ; Input ; Info     ; Stuck at GND           ;
++------+-------+----------+------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "div:d|eightbit_negator:en|fourbit_adder:fa_high"                                    ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; b    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------+
+; Port Connectivity Checks: "div:d|eightbit_negator:en|fourbit_adder:fa_low" ;
++------+-------+----------+--------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                          ;
++------+-------+----------+--------------------------------------------------+
+; b    ; Input ; Info     ; Stuck at GND                                     ;
++------+-------+----------+--------------------------------------------------+
+
+
++---------------------------------------------------------------------------+
+; Port Connectivity Checks: "div:d|restore_stage_div:st0|fourbit_adder:sub" ;
++------+-------+----------+-------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                         ;
++------+-------+----------+-------------------------------------------------+
+; cin  ; Input ; Info     ; Stuck at VCC                                    ;
++------+-------+----------+-------------------------------------------------+
+
+
++---------------------------------------------------------+
+; Port Connectivity Checks: "div:d|restore_stage_div:st0" ;
++------+-------+----------+-------------------------------+
+; Port ; Type  ; Severity ; Details                       ;
++------+-------+----------+-------------------------------+
+; p_in ; Input ; Info     ; Stuck at GND                  ;
++------+-------+----------+-------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "div:d|fourbit_negator:absA|fourbit_adder:fa"                                        ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; b    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------+
+; Port Connectivity Checks: "Multiplier:m|fourbit_adder:third" ;
++------+-------+----------+------------------------------------+
+; Port ; Type  ; Severity ; Details                            ;
++------+-------+----------+------------------------------------+
+; cin  ; Input ; Info     ; Stuck at GND                       ;
++------+-------+----------+------------------------------------+
+
+
++---------------------------------------------------------------+
+; Port Connectivity Checks: "Multiplier:m|fourbit_adder:second" ;
++------+-------+----------+-------------------------------------+
+; Port ; Type  ; Severity ; Details                             ;
++------+-------+----------+-------------------------------------+
+; cin  ; Input ; Info     ; Stuck at GND                        ;
++------+-------+----------+-------------------------------------+
+
+
++--------------------------------------------------------------+
+; Port Connectivity Checks: "Multiplier:m|fourbit_adder:first" ;
++------+-------+----------+------------------------------------+
+; Port ; Type  ; Severity ; Details                            ;
++------+-------+----------+------------------------------------+
+; a[3] ; Input ; Info     ; Stuck at VCC                       ;
+; cin  ; Input ; Info     ; Stuck at GND                       ;
++------+-------+----------+------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "subtractor:s|full_adder:fa4"                                                        ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------+
+; Port Connectivity Checks: "subtractor:s|full_adder:fa0" ;
++------+-------+----------+-------------------------------+
+; Port ; Type  ; Severity ; Details                       ;
++------+-------+----------+-------------------------------+
+; cin  ; Input ; Info     ; Stuck at VCC                  ;
++------+-------+----------+-------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "adder:add|full_adder:fa4"                                                           ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; Port Connectivity Checks: "adder:add|full_adder:fa0" ;
++------+-------+----------+----------------------------+
+; Port ; Type  ; Severity ; Details                    ;
++------+-------+----------+----------------------------+
+; cin  ; Input ; Info     ; Stuck at GND               ;
++------+-------+----------+----------------------------+
 
 
 +-----------------------------------------------------+
@@ -245,13 +694,19 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_lcell_comb     ; 8                           ;
-;     normal            ; 8                           ;
-;         6 data inputs ; 8                           ;
-; boundary_port         ; 42                          ;
+; arriav_lcell_comb     ; 113                         ;
+;     normal            ; 113                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 1                           ;
+;         2 data inputs ; 3                           ;
+;         3 data inputs ; 16                          ;
+;         4 data inputs ; 39                          ;
+;         5 data inputs ; 20                          ;
+;         6 data inputs ; 33                          ;
+; boundary_port         ; 35                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 1.00                        ;
-; Average LUT depth     ; 1.00                        ;
+; Max LUT depth         ; 11.00                       ;
+; Average LUT depth     ; 9.21                        ;
 +-----------------------+-----------------------------+
 
 
@@ -260,7 +715,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:00     ;
+; Top            ; 00:00:01     ;
 +----------------+--------------+
 
 
@@ -270,65 +725,105 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Sat Dec  5 15:26:50 2026
+    Info: Processing started: Sat Dec  5 17:02:08 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off ALU -c ALU
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file common_modules/fourbit_comparator.v
+    Info (12023): Found entity 1: fourbit_comparator File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file common_modules/binary_to_bcd_step.v
+    Info (12023): Found entity 1: binary_to_bcd_step File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file segmentdec_tb.v
+    Info (12023): Found entity 1: SEGMENTDEC_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/SEGMENTDEC_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file multiplier.v
+    Info (12023): Found entity 1: Multiplier File: C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file eightbit_binary_to_bcd_tb.v
+    Info (12023): Found entity 1: eightbit_binary_to_bcd_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file eightbit_binary_to_bcd.v
+    Info (12023): Found entity 1: eightbit_binary_to_bcd File: C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file 4bit_segment_decoder.v
+    Info (12023): Found entity 1: SEGMENTDEC File: C:/Users/Abdulrahman Essam/Documents/alu_project/4bit_SEGMENT_DECODER.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file alu.v
-    Info (12023): Found entity 1: ALU File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/ALU.v Line: 1
+    Info (12023): Found entity 1: ALU File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/full_adder.v
-    Info (12023): Found entity 1: full_adder File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/full_adder.v Line: 1
+    Info (12023): Found entity 1: full_adder File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v Line: 1
 Warning (12019): Can't analyze file -- file common_modules/4bit_inverter.v is missing
 Warning (12019): Can't analyze file -- file common_modules/tcp_to_absolute.v is missing
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/fourbit_adder.v
-    Info (12023): Found entity 1: fourbit_adder File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/fourbit_adder.v Line: 1
+    Info (12023): Found entity 1: fourbit_adder File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/fourbit_inverter.v
-    Info (12023): Found entity 1: fourbit_inverter File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/fourbit_inverter.v Line: 1
+    Info (12023): Found entity 1: fourbit_inverter File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_inverter.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/fourbit_subtractor.v
-    Info (12023): Found entity 1: fourbit_subtractor File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/fourbit_subtractor.v Line: 1
+    Info (12023): Found entity 1: fourbit_subtractor File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_subtractor.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/mux2to1_fourbit.v
-    Info (12023): Found entity 1: mux2to1_fourbit File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/mux2to1_fourbit.v Line: 1
+    Info (12023): Found entity 1: mux2to1_fourbit File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v Line: 1
 Warning (12019): Can't analyze file -- file common_modules/fourbit_abs_to_eightbit_tcp.v is missing
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/fourbit_negator.v
-    Info (12023): Found entity 1: fourbit_negator File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/fourbit_negator.v Line: 1
+    Info (12023): Found entity 1: fourbit_negator File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_negator.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/eightbit_negator.v
-    Info (12023): Found entity 1: eightbit_negator File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/eightbit_negator.v Line: 1
+    Info (12023): Found entity 1: eightbit_negator File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/eightbit_negator.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file common_modules/restore_stage_div.v
-    Info (12023): Found entity 1: restore_stage_div File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/common_modules/restore_stage_div.v Line: 1
+    Info (12023): Found entity 1: restore_stage_div File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file div.v
-    Info (12023): Found entity 1: div File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/div.v Line: 1
+    Info (12023): Found entity 1: div File: C:/Users/Abdulrahman Essam/Documents/alu_project/div.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file div_tb.v
-    Info (12023): Found entity 1: div_tb File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/div_tb.v Line: 2
+    Info (12023): Found entity 1: div_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/div_tb.v Line: 2
 Warning (12019): Can't analyze file -- file full_adder.v is missing
 Info (12021): Found 1 design units, including 1 entities, in source file subtractor.v
-    Info (12023): Found entity 1: subtractor File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/subtractor.v Line: 1
+    Info (12023): Found entity 1: subtractor File: C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file subtractor_tb.v
-    Info (12023): Found entity 1: subtractor_tb File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/subtractor_tb.v Line: 3
+    Info (12023): Found entity 1: subtractor_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/subtractor_tb.v Line: 3
 Warning (12019): Can't analyze file -- file mux2to1_4bit.v is missing
 Info (12021): Found 1 design units, including 1 entities, in source file mux4to1_8bit.v
-    Info (12023): Found entity 1: mux4to1_8bit File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v Line: 1
+    Info (12023): Found entity 1: mux4to1_8bit File: C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit.v Line: 1
 Warning (12019): Can't analyze file -- file mux2to1_4bit_tb.v is missing
 Info (12021): Found 1 design units, including 1 entities, in source file mux4to1_8bit_tb.v
-    Info (12023): Found entity 1: mux4to1_8bit_tb File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v Line: 3
+    Info (12023): Found entity 1: mux4to1_8bit_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/mux4to1_8bit_tb.v Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file multiplier_tb.v
-    Info (12023): Found entity 1: Multiplier_tb File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/Multiplier_tb.v Line: 3
+    Info (12023): Found entity 1: Multiplier_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/Multiplier_tb.v Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file adder.v
-    Info (12023): Found entity 1: adder File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/adder.v Line: 1
+    Info (12023): Found entity 1: adder File: C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file adder_tb.v
-    Info (12023): Found entity 1: adder_tb File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/adder_tb.v Line: 3
-Info (12127): Elaborating entity "mux4to1_8bit" for the top level hierarchy
-Info (12128): Elaborating entity "mux2to1_fourbit" for hierarchy "mux2to1_fourbit:m_low_01" File: C:/Users/LENOVO/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v Line: 18
+    Info (12023): Found entity 1: adder_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/adder_tb.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file abs_4bit.v
+    Info (12023): Found entity 1: abs_4bit File: C:/Users/Abdulrahman Essam/Documents/alu_project/abs_4bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file abs_8bit.v
+    Info (12023): Found entity 1: abs_8bit File: C:/Users/Abdulrahman Essam/Documents/alu_project/abs_8bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file alu_tb.v
+    Info (12023): Found entity 1: ALU_tb File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU_tb.v Line: 3
+Info (12127): Elaborating entity "ALU" for the top level hierarchy
+Info (12128): Elaborating entity "adder" for hierarchy "adder:add" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 19
+Info (12128): Elaborating entity "full_adder" for hierarchy "adder:add|full_adder:fa0" File: C:/Users/Abdulrahman Essam/Documents/alu_project/adder.v Line: 13
+Info (12128): Elaborating entity "subtractor" for hierarchy "subtractor:s" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 20
+Info (12128): Elaborating entity "Multiplier" for hierarchy "Multiplier:m" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 21
+Info (12128): Elaborating entity "fourbit_adder" for hierarchy "Multiplier:m|fourbit_adder:first" File: C:/Users/Abdulrahman Essam/Documents/alu_project/multiplier.v Line: 20
+Info (12128): Elaborating entity "div" for hierarchy "div:d" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 22
+Info (12128): Elaborating entity "fourbit_negator" for hierarchy "div:d|fourbit_negator:absA" File: C:/Users/Abdulrahman Essam/Documents/alu_project/div.v Line: 11
+Info (12128): Elaborating entity "fourbit_inverter" for hierarchy "div:d|fourbit_inverter:fi" File: C:/Users/Abdulrahman Essam/Documents/alu_project/div.v Line: 15
+Info (12128): Elaborating entity "restore_stage_div" for hierarchy "div:d|restore_stage_div:st0" File: C:/Users/Abdulrahman Essam/Documents/alu_project/div.v Line: 19
+Info (12128): Elaborating entity "mux2to1_fourbit" for hierarchy "div:d|restore_stage_div:st0|mux2to1_fourbit:p_mux" File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/restore_stage_div.v Line: 27
+Info (12128): Elaborating entity "eightbit_negator" for hierarchy "div:d|eightbit_negator:en" File: C:/Users/Abdulrahman Essam/Documents/alu_project/div.v Line: 29
+Info (12128): Elaborating entity "mux4to1_8bit" for hierarchy "mux4to1_8bit:mux1" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 26
+Info (12128): Elaborating entity "abs_4bit" for hierarchy "abs_4bit:abs4" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 40
+Info (12128): Elaborating entity "abs_8bit" for hierarchy "abs_8bit:abs8" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 41
+Info (12128): Elaborating entity "eightbit_binary_to_bcd" for hierarchy "eightbit_binary_to_bcd:to_bcd" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 45
+Info (12128): Elaborating entity "binary_to_bcd_step" for hierarchy "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1" File: C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v Line: 9
+Info (12128): Elaborating entity "fourbit_comparator" for hierarchy "eightbit_binary_to_bcd:to_bcd|binary_to_bcd_step:bcd1|fourbit_comparator:fc1" File: C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v Line: 16
+Info (12128): Elaborating entity "SEGMENTDEC" for hierarchy "SEGMENTDEC:seg1" File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 47
+Warning (12241): 2 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "rem[7]" is stuck at GND File: C:/Users/Abdulrahman Essam/Documents/alu_project/ALU.v Line: 6
 Info (286030): Timing-Driven Synthesis is running
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 50 device resources after synthesis - the final resource count might be different
-    Info (21058): Implemented 34 input pins
-    Info (21059): Implemented 8 output pins
-    Info (21061): Implemented 8 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 7 warnings
-    Info: Peak virtual memory: 4853 megabytes
-    Info: Processing ended: Sat Dec  5 15:26:58 2026
+Info (21057): Implemented 146 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 10 input pins
+    Info (21059): Implemented 25 output pins
+    Info (21061): Implemented 111 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 10 warnings
+    Info: Peak virtual memory: 4864 megabytes
+    Info: Processing ended: Sat Dec  5 17:02:16 2026
     Info: Elapsed time: 00:00:08
-    Info: Total CPU time (on all processors): 00:00:17
+    Info: Total CPU time (on all processors): 00:00:19
 
 

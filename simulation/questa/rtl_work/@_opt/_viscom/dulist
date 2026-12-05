@@ -1,3 +1,20 @@
-1 12 mux2to1_4bit 4 fast 87 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/simulation/questa/rtl_work 0 0 0 0 62 0
-1 12 mux4to1_8bit 4 fast 87 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/simulation/questa/rtl_work 0 0 180224 0 46 0
-1 15 mux4to1_8bit_tb 4 fast 87 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/simulation/questa/rtl_work 0 0 0 0 109 0
+1 10 full_adder 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 26 0
+1 5 adder 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 64 0
+1 10 subtractor 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 78 0
+1 13 fourbit_adder 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 37 0
+1 10 Multiplier 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 213 0
+1 15 fourbit_negator 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 23 0
+1 16 fourbit_inverter 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 18 0
+1 15 mux2to1_fourbit 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 34 0
+1 17 restore_stage_div 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 44 0
+1 16 eightbit_negator 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 37 0
+1 3 div 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 99 0
+1 12 mux4to1_8bit 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 46 0
+1 8 abs_4bit 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 66 0
+1 8 abs_8bit 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 122 0
+1 18 fourbit_comparator 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 25 0
+1 18 binary_to_bcd_step 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 103 0
+1 22 eightbit_binary_to_bcd 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 44 0
+1 10 SEGMENTDEC 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 131072 0 124 0
+1 3 ALU 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 0 0 119 0
+1 6 ALU_tb 4 fast 75 C:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa/rtl_work 0 0 180224 0 263 0
