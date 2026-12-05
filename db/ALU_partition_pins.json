@@ -36,37 +36,6 @@
 					"strict" : false
 				},
 				{
-<<<<<<< HEAD
-					"name" : "in[0]",
-					"strict" : false
-				},
-				{
-					"name" : "in[1]",
-					"strict" : false
-				},
-				{
-					"name" : "in[2]",
-					"strict" : false
-				},
-				{
-					"name" : "in[3]",
-					"strict" : false
-				},
-				{
-					"name" : "in[4]",
-					"strict" : false
-				},
-				{
-					"name" : "in[5]",
-					"strict" : false
-				},
-				{
-					"name" : "in[7]",
-					"strict" : false
-				},
-				{
-					"name" : "in[6]",
-=======
 					"name" : "in0[0]",
 					"strict" : false
 				},
@@ -200,7 +169,6 @@
 				},
 				{
 					"name" : "in3[7]",
->>>>>>> a069af2739bc9561e27b975f85f686def672bd16
 					"strict" : false
 				}
 			]

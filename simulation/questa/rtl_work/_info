@@ -10,188 +10,92 @@ Z0 !s99 nomlopt
 !i10e 25
 !i10f 100
 cModel Technology
-Z1 dC:/Users/Abdulrahman Essam/Documents/alu_project/simulation/questa
+Z1 dC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/simulation/questa
 T_opt
 !i145 1
 !i144 0
-!s110 1796477864
-VT[hYAz7N>[ShTDG8^MkLN0
-04 25 4 work eightbit_binary_to_bcd_tb fast 0
-=1-1cce51474094-6b1413a8-fe-5fa0
+!s110 1796458033
+V34QFa`TVYhD=]0<V8Kn=R3
+04 15 4 work mux4to1_8bit_tb fast 0
+=1-700894a7bccf-6b13c630-16b-42c8
 R0
 !s12f OEM100
 !s12b OEM100
-!s124 OEM10U122 
+!s124 OEM10U8 
 !s135 nogc
 o-quiet -auto_acc_if_foreign -work work -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work +acc
 tCvgOpt 0 defaultOptions 1107585188
 n@_opt
 OL;O;2025.2;82
-vbinary_to_bcd_step
-2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v
-Z2 !s110 1796477863
+vmux2to1_4bit
+2C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v
+!s110 1796458030
 !i10b 1
-!s100 KSRlOXajOANOeiR4f@c>`3
-IiB_D?`8=@LE>bBaYC<3;a3
+!s100 iNcmMVkLmR50JF2n``fe@0
+I^Fa4W9^I=c_:;Ag_A]dG01
 R1
-w1796477310
-8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v
-!i122 4
-L0 1 49
-Z3 VDg1SIo80bB@j0V0VzS_@n1
-Z4 OL;L;2025.2;82
-r1
-!s85 0
-31
-Z5 !s108 1796477863.000000
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/binary_to_bcd_step.v|
-!i113 0
-Z6 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z7 !s92 -work work {+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules} -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z8 tCvgOpt 0 defaultOptions 1085333592
-veightbit_binary_to_bcd
-2C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v
-R2
-!i10b 1
-!s100 43604Dj3`gOoncXAFEDz73
-Idi4K_O@i86=:d?JY5^Vlf3
-R1
-w1796477220
-8C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v
-!i122 5
-L0 1 19
-R3
-R4
-r1
-!s85 0
-31
-R5
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd.v|
-!i113 0
-R6
-Z9 !s92 -work work {+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project} -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-R8
-veightbit_binary_to_bcd_tb
-2C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v
-R2
-!i10b 1
-!s100 jQWG0A^C7=zHYPX8hT01f2
-Ie0E2ZJGa5f0HNm9zNTYfk0
-R1
-w1796477576
-8C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v
-!i122 6
-L0 3 24
-R3
-R4
-r1
-!s85 0
-31
-R5
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project|C:/Users/Abdulrahman Essam/Documents/alu_project/eightbit_binary_to_bcd_tb.v|
-!i113 0
-R6
-R9
-R8
-vfourbit_adder
-2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v
-Z10 !s110 1796477862
-!i10b 1
-!s100 7FAc<L20zZnO0bT>l[5QO3
-IO6K5nbJJ3^NY9NFdDSQz11
-R1
-w1796397408
-8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v
-!i122 1
-L0 1 14
-R3
-R4
-r1
-!s85 0
-31
-Z11 !s108 1796477862.000000
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_adder.v|
-!i113 0
-R6
-R7
-R8
-vfourbit_comparator
-2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v
-R2
-!i10b 1
-!s100 D_nRC;638;8J98`Jl@L7P1
-IaV`Xn8kN4GZ0IMCW[J5AS0
-R1
-w1796477223
-8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v
-!i122 3
-L0 1 11
-R3
-R4
-r1
-!s85 0
-31
-R11
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/fourbit_comparator.v|
-!i113 0
-R6
-R7
-R8
-vfull_adder
-2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v
-R10
-!i10b 1
-!s100 VIT>RBHgKX6`Af_hoV>N52
-IEJmJEdEY]5He;T4ge3C0f3
-R1
-w1796396820
-8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v
+w1796417474
+8C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v
+FC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v
 !i122 0
-L0 1 10
-R3
-R4
+L0 1 33
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 OL;L;2025.2;82
 r1
 !s85 0
 31
-R11
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/full_adder.v|
+!s108 1796458030.000000
+!s107 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project|C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux2to1_4bit.v|
 !i113 0
-R6
-R7
-R8
-vmux2to1_fourbit
-2C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v
-R10
+Z4 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z5 !s92 -work work +incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z6 tCvgOpt 0 defaultOptions 1085333592
+vmux4to1_8bit
+2C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v
+Z7 !s110 1796458031
 !i10b 1
-!s100 IoHnV4H57iK=>C=m@N23n2
-I]P[6>GlN3]l_A<fPT:Abl0
+!s100 _h`MEm4I^<gUQejRHE6JZ3
+Il<AgAoVhVcJHcK;_Je1fG0
 R1
-w1796398008
-8C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v
-FC:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v
-!i122 2
-L0 1 8
+w1796417548
+8C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v
+FC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v
+!i122 1
+L0 1 23
+R2
 R3
-R4
 r1
 !s85 0
 31
-R11
-!s107 C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v|
-!s90 -reportprogress|300|-work|work|+incdir+C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules|C:/Users/Abdulrahman Essam/Documents/alu_project/common_modules/mux2to1_fourbit.v|
+Z8 !s108 1796458031.000000
+!s107 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project|C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit.v|
 !i113 0
+R4
+R5
 R6
+vmux4to1_8bit_tb
+2C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v
 R7
+!i10b 1
+!s100 z3>IlCAz2lC>C7^dfdgR?1
+If=5W^mW3_;XZMDD1ZAn;63
+R1
+w1796457406
+8C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v
+FC:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v
+!i122 2
+L0 3 50
+R2
+R3
+r1
+!s85 0
+31
 R8
+!s107 C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v|
+!s90 -reportprogress|300|-work|work|+incdir+C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project|C:/Users/LOQ/Documents/GitHub/Logic-Design-Fall-2026-Project/mux4to1_8bit_tb.v|
+!i113 0
+R4
+R5
+R6

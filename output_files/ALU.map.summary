@@ -1,19 +1,11 @@
-<<<<<<< HEAD
-Analysis & Synthesis Status : Successful - Sat Dec  5 15:36:23 2026
-=======
 Analysis & Synthesis Status : Successful - Sat Dec  5 15:26:58 2026
->>>>>>> a069af2739bc9561e27b975f85f686def672bd16
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : ALU
-Top-level Entity Name : eightbit_binary_to_bcd
+Top-level Entity Name : mux4to1_8bit
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
 Total registers : 0
-<<<<<<< HEAD
-Total pins : 16
-=======
 Total pins : 42
->>>>>>> a069af2739bc9561e27b975f85f686def672bd16
 Total virtual pins : 0
 Total block memory bits : 0
 Total DSP Blocks : 0
