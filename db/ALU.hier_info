@@ -33,151 +33,127 @@ in3[6] => in3[6].IN1
 in3[7] => in3[7].IN1
 sel[0] => sel[0].IN4
 sel[1] => sel[1].IN2
-out[0] <= mux2to1_4bit:m_low_out.out
-out[1] <= mux2to1_4bit:m_low_out.out
-out[2] <= mux2to1_4bit:m_low_out.out
-out[3] <= mux2to1_4bit:m_low_out.out
-out[4] <= mux2to1_4bit:m_high_out.out
-out[5] <= mux2to1_4bit:m_high_out.out
-out[6] <= mux2to1_4bit:m_high_out.out
-out[7] <= mux2to1_4bit:m_high_out.out
+out[0] <= mux2to1_fourbit:m_low_out.out
+out[1] <= mux2to1_fourbit:m_low_out.out
+out[2] <= mux2to1_fourbit:m_low_out.out
+out[3] <= mux2to1_fourbit:m_low_out.out
+out[4] <= mux2to1_fourbit:m_high_out.out
+out[5] <= mux2to1_fourbit:m_high_out.out
+out[6] <= mux2to1_fourbit:m_high_out.out
+out[7] <= mux2to1_fourbit:m_high_out.out
 
 
-|mux4to1_8bit|mux2to1_4bit:m_low_01
-in0[0] => a00.IN0
-in0[1] => a10.IN0
-in0[2] => a20.IN0
-in0[3] => a30.IN0
-in1[0] => a01.IN0
-in1[1] => a11.IN0
-in1[2] => a21.IN0
-in1[3] => a31.IN0
-sel => a01.IN1
-sel => a11.IN1
-sel => a21.IN1
-sel => a31.IN1
-sel => a00.IN1
-sel => a10.IN1
-sel => a20.IN1
-sel => a30.IN1
-out[0] <= o0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= o1.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= o2.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= o3.DB_MAX_OUTPUT_PORT_TYPE
+|mux4to1_8bit|mux2to1_fourbit:m_low_01
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_4bit:m_low_23
-in0[0] => a00.IN0
-in0[1] => a10.IN0
-in0[2] => a20.IN0
-in0[3] => a30.IN0
-in1[0] => a01.IN0
-in1[1] => a11.IN0
-in1[2] => a21.IN0
-in1[3] => a31.IN0
-sel => a01.IN1
-sel => a11.IN1
-sel => a21.IN1
-sel => a31.IN1
-sel => a00.IN1
-sel => a10.IN1
-sel => a20.IN1
-sel => a30.IN1
-out[0] <= o0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= o1.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= o2.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= o3.DB_MAX_OUTPUT_PORT_TYPE
+|mux4to1_8bit|mux2to1_fourbit:m_low_23
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_4bit:m_low_out
-in0[0] => a00.IN0
-in0[1] => a10.IN0
-in0[2] => a20.IN0
-in0[3] => a30.IN0
-in1[0] => a01.IN0
-in1[1] => a11.IN0
-in1[2] => a21.IN0
-in1[3] => a31.IN0
-sel => a01.IN1
-sel => a11.IN1
-sel => a21.IN1
-sel => a31.IN1
-sel => a00.IN1
-sel => a10.IN1
-sel => a20.IN1
-sel => a30.IN1
-out[0] <= o0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= o1.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= o2.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= o3.DB_MAX_OUTPUT_PORT_TYPE
+|mux4to1_8bit|mux2to1_fourbit:m_low_out
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_4bit:m_high_01
-in0[0] => a00.IN0
-in0[1] => a10.IN0
-in0[2] => a20.IN0
-in0[3] => a30.IN0
-in1[0] => a01.IN0
-in1[1] => a11.IN0
-in1[2] => a21.IN0
-in1[3] => a31.IN0
-sel => a01.IN1
-sel => a11.IN1
-sel => a21.IN1
-sel => a31.IN1
-sel => a00.IN1
-sel => a10.IN1
-sel => a20.IN1
-sel => a30.IN1
-out[0] <= o0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= o1.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= o2.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= o3.DB_MAX_OUTPUT_PORT_TYPE
+|mux4to1_8bit|mux2to1_fourbit:m_high_01
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_4bit:m_high_23
-in0[0] => a00.IN0
-in0[1] => a10.IN0
-in0[2] => a20.IN0
-in0[3] => a30.IN0
-in1[0] => a01.IN0
-in1[1] => a11.IN0
-in1[2] => a21.IN0
-in1[3] => a31.IN0
-sel => a01.IN1
-sel => a11.IN1
-sel => a21.IN1
-sel => a31.IN1
-sel => a00.IN1
-sel => a10.IN1
-sel => a20.IN1
-sel => a30.IN1
-out[0] <= o0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= o1.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= o2.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= o3.DB_MAX_OUTPUT_PORT_TYPE
+|mux4to1_8bit|mux2to1_fourbit:m_high_23
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|mux4to1_8bit|mux2to1_4bit:m_high_out
-in0[0] => a00.IN0
-in0[1] => a10.IN0
-in0[2] => a20.IN0
-in0[3] => a30.IN0
-in1[0] => a01.IN0
-in1[1] => a11.IN0
-in1[2] => a21.IN0
-in1[3] => a31.IN0
-sel => a01.IN1
-sel => a11.IN1
-sel => a21.IN1
-sel => a31.IN1
-sel => a00.IN1
-sel => a10.IN1
-sel => a20.IN1
-sel => a30.IN1
-out[0] <= o0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= o1.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= o2.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= o3.DB_MAX_OUTPUT_PORT_TYPE
+|mux4to1_8bit|mux2to1_fourbit:m_high_out
+a[0] => out.DATAB
+a[1] => out.DATAB
+a[2] => out.DATAB
+a[3] => out.DATAB
+b[0] => out.DATAA
+b[1] => out.DATAA
+b[2] => out.DATAA
+b[3] => out.DATAA
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
 
 
