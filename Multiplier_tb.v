@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module Multipliertb;
+module Multiplier_tb;
     reg  signed [3:0] A, B;
     wire  signed [7:0] R;
 	 wire SF;
